@@ -1,4 +1,4 @@
-import { appendCourseGuides } from '../shared/learning-guides.mjs?v=71';
+import { appendCourseGuides } from '../shared/learning-guides.mjs?v=72';
 // Module navigation, sidebar rendering and topic filtering.
 import {
   newCourseSidebar,
@@ -39,15 +39,24 @@ export function createNavigationSidebar({
         localStorage.setItem('studylab-module', 'wede');
       } catch {}
       wedeSidebar({ page: newPage, id: newId });
-      appendCourseGuides($('#unit-nav'), activeModule, newPage === 'learning-guide' ? newId : undefined);
+      appendCourseGuides(
+        $('#unit-nav'),
+        activeModule,
+        newPage === 'learning-guide' ? newId : undefined,
+      );
       filterTopics();
       return;
     }
     const isNewCourse =
       newPage?.startsWith('cs') ||
-      (['learning-guide', 'study-break', 'helpful-resources', 'saved-work', 'about', 'backup'].includes(
-        newPage,
-      ) &&
+      ([
+        'learning-guide',
+        'study-break',
+        'helpful-resources',
+        'saved-work',
+        'about',
+        'backup',
+      ].includes(newPage) &&
         ['csharp', 'docker'].includes(activeModule));
     if (isNewCourse) {
       if (newPage === 'cs-lesson')
@@ -60,7 +69,11 @@ export function createNavigationSidebar({
         localStorage.setItem('studylab-module', activeModule);
       } catch {}
       setActiveModule(activeModule);
-      appendCourseGuides($('#unit-nav'), activeModule, newPage === 'learning-guide' ? newId : undefined);
+      appendCourseGuides(
+        $('#unit-nav'),
+        activeModule,
+        newPage === 'learning-guide' ? newId : undefined,
+      );
       filterTopics();
       return;
     }
@@ -174,7 +187,11 @@ export function createNavigationSidebar({
             .join('')}</details>`,
       )
       .join('');
-    appendCourseGuides($('#unit-nav'), activeModule, newPage === 'learning-guide' ? newId : undefined);
+    appendCourseGuides(
+      $('#unit-nav'),
+      activeModule,
+      newPage === 'learning-guide' ? newId : undefined,
+    );
     filterTopics();
   }
   function filterTopics() {

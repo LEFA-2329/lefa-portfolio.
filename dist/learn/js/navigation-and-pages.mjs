@@ -1,7 +1,11 @@
-import { guideCourse, learningGuideLink, renderLearningGuide } from './shared/learning-guides.mjs?v=71';
+import {
+  guideCourse,
+  learningGuideLink,
+  renderLearningGuide,
+} from './shared/learning-guides.mjs?v=72';
 // Application composition root. Feature modules own their page state and events.
 import { renderWedePage } from './web-development/web-development-pages.mjs?v=wede-69';
-import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=guides-71';
+import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=guides-72';
 import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=breadcrumb-58';
 import { createProgrammingTaskPages } from './programming-logic/programming-task-pages.mjs?v=breadcrumb-58';
 import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=breadcrumb-58';
@@ -142,6 +146,42 @@ function about() {
     crumb('About & privacy') + renderHtmlPage('studylab/about-and-privacy', {});
   sidebar();
 }
+const databaseHomeTitles = {
+  db: 'Databases . DATA6211',
+  'db-intermediate': 'Database Intermediate . DATA6222',
+  'db-advanced': 'Advanced Database',
+};
+
+function updateLearningAction(page, id, task) {
+  const lessonPages = ['lesson', 'db-lesson', 'wede-lesson', 'cs-lesson'];
+  const key = 'studylab-last-lesson:' + activeModule;
+  if (lessonPages.includes(page) && id && !task && view.querySelector('h1')) {
+    try {
+      localStorage.setItem(key, '#' + page + '/' + id);
+    } catch {}
+    return;
+  }
+
+  if (!['', 'home', 'db', 'db-intermediate', 'db-advanced', 'wede', 'cs'].includes(page))
+    return;
+  const heading = view.querySelector('h1');
+  if (Object.hasOwn(databaseHomeTitles, page) && heading) {
+    heading.textContent = databaseHomeTitles[page];
+  }
+  const action = view.querySelector('.button-row a.button');
+  if (!action) return;
+  const lessons = [...view.querySelectorAll('.course-lesson-links a[href]')];
+  if (!lessons.length) return;
+  let lastLesson;
+  try {
+    lastLesson = localStorage.getItem(key);
+  } catch {}
+  const saved = lessons.find((lesson) => lesson.getAttribute('href') === lastLesson);
+  action.href = (saved || lessons[0]).getAttribute('href');
+  action.textContent = saved ? 'Continue learning' : 'Start learning';
+  action.classList.remove('secondary');
+}
+
 // Route dispatch and global controls
 function route() {
   pageCleanup();
@@ -158,7 +198,14 @@ function route() {
   const webRoute = page === 'wede' || page?.startsWith('wede-');
   if (page === 'learning-guide') {
     const course = guideCourse(id);
-    if (course && !(['database', 'intermediate', 'advanced'].includes(activeModule) && course === 'database')) activeModule = course;
+    if (
+      course &&
+      !(
+        ['database', 'intermediate', 'advanced'].includes(activeModule) &&
+        course === 'database'
+      )
+    )
+      activeModule = course;
     sidebar();
     pageCleanup = renderLearningGuide(view, id, task);
   } else if (webRoute) {
@@ -223,6 +270,7 @@ function route() {
   else if (page === 'saved-work') savedWorkPage({ view, crumb, sidebar });
   else if (page === 'about') about();
   else dashboard();
+  updateLearningAction(page, id, task);
   window.scrollTo({ top: 0, behavior: 'instant' });
   document.title =
     (page === 'backup'
@@ -309,6 +357,11 @@ document.addEventListener('keydown', (event) => {
     $('#menu-toggle').setAttribute('aria-expanded', 'false');
   }
 });
+document.querySelector('.skip[href="#main"]').addEventListener('click', (event) => {
+  event.preventDefault();
+  $('#main').focus();
+  $('#main').scrollIntoView({ block: 'start' });
+});
 window.addEventListener('hashchange', route);
 route();
 
@@ -332,7 +385,15 @@ $('#course-select').onchange = (event) => {
 $('#lesson-search').addEventListener('input', filterTopics);
 
 document.addEventListener('click', (event) => {
-  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
   const link = event.target.closest?.('a[href]');
   if (!link || link.hasAttribute('download') || link.target) return;
   const url = new URL(link.href);

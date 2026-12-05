@@ -24,10 +24,18 @@ export const courseGuides = {
 function guideSource(id = '') {
   const [topic, lesson, extra] = id.split('~');
   if (extra !== undefined || !Object.hasOwn(guides, topic)) return null;
-  if (lesson !== undefined &&
-      !((topic === 'csharp' && /^cs-[a-z0-9-]+$/.test(lesson)) ||
-        (topic === 'docker' && /^docker-[a-z0-9-]+$/.test(lesson)))) return null;
-  return { topic, path: '/learn/' + topic + '/' + (lesson ? 'lessons/' + lesson + '/' : '') };
+  if (
+    lesson !== undefined &&
+    !(
+      (topic === 'csharp' && /^cs-[a-z0-9-]+$/.test(lesson)) ||
+      (topic === 'docker' && /^docker-[a-z0-9-]+$/.test(lesson))
+    )
+  )
+    return null;
+  return {
+    topic,
+    path: '/learn/' + topic + '/' + (lesson ? 'lessons/' + lesson + '/' : ''),
+  };
 }
 
 export function guideCourse(id) {
@@ -38,11 +46,19 @@ export function guideCourse(id) {
 export function learningGuideLink(url, currentGuide) {
   if (url.origin !== location.origin) return '';
   const pieces = url.pathname.replace(/\/$/, '').split('/');
-  if (pieces[1] !== 'learn' || !(pieces.length === 3 || (pieces.length === 5 && pieces[3] === 'lessons'))) return '';
+  if (
+    pieces[1] !== 'learn' ||
+    !(pieces.length === 3 || (pieces.length === 5 && pieces[3] === 'lessons'))
+  )
+    return '';
   const id = pieces[2] + (pieces[4] ? '~' + pieces[4] : '');
   if (!guideSource(id)) return '';
   const section = url.hash.slice(1);
-  return '#learning-guide/' + (currentGuide === id ? currentGuide : id) + (section ? '/' + section : '');
+  return (
+    '#learning-guide/' +
+    (currentGuide === id ? currentGuide : id) +
+    (section ? '/' + section : '')
+  );
 }
 
 export function appendCourseGuides(container, course, selectedId) {
@@ -50,9 +66,9 @@ export function appendCourseGuides(container, course, selectedId) {
   group.className = 'topic-group';
   group.open = !!selectedId;
   const summary = document.createElement('summary');
-  summary.textContent = 'Guides and study packs';
+  summary.textContent = 'Module guides';
   group.append(summary);
-  for (const id of [...(courseGuides[course] || []), 'study-packs']) {
+  for (const id of courseGuides[course] || []) {
     const link = document.createElement('a');
     link.className = 'topic-link';
     link.href = '#learning-guide/' + id;
@@ -69,7 +85,8 @@ export function appendCourseGuides(container, course, selectedId) {
 export function renderLearningGuide(view, id, section) {
   const source = guideSource(id);
   if (!source) {
-    view.innerHTML = '<h1>Guide unavailable</h1><p><a href="#learning-guide/study-packs">Browse Study Packs</a></p>';
+    view.innerHTML =
+      '<h1>Guide unavailable</h1><p><a href="#learning-guide/study-packs">Browse Study Packs</a></p>';
     return () => {};
   }
   const controller = new AbortController();
@@ -87,8 +104,14 @@ export function renderLearningGuide(view, id, section) {
       for (const link of main.querySelectorAll('a[href]')) {
         const href = link.getAttribute('href');
         const target = new URL(href, location.origin + source.path);
-        if (href.startsWith('#')) link.href = '#learning-guide/' + id + '/' + href.slice(1);
-        else if (target.origin === location.origin && target.pathname === '/learn/' && target.hash) link.href = target.hash;
+        if (href.startsWith('#'))
+          link.href = '#learning-guide/' + id + '/' + href.slice(1);
+        else if (
+          target.origin === location.origin &&
+          target.pathname === '/learn/' &&
+          target.hash
+        )
+          link.href = target.hash;
         else link.href = learningGuideLink(target, id) || target.href;
       }
       for (const table of main.querySelectorAll('table')) {
@@ -97,9 +120,17 @@ export function renderLearningGuide(view, id, section) {
         table.before(wrapper);
         wrapper.append(table);
       }
-      view.replaceChildren(...main.childNodes);
+      if (source.topic === 'study-packs') {
+        const container = document.createElement('div');
+        container.className = 'in-app-study-packs';
+        container.append(...main.childNodes);
+        view.replaceChildren(container);
+      } else {
+        view.replaceChildren(...main.childNodes);
+      }
       document.title = heading.textContent + ' | StudyLab';
-      const target = section && [...view.querySelectorAll('[id]')].find((item) => item.id === section);
+      const target =
+        section && [...view.querySelectorAll('[id]')].find((item) => item.id === section);
       if (target) {
         target.tabIndex = -1;
         target.focus();
