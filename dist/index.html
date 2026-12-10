@@ -2,55 +2,31 @@
 <html lang="en">
   <head>
     <!-- Browser defence in depth. Inline JavaScript and remote scripts are blocked. -->
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'sha256-ThK0C3Kf/ZdU5tl66KNcedF6OUjNsmRgW2xyVz9CTkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests"
-    />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta charset="utf-8" />
-    <meta content="width=device-width,initial-scale=1" name="viewport" />
-    <meta
-      content="Lefa Malatji develops web applications, APIs and database systems, and researches Sepedi-English natural language processing."
-      name="description"
-    />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ThK0C3Kf/ZdU5tl66KNcedF6OUjNsmRgW2xyVz9CTkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <meta content="Lefa Malatji develops web applications, APIs and database systems, and researches Sepedi-English natural language processing." name="description">
     <title>Lefa Malatji | Software Developer &amp; AI/NLP Researcher</title>
-    <link href="./portfolio/styles/portfolio-layout.css?v=polish-2" rel="stylesheet" />
-    <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml" />
-    <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon" />
-    <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3" />
-    <link rel="stylesheet" href="./portfolio/styles/professional-dark.css?v=2" />
-    <link rel="canonical" href="https://lefamalatji.co.za/" />
-    <meta name="author" content="Lefa Malatji" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Lefa Malatji Portfolio" />
-    <meta
-      property="og:title"
-      content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher"
-    />
-    <meta
-      property="og:description"
-      content="Explore my software projects, database skills and Sepedi-English NLP research. View my work and download my CV."
-    />
-    <meta property="og:url" content="https://lefamalatji.co.za/" />
-    <meta
-      property="og:image"
-      content="https://lefamalatji.co.za/images/lefa-blue-suit.jpg"
-    />
-    <meta property="og:image:alt" content="Lefa Malatji wearing a blue suit and tie" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher"
-    />
-    <meta
-      name="twitter:description"
-      content="Software projects, database skills and Sepedi-English NLP research by Lefa Malatji."
-    />
-    <meta
-      name="twitter:image"
-      content="https://lefamalatji.co.za/images/lefa-blue-suit.jpg"
-    />
+    <link href="./portfolio/styles/portfolio-layout.css?v=polish-2" rel="stylesheet">
+    <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml">
+    <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon">
+    <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3">
+    <link rel="stylesheet" href="./portfolio/styles/editorial-portfolio.css?v=1">
+    <link rel="canonical" href="https://lefamalatji.co.za/">
+    <meta name="author" content="Lefa Malatji">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lefa Malatji Portfolio">
+    <meta property="og:title" content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher">
+    <meta property="og:description" content="Explore my software projects, database skills and Sepedi-English NLP research. View my work and download my CV.">
+    <meta property="og:url" content="https://lefamalatji.co.za/">
+    <meta property="og:image" content="https://lefamalatji.co.za/images/lefa-blue-suit.jpg">
+    <meta property="og:image:alt" content="Lefa Malatji wearing a blue suit and tie">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher">
+    <meta name="twitter:description" content="Software projects, database skills and Sepedi-English NLP research by Lefa Malatji.">
+    <meta name="twitter:image" content="https://lefamalatji.co.za/images/lefa-blue-suit.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -108,78 +84,59 @@
       }
     </script>
   </head>
-  <body>
+  <body class="portfolio-editorial">
     <!-- Edit the portfolio sections in this file. Project stories: portfolio/project-stories/*.html. -->
     <!-- Header and navigation -->
-    <header>
-      <nav class="wrap">
-        <a aria-label="Lefa Malatji home" class="logo" href="#">LM<span>.</span></a>
-        <div class="links">
-          <a href="#work"> Work </a>
-          <a href="#expertise"> Technical skills </a>
-          <a href="#about"> About </a>
-          <a href="./cv/"> CV </a>
-          <a href="./services/"> Services </a>
-        </div>
-        <a class="nav-cta" href="#contact"> Contact </a>
-      </nav>
-    </header>
-    <main>
-      <div class="wrap">
-      <div class="hero">
-        <div>
-          <div class="status">
-            <span class="dot"></span> Open to software development &amp; AI opportunities
-          </div>
-          <div class="eyebrow hero-name">LEFA MALATJI / SOFTWARE ENGINEERING &amp; APPLIED AI</div>
-          <h1>Software developer.<br /><em>AI &amp; NLP researcher.</em></h1>
-          <p class="intro">
-            I build web applications, REST APIs and database-backed systems, using C#, ASP.NET Core, JavaScript and PostgreSQL. I also conduct NLP research and lecture in programming
-            and databases at Rosebank College.
-          </p>
-          <div class="actions">
-            <a class="btn primary" href="#work">View selected work</a>
-            <a class="btn" download="Lefa-Malatji-CV.pdf" href="./Lefa-Malatji-CV.pdf?v=12">Download CV</a>
-            <a class="btn" href="./cv/">Read CV</a>
-          </div>
-        </div>
-        <figure class="portrait-card">
-          <img
-            alt="Lefa Malatji wearing a blue suit and tie"
-            fetchpriority="high"
-            height="941"
-            src="./images/lefa-blue-suit.jpg"
-            width="800"
-          />
-          <figcaption>
-            <div>
-              <strong> Lefa Malatji </strong>
-              <span> Software developer &amp; NLP researcher </span>
-            </div>
-            <span class="portrait-location"> Johannesburg, ZA </span>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="credibility">
-        <span><strong>Software engineering</strong>Web applications, REST APIs and databases</span>
-        <span><strong>Applied AI research</strong>Published work in Sepedi-English NLP</span>
-        <span><strong>Technical education</strong>Lecturer in programming and databases</span>
-      </div>
-      <div class="strip">
-        <span> AI &amp; NLP RESEARCH </span>
-        <span> SOFTWARE DEVELOPMENT </span>
-        <span> DATABASE SYSTEMS </span>
-        <span> DATA ANALYSIS </span>
-      </div>
-      <!-- Selected projects -->
-      <section id="work">
+    <aside class="profile-sidebar" aria-label="Profile and navigation">
+  <a class="profile-brand" href="#top" aria-label="Lefa Malatji home">LM<span>/</span></a>
+  <img class="profile-portrait" src="./images/lefa-blue-suit.jpg" alt="Lefa Malatji in a blue suit" width="800" height="941" fetchpriority="high">
+  <div class="profile-identity">
+    <p class="profile-name">Lefa Malatji</p>
+    <p class="profile-role">Software Developer<br>AI &amp; NLP Researcher</p>
+    <p class="profile-location">Johannesburg, South Africa</p>
+  </div>
+  <nav class="profile-nav" aria-label="Portfolio navigation">
+    <a href="#work">Projects <span>01</span></a>
+    <a href="#expertise">Technical skills <span>02</span></a>
+    <a href="#about">Experience &amp; research <span>03</span></a>
+    <a href="#contact">Contact <span>04</span></a>
+    <a href="./services/">Services <span>↗</span></a>
+  </nav>
+  <div class="profile-actions">
+    <a class="profile-primary" href="./Lefa-Malatji-CV.pdf?v=13" download="Lefa-Malatji-CV.pdf">Download CV <span aria-hidden="true">↓</span></a>
+    <a href="./cv/">View full CV <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="profile-social">
+    <a href="https://github.com/LEFA-2329" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.linkedin.com/in/lefa-malatji-574984276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="mailto:lazylefa@gmail.com">Email</a>
+  </div>
+</aside>
+    <main class="portfolio-content" id="main-content">
+      <section class="profile-intro" id="top" aria-labelledby="intro-title">
+  <div class="intro-kicker">Software development / Applied AI</div>
+  <h1 id="intro-title">Web applications, APIs<br class="desktop-break"> &amp; database systems.</h1>
+  <p class="intro-description">I develop web applications, REST APIs and relational database systems with C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. I also research low-resource language generation and lead technical modules at Rosebank College.</p>
+  <div class="intro-details">
+    <div>
+<span>Current role</span><strong>Lecturer &amp; Module Lead</strong>
+</div>
+    <div>
+<span>Research</span><strong>Published NLP researcher</strong>
+</div>
+    <div>
+<span>Education</span><strong>MSc Computer Science (in progress)</strong>
+</div>
+  </div>
+  <div class="intro-links">
+<a href="#work">Explore projects <span aria-hidden="true">↓</span></a><a href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+</div>
+</section><section id="work">
         <div class="section-head">
           <div>
             <div class="eyebrow">01 / Selected work</div>
-            <h2>Selected projects</h2>
-            <div class="small">
-              Live products, application development and applied language technology research.
-            </div>
+            <h2>Projects</h2>
+            <div class="small">Selected applications, research and collaborative work. Each entry describes what I built and the tools used.</div>
           </div>
           <div aria-label="Filter projects" class="filters">
             <button aria-pressed="true" class="filter active" data-filter="all">
@@ -194,15 +151,72 @@
           </div>
         </div>
         <div class="projects">
-          <article class="project" data-category="software">
+          <article class="project project-media" data-category="software">
             <figure class="project-screenshot">
-              <img
-                src="./images/diopong-project.jpg"
-                alt="Screenshot of the live Diopong Primary School homepage"
-                width="1000"
-                height="694"
-                loading="lazy"
-              />
+              <img src="./images/studylab-dashboard.jpg" alt="Screenshot of the current StudyLab Advanced Database dashboard" width="1000" height="694" loading="lazy">
+              <figcaption>Live application screenshot. Select to enlarge.</figcaption>
+            </figure>
+            <div class="project-copy">
+              <div class="eyebrow green">Live learning application . In development</div>
+              <h3>StudyLab</h3>
+              <p class="small">A browser-based learning platform covering programming logic, software development and introductory through advanced databases.</p>
+              <p class="small">
+                <strong>My contribution:</strong> Designed and built the learning
+                interface, pseudocode tracer, flowchart tools, dependency diagrams and SQL workspace with
+                seven fictional datasets, automatic answer checking and browser-based
+                progress.
+              </p>
+              <div class="chips">
+                <span>JavaScript modules</span><span>SQL practice</span><span>Normalisation diagrams</span><span>Hadoop lessons</span>
+              </div>
+              <nav class="project-tools" aria-label="Explore StudyLab tools">
+                <a href="./learn/#lesson/lesson-1">Lessons &amp; quizzes</a><a href="./learn/#trace">Pseudocode tracing</a><a href="./learn/#lab">Flowchart lab</a><a href="./learn/#db-advanced">Advanced databases</a><a href="./learn/#db-unit/209">Hadoop</a><a href="./learn/#db-resources">Database downloads</a>
+              </nav>
+              <div class="project-actions">
+                <button class="text-btn" data-case="studylab">Project case study</button><a class="text-btn" href="./studylab/">Open StudyLab</a>
+              </div>
+            </div>
+          </article>
+          <article class="project project-text" data-category="software">
+            <div class="project-copy">
+              <div class="eyebrow green">Software development | In progress</div>
+              <h3>HelpDeskHub</h3>
+              <p class="small">A help desk API in development using ASP.NET Core and PostgreSQL. Implemented the relational data model, Identity integration and REST controllers for departments, users and tickets.</p>
+              <div class="chips">
+                <span> C# </span>
+                <span> ASP.NET Core </span>
+                <span> PostgreSQL </span>
+                <span> Entity Framework </span>
+              </div>
+              <button class="text-btn" data-case="helpdesk">Project case study</button>
+            </div>
+          </article>
+          <article class="project project-text" data-category="ai software">
+            <div class="project-copy">
+              <div class="eyebrow green">Featured project . AI &amp; software</div>
+              <h3>Store Hub</h3>
+              <p class="small">
+                A multi-role e-commerce platform with AI-driven personalisation,
+                intelligent product search, business intelligence reporting and a
+                session-aware support chatbot.
+              </p>
+              <div class="chips">
+                <span> PHP </span>
+                <span> PostgreSQL </span>
+                <span> AI features </span>
+                <span> E-commerce </span>
+              </div>
+              <div class="project-actions">
+                <button class="text-btn" data-case="store">Project case study</button>
+                <a class="text-btn" href="https://github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform" rel="noopener noreferrer" target="_blank">
+                  View repository
+                </a>
+              </div>
+            </div>
+          </article>
+          <article class="project project-media" data-category="software">
+            <figure class="project-screenshot">
+              <img src="./images/diopong-project.jpg" alt="Screenshot of the live Diopong Primary School homepage" width="1000" height="694" loading="lazy">
               <figcaption>Live website screenshot. Select to enlarge.</figcaption>
             </figure>
             <div class="project-copy">
@@ -228,117 +242,14 @@
               </div>
               <div class="project-actions">
                 <a class="text-btn" href="./projects/diopong/">Project case study</a>
-                <a
-                  class="text-btn"
-                  href="https://diopong.lefamalatji.co.za/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Visit live website</a
-                >
-                <a
-                  class="text-btn"
-                  href="https://github.com/LEFA-2329/diopong-primary-school"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >View repository</a
-                >
+                <a class="text-btn" href="https://diopong.lefamalatji.co.za/" target="_blank" rel="noopener noreferrer">Visit live website</a>
+                <a class="text-btn" href="https://github.com/LEFA-2329/diopong-primary-school" target="_blank" rel="noopener noreferrer">View repository</a>
               </div>
             </div>
           </article>
-          <article class="project" data-category="software">
-            <figure class="project-screenshot">
-              <img
-                src="./images/studylab-dashboard.jpg"
-                alt="Screenshot of the current StudyLab Advanced Database dashboard"
-                width="1000"
-                height="694"
-                loading="lazy"
-              />
-              <figcaption>Live application screenshot. Select to enlarge.</figcaption>
-            </figure>
-            <div class="project-copy">
-              <div class="eyebrow green">Live learning application . In development</div>
-              <h3>StudyLab</h3>
-              <p class="small">
-                A learning platform for Programming Logic and Design, introductory,
-                intermediate and advanced databases, including Hadoop and Big Data. Learn
-                through worked examples, quizzes, diagrams and hands-on practice.
-              </p>
-              <p class="small">
-                <strong>My contribution:</strong> Designed and built the learning
-                interface, pseudocode tracer, dependency diagrams, SQL workspace with
-                seven fictional datasets, automatic answer checking and browser-based
-                progress.
-              </p>
-              <div class="chips">
-                <span>JavaScript modules</span><span>SQL practice</span
-                ><span>Normalisation diagrams</span><span>Hadoop lessons</span>
-              </div>
-              <nav class="project-tools" aria-label="Explore StudyLab tools">
-                <a href="./learn/#lesson/lesson-1">Lessons &amp; quizzes</a
-                ><a href="./learn/#trace">Pseudocode tracing</a
-                ><a href="./learn/#lab">Flowchart lab</a
-                ><a href="./learn/#db-advanced">Advanced databases</a
-                ><a href="./learn/#db-unit/209">Hadoop</a
-                ><a href="./learn/#db-resources">Database downloads</a>
-              </nav>
-              <div class="project-actions">
-                <button class="text-btn" data-case="studylab">Project case study</button
-                ><a class="text-btn" href="./studylab/">Open StudyLab</a>
-              </div>
-            </div>
-          </article>
-          <article class="project" data-category="ai software">
-            <div class="visual store">
-              <div class="label">INTELLIGENT COMMERCE</div>
-              <div class="store-layout">
-                <div class="store-word">Store<span>Hub.</span></div>
-                <div class="store-search">⌕   Intelligent product search</div>
-                <div class="store-features">
-                  <span> Personalisation </span>
-                  <span> Business intelligence </span>
-                  <span> Customer support </span>
-                </div>
-              </div>
-              <div class="visual-bottom">PHP / POSTGRESQL / MULTI-ROLE E-COMMERCE</div>
-            </div>
-            <div class="project-copy">
-              <div class="eyebrow green">Featured project . AI &amp; software</div>
-              <h3>Store Hub</h3>
-              <p class="small">
-                A multi-role e-commerce platform with AI-driven personalisation,
-                intelligent product search, business intelligence reporting and a
-                session-aware support chatbot.
-              </p>
-              <div class="chips">
-                <span> PHP </span>
-                <span> PostgreSQL </span>
-                <span> AI features </span>
-                <span> E-commerce </span>
-              </div>
-              <div class="project-actions">
-                <button class="text-btn" data-case="store">Project case study</button>
-                <a
-                  class="text-btn"
-                  href="https://github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  View repository
-                </a>
-              </div>
-            </div>
-          </article>
-          <article class="project" data-category="ai">
+          <article class="project project-media" data-category="ai">
             <figure class="research-photo">
-              <img
-                src="./images/lefa-research-conference.jpg"
-                alt="Lefa Malatji standing at a microphone at a research conference"
-                width="1100"
-                height="733"
-                loading="lazy"
-                decoding="async"
-              />
+              <img src="./images/lefa-research-conference.jpg" alt="Lefa Malatji standing at a microphone at a research conference" width="1100" height="733" loading="lazy" decoding="async">
               <figcaption>RESEARCH &amp; PROFESSIONAL ENGAGEMENT</figcaption>
             </figure>
             <div class="project-copy">
@@ -358,53 +269,7 @@
               <button class="text-btn" data-case="research">Research case study</button>
             </div>
           </article>
-          <article class="project" data-category="software">
-            <div class="visual software">
-              <div class="label">APPLICATION &amp; DATABASE ENGINEERING</div>
-              <div class="mock">
-                <div class="mock-title">
-                  HelpDeskHub
-                  <span> API PROJECT </span>
-                </div>
-                <div class="bars">
-                  <i> </i>
-                  <i> </i>
-                  <i> </i>
-                </div>
-                <div class="mock-row">
-                  <span> Ticket management </span>
-                  <span> REST API </span>
-                </div>
-                <div class="mock-row">
-                  <span> Identity &amp; user roles </span>
-                  <span> ASP.NET </span>
-                </div>
-                <div class="mock-row">
-                  <span> Relational data layer </span>
-                  <span> PostgreSQL </span>
-                </div>
-              </div>
-              <div class="visual-bottom">
-                ILLUSTRATIVE INTERFACE / PROJECT IN DEVELOPMENT
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="eyebrow green">Software development | In progress</div>
-              <h3>HelpDeskHub</h3>
-              <p class="small">
-                An ASP.NET Core help desk project combining ticket APIs, user identity and
-                a PostgreSQL data layer.
-              </p>
-              <div class="chips">
-                <span> C# </span>
-                <span> ASP.NET Core </span>
-                <span> PostgreSQL </span>
-                <span> Entity Framework </span>
-              </div>
-              <button class="text-btn" data-case="helpdesk">Project case study</button>
-            </div>
-          </article>
-          <article class="project" data-category="software">
+          <article class="project project-text" data-category="software">
             <div class="project-copy">
               <div class="eyebrow green">Application &amp; data management</div>
               <h3>Pre-School Management System</h3>
@@ -418,17 +283,12 @@
                 <span> CRUD </span>
               </div>
               <button class="text-btn" data-case="preschool">Project case study</button>
-              <a
-                class="text-btn"
-                href="https://github.com/LEFA-2329/Pre-school-management-system"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a class="text-btn" href="https://github.com/LEFA-2329/Pre-school-management-system" rel="noopener noreferrer" target="_blank">
                 View repository
               </a>
             </div>
           </article>
-          <article class="project" data-category="software">
+          <article class="project project-text" data-category="software">
             <div class="project-copy">
               <div class="eyebrow green">Software development</div>
               <h3>Airport Sky Base System</h3>
@@ -443,17 +303,12 @@
                 <span> Testing </span>
               </div>
               <button class="text-btn" data-case="airport">Project case study</button>
-              <a
-                class="text-btn"
-                href="https://github.com/LEFA-2329/Airport-Sky-Base-System"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a class="text-btn" href="https://github.com/LEFA-2329/Airport-Sky-Base-System" rel="noopener noreferrer" target="_blank">
                 View repository
               </a>
             </div>
           </article>
-          <article class="project" data-category="software">
+          <article class="project project-text" data-category="software">
             <div class="project-copy">
               <div class="eyebrow green">Team project . Four contributors</div>
               <h3>Burzarsnet</h3>
@@ -467,12 +322,7 @@
                 <span> Team collaboration </span>
               </div>
               <button class="text-btn" data-case="burzarsnet">Project case study</button>
-              <a
-                class="text-btn"
-                href="http://burzarsnet.com"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a class="text-btn" href="http://burzarsnet.com" rel="noopener noreferrer" target="_blank">
                 Visit website
               </a>
             </div>
@@ -480,9 +330,7 @@
         </div>
         <p aria-live="polite" class="small" id="filter-status">Showing 8 projects</p>
       </section>
-    </div>
-    <div class="skills-section">
-      <section class="wrap" id="expertise">
+    <section class="technical-section" id="expertise">
         <div class="eyebrow">02 / Technical focus</div>
         <h2>Technical skills</h2>
         <div class="skills-grid">
@@ -493,7 +341,7 @@
               Language modelling and evaluation, grounded in low-resource NLP research.
             </p>
             <div class="skill-list">
-              Python . TensorFlow / Keras<br />Text preprocessing . Tokenisation<br />BLEU
+              Python . TensorFlow / Keras<br>Text preprocessing . Tokenisation<br>BLEU
               . ROUGE . Model evaluation
             </div>
           </div>
@@ -504,8 +352,8 @@
               Structured applications with clear APIs, business logic and data access.
             </p>
             <div class="skill-list">
-              C# . ASP.NET Core . MVC<br />REST APIs . Swagger<br />PHP . JavaScript .
-              HTML5 . CSS3<br />Bootstrap 5 . Git / GitHub . Docker
+              C# . ASP.NET Core . MVC<br>REST APIs . Swagger<br>PHP . JavaScript .
+              HTML5 . CSS3<br>Bootstrap 5 . Git / GitHub . Docker
             </div>
           </div>
           <div>
@@ -516,7 +364,7 @@
               administration.
             </p>
             <div class="skill-list">
-              SQL Server . PostgreSQL . MySQL<br />Schema design . Normalisation<br />Entity
+              SQL Server . PostgreSQL . MySQL<br>Schema design . Normalisation<br>Entity
               Framework . Migrations
             </div>
           </div>
@@ -527,19 +375,17 @@
               A statistics foundation applied to corpus exploration and model comparisons.
             </p>
             <div class="skill-list">
-              Descriptive statistics<br />Data preparation . SQL aggregation<br />Experimental
+              Descriptive statistics<br>Data preparation . SQL aggregation<br>Experimental
               results interpretation
             </div>
           </div>
         </div>
       </section>
-    </div>
-    <div class="wrap">
-      <section class="about" id="about">
+    <section class="about" id="about">
         <div>
           <div class="eyebrow">03 / Behind the work</div>
-          <h2>Engineering, research<br />and technical education.</h2>
-          <p>
+          <h2>Experience &amp; research</h2>
+<p>
             I develop software across the interface, application and data layers, with
             practical experience in web development, REST APIs and relational database
             design. My NLP research examines text generation for low-resource languages.
@@ -583,86 +429,53 @@
               <span>University of Limpopo · 2021–2024. Computer Science and Statistics.</span>
             </div>
           </div>
-          <div class="publication">
+          </div>
+      <div class="publication">
             <div class="eyebrow green">Published research</div>
             <h3>
               Investigating Data Scarcity and Model Adaptation for Sepedi-English
               Code-Switching Text-Generation
             </h3>
             <p class="small">
-              Lefa L. Malatji &amp; Thipe I. Modipa<br />Generative AI for code-switching
+              Lefa L. Malatji &amp; Thipe I. Modipa<br>Generative AI for code-switching
               using the FNet architecture.
             </p>
           </div>
-        </div>
-      </section>
+        </section>
       <section class="photo-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="eyebrow">Research &amp; professional engagement</div>
         <h2 id="gallery-title">Research &amp; professional events</h2>
         <p class="small">
           Select a photo to view it larger. Swipe sideways to browse on smaller screens.
         </p>
-        <div
-          class="photo-gallery-grid"
-          tabindex="0"
-          role="region"
-          aria-label="Professional photo gallery. Scroll horizontally for more photos."
-        >
+        <div class="photo-gallery-grid" tabindex="0" role="region" aria-label="Professional photo gallery. Scroll horizontally for more photos.">
           <figure>
-            <img
-              src="./images/lefa-icabcd-event.jpg"
-              alt="Lefa Malatji beside the icABCD conference banner"
-              width="600"
-              height="900"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="./images/lefa-icabcd-event.jpg" alt="Lefa Malatji beside the icABCD conference banner" width="600" height="900" loading="lazy" decoding="async">
             <figcaption>
               At the International Conference on Artificial Intelligence, Big Data,
               Computing and Data Communication Systems.
             </figcaption>
           </figure>
           <figure>
-            <img
-              src="./images/lefa-event-portrait.jpg"
-              alt="Lefa Malatji wearing a navy blazer and conference lanyard"
-              width="600"
-              height="755"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="./images/lefa-event-portrait.jpg" alt="Lefa Malatji wearing a navy blazer and conference lanyard" width="600" height="755" loading="lazy" decoding="async">
             <figcaption>A moment from my professional journey.</figcaption>
           </figure>
           <figure>
-            <img
-              src="./images/lefa-conference-session.jpg"
-              alt="Lefa Malatji seated during a conference session wearing a navy blazer"
-              width="700"
-              height="466"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="./images/lefa-conference-session.jpg" alt="Lefa Malatji seated during a conference session wearing a navy blazer" width="700" height="466" loading="lazy" decoding="async">
             <figcaption>Taking part in a conference session.</figcaption>
           </figure>
           <figure>
-            <img
-              src="./images/lefa-conference-audience.jpg"
-              alt="Lefa Malatji seated in a conference audience wearing a grey jacket"
-              width="657"
-              height="700"
-              loading="lazy"
-              decoding="async"
-            />
+            <img src="./images/lefa-conference-audience.jpg" alt="Lefa Malatji seated in a conference audience wearing a grey jacket" width="657" height="700" loading="lazy" decoding="async">
             <figcaption>Learning and connecting with the research community.</figcaption>
           </figure>
         </div>
       </section>
-      <section id="contact" style="padding-top: 0">
+      <section id="contact">
         <div class="contact">
           <div>
             <div class="eyebrow green">04 / The next opportunity</div>
-            <h2>Let’s discuss<br />your project or role.</h2>
-            <p>
+            <h2>Contact</h2>
+<p>
               I am interested in software engineering, back-end development, AI engineering
               and data-focused opportunities. For hiring, software projects or research
               collaborations, contact me directly.
@@ -670,49 +483,28 @@
           </div>
           <div class="contact-note">
             <div class="actions recruiter-contact">
-              <a
-                class="btn"
-                href="https://wa.me/27697294309?text=Hi%20Lefa%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity."
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a class="btn" href="https://wa.me/27697294309?text=Hi%20Lefa%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity." rel="noopener noreferrer" target="_blank">
                 WhatsApp me
               </a>
-              <a
-                class="btn"
-                href="mailto:lazylefa@gmail.com?subject=Career%20opportunity%20-%20Portfolio%20enquiry"
-              >
+              <a class="btn" href="mailto:lazylefa@gmail.com?subject=Career%20opportunity%20-%20Portfolio%20enquiry">
                 Email me
               </a>
             </div>
-            <a
-              class="contact-email"
-              href="mailto:lazylefa@gmail.com?subject=Career%20opportunity%20-%20Portfolio%20enquiry"
-            >
+            <a class="contact-email" href="mailto:lazylefa@gmail.com?subject=Career%20opportunity%20-%20Portfolio%20enquiry">
               lazylefa@gmail.com
             </a>
             <p>
-              Johannesburg, South Africa<br /><a href="tel:+27697294309"
-                >+27 69 729 4309</a
-              ><br />Languages: Sepedi &amp; English
+              Johannesburg, South Africa<br><a href="tel:+27697294309">+27 69 729 4309</a><br>Languages: Sepedi &amp; English
             </p>
             <div class="contact-links">
-              <a
-                href="https://www.linkedin.com/in/lefa-malatji-574984276"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a href="https://www.linkedin.com/in/lefa-malatji-574984276" rel="noopener noreferrer" target="_blank">
                 LinkedIn
               </a>
-              <a
-                href="https://github.com/LEFA-2329"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
+              <a href="https://github.com/LEFA-2329" rel="noopener noreferrer" target="_blank">
                 GitHub
               </a>
             </div>
-            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=12">
+            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=13">
               Download CV
             </a>
           </div>
@@ -723,29 +515,16 @@
         <span> AI | Software . Data </span>
         <a href="#"> Back to top </a>
       </footer>
-    </div>
     </main>
     <dialog aria-labelledby="case-title" id="case-dialog">
       <button aria-label="Close project details" class="close">×</button>
       <div id="case-content"></div>
     </dialog>
-    <script
-      type="module"
-      src="./portfolio/scripts/portfolio-page.mjs?v=csharp-44"
-    ></script>
-    <button
-      id="assistant-launch"
-      class="assistant-launch"
-      aria-haspopup="dialog"
-      aria-controls="assistant-panel"
-    >
+    <script type="module" src="./portfolio/scripts/portfolio-page.mjs?v=csharp-44"></script>
+    <button id="assistant-launch" class="assistant-launch" aria-haspopup="dialog" aria-controls="assistant-panel">
       Ask about my work
     </button>
-    <dialog
-      id="assistant-panel"
-      aria-labelledby="assistant-title"
-      aria-describedby="assistant-status"
-    >
+    <dialog id="assistant-panel" aria-labelledby="assistant-title" aria-describedby="assistant-status">
       <div class="assistant-header">
         <h2 id="assistant-title">Lefa’s portfolio guide</h2>
         <form method="dialog" class="guide-dismiss">
@@ -767,30 +546,15 @@
           <button type="button" data-topic="education">Education</button>
           <button type="button" data-topic="contact">Contact and opportunities</button>
         </div>
-        <div
-          id="assistant-messages"
-          role="log"
-          aria-live="polite"
-          aria-relevant="additions"
-          aria-busy="false"
-        ></div>
+        <div id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions" aria-busy="false"></div>
         <form id="assistant-form">
-          <label for="assistant-question"
-            >Ask about skills, projects, research or experience</label
-          >
-          <textarea
-            id="assistant-question"
-            maxlength="1000"
-            required
-            placeholder="What PostgreSQL experience does Lefa have?"
-          ></textarea>
+          <label for="assistant-question">Ask about skills, projects, research or experience</label>
+          <textarea id="assistant-question" maxlength="1000" required placeholder="What PostgreSQL experience does Lefa have?"></textarea>
           <button type="submit">Find an answer</button>
         </form>
         <div class="assistant-contact">
           <a href="mailto:lazylefa@gmail.com">Email Lefa</a>
-          <a href="https://wa.me/27697294309" target="_blank" rel="noopener noreferrer"
-            >WhatsApp Lefa</a
-          >
+          <a href="https://wa.me/27697294309" target="_blank" rel="noopener noreferrer">WhatsApp Lefa</a>
         </div>
       </div>
     </dialog>
@@ -799,7 +563,7 @@
         <h2 id="photo-title">Gallery photo</h2>
         <button type="button" id="photo-close">Close photo</button>
       </div>
-      <img id="photo-full" alt="" />
+      <img id="photo-full" alt="">
       <p id="photo-caption"></p>
     </dialog>
     <script src="./portfolio/scripts/recruiter-guide.js?v=5" defer></script>
