@@ -1,3 +1,4 @@
+import { renderElementsLab } from './elements-lab.mjs?v=1';
 import { languageSteps, tutorials } from './content/tutorials.mjs?v=wede-66';
 import { wedeUnits, wedeLessons } from './content/course.mjs?v=wede-66';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
@@ -280,11 +281,14 @@ export function wedeSidebar({ page, id }) {
     .join('');
   const resources = document.createElement('details');
   resources.className = 'topic-group';
-  resources.open = Object.hasOwn(companionPages, page);
+  resources.open = page === 'wede-elements' || Object.hasOwn(companionPages, page);
   const summary = document.createElement('summary');
   summary.textContent = 'Project and practice';
   resources.append(summary);
-  for (const [route, resource] of Object.entries(companionPages)) {
+  for (const [route, resource] of Object.entries({
+    'wede-elements': { title: 'Elements Lab' },
+    ...companionPages,
+  })) {
     const link = document.createElement('a');
     link.className = 'topic-link';
     link.href = '#' + route;
@@ -508,6 +512,7 @@ function renderBoxLab(view) {
 }
 
 export function renderWedePage({ view, page, id, section }) {
+  if (page === 'wede-elements') return renderElementsLab(view, id, highlightedCode);
   if (Object.hasOwn(companionPages, page)) return renderCompanionPage(view, page, id);
   if (page === 'wede-lesson') {
     const lesson = wedeLessons.find((l) => l.id === id);
@@ -580,7 +585,7 @@ export function renderWedePage({ view, page, id, section }) {
               `<a class="button secondary" href="#wede-lesson/wede-${slug}">${label}</a>`,
           )
           .join('') +
-        '<a class="button secondary" href="#wede-lesson/wede-github">GitHub chapter</a><a class="button secondary" href="#wede-portfolio">Portfolio project</a><a class="button secondary" href="#wede-debugging">Debugging Lab</a></nav>',
+        '<a class="button secondary" href="#wede-lesson/wede-github">GitHub chapter</a><a class="button secondary" href="#wede-portfolio">Portfolio project</a><a class="button secondary" href="#wede-debugging">Debugging Lab</a><a class="button secondary" href="#wede-elements">Elements Lab</a></nav>',
       dynamic_2: wedeUnits.map((u) => unitCard(u)).join(''),
     });
     return;

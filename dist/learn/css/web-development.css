@@ -138,3 +138,12 @@
     animation: none;
   }
 }
+
+.elements-preview {
+  padding: clamp(14px, 4vw, 28px);
+  margin-block: 16px;
+  border: 1px solid #b8d4ce;
+  border-radius: 16px;
+  background: #eef8f5;
+  color: #162d28;
+}
