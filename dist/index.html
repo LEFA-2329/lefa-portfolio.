@@ -4,20 +4,21 @@
     <!-- Browser defence in depth. Inline JavaScript and remote scripts are blocked. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'sha256-DUKsRuxjkqVfhHtadUbidWT5lfmcw1TEeyd9ue204T0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'self' 'sha256-ThK0C3Kf/ZdU5tl66KNcedF6OUjNsmRgW2xyVz9CTkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta charset="utf-8" />
     <meta content="width=device-width,initial-scale=1" name="viewport" />
     <meta
-      content="Explore Lefa Malatji’s software development, PostgreSQL projects and Sepedi-English NLP research. Lecturer and MSc Computer Science candidate in Johannesburg."
+      content="Lefa Malatji develops web applications, APIs and database systems, and researches Sepedi-English natural language processing."
       name="description"
     />
-    <title>Lefa Malatji | Software Developer &amp; NLP Researcher</title>
+    <title>Lefa Malatji | Software Developer &amp; AI/NLP Researcher</title>
     <link href="./portfolio/styles/portfolio-layout.css?v=polish-2" rel="stylesheet" />
     <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml" />
     <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon" />
     <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3" />
+    <link rel="stylesheet" href="./portfolio/styles/professional-dark.css?v=2" />
     <link rel="canonical" href="https://lefamalatji.co.za/" />
     <meta name="author" content="Lefa Malatji" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -25,7 +26,7 @@
     <meta property="og:site_name" content="Lefa Malatji Portfolio" />
     <meta
       property="og:title"
-      content="Lefa Malatji | Software Developer &amp; NLP Researcher"
+      content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher"
     />
     <meta
       property="og:description"
@@ -40,7 +41,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Lefa Malatji | Software Developer &amp; NLP Researcher"
+      content="Lefa Malatji | Software Developer &amp; AI/NLP Researcher"
     />
     <meta
       name="twitter:description"
@@ -68,8 +69,8 @@
             "@type": "ProfilePage",
             "@id": "https://lefamalatji.co.za/#profile",
             "url": "https://lefamalatji.co.za/",
-            "name": "Lefa Malatji | Software Developer & NLP Researcher",
-            "description": "Explore Lefa Malatji’s software development, PostgreSQL projects and Sepedi-English NLP research. Lecturer and MSc Computer Science candidate in Johannesburg.",
+            "name": "Lefa Malatji | Software Developer & AI/NLP Researcher",
+            "description": "Lefa Malatji develops web applications, APIs and database systems, and researches Sepedi-English natural language processing.",
             "mainEntity": {
               "@id": "https://lefamalatji.co.za/#person"
             },
@@ -114,43 +115,32 @@
       <nav class="wrap">
         <a aria-label="Lefa Malatji home" class="logo" href="#">LM<span>.</span></a>
         <div class="links">
-          <a href="#work"> Selected work </a>
-          <a href="#expertise"> Expertise </a>
+          <a href="#work"> Work </a>
+          <a href="#expertise"> Technical skills </a>
           <a href="#about"> About </a>
+          <a href="./cv/"> CV </a>
           <a href="./services/"> Services </a>
         </div>
-        <a class="nav-cta" href="#contact"> Let's connect </a>
+        <a class="nav-cta" href="#contact"> Contact </a>
       </nav>
     </header>
-    <main class="wrap">
+    <main>
+      <div class="wrap">
       <div class="hero">
         <div>
           <div class="status">
-            <span class="dot"></span> Exploring opportunities in AI, software &amp; data
+            <span class="dot"></span> Open to software development &amp; AI opportunities
           </div>
-          <div class="eyebrow hero-name">LEFA MALATJI / SOFTWARE . AI . DATA</div>
-          <h1>Lefa Malatji.<br />Software developer.<br /><em>NLP researcher.</em></h1>
+          <div class="eyebrow hero-name">LEFA MALATJI / SOFTWARE ENGINEERING &amp; APPLIED AI</div>
+          <h1>Software developer.<br /><em>AI &amp; NLP researcher.</em></h1>
           <p class="intro">
-            I'm Lefa Malatji, a software developer, NLP researcher and lecturer building
-            at the intersection of intelligent systems, applications and data.
+            I build web applications, REST APIs and database-backed systems, using C#, ASP.NET Core, JavaScript and PostgreSQL. I also conduct NLP research and lecture in programming
+            and databases at Rosebank College.
           </p>
           <div class="actions">
-            <a class="btn primary" href="#work"> Explore my work </a>
-            <a class="btn" download="" href="./Lefa-Malatji-CV.pdf?v=10"> Download CV </a>
-            <a
-              class="btn"
-              href="https://wa.me/27697294309?text=Hi%20Lefa%2C%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity."
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              WhatsApp me
-            </a>
-            <a
-              class="btn"
-              href="mailto:lazylefa@gmail.com?subject=Career%20opportunity%20-%20Portfolio%20enquiry"
-            >
-              Email me
-            </a>
+            <a class="btn primary" href="#work">View selected work</a>
+            <a class="btn" download="Lefa-Malatji-CV.pdf" href="./Lefa-Malatji-CV.pdf?v=12">Download CV</a>
+            <a class="btn" href="./cv/">Read CV</a>
           </div>
         </div>
         <figure class="portrait-card">
@@ -171,11 +161,9 @@
         </figure>
       </div>
       <div class="credibility">
-        <span><strong>1 year</strong> Software development internship</span>
-        <span
-          ><strong>MSc candidate</strong> Computer Science . University of Limpopo</span
-        >
-        <span><strong>Published research</strong> Sepedi-English NLP</span>
+        <span><strong>Software engineering</strong>Web applications, REST APIs and databases</span>
+        <span><strong>Applied AI research</strong>Published work in Sepedi-English NLP</span>
+        <span><strong>Technical education</strong>Lecturer in programming and databases</span>
       </div>
       <div class="strip">
         <span> AI &amp; NLP RESEARCH </span>
@@ -188,9 +176,9 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">01 / Selected work</div>
-            <h2>Ideas, built into practice.</h2>
+            <h2>Selected projects</h2>
             <div class="small">
-              Research and engineering projects, with the details behind the work.
+              Live products, application development and applied language technology research.
             </div>
           </div>
           <div aria-label="Filter projects" class="filters">
@@ -492,11 +480,11 @@
         </div>
         <p aria-live="polite" class="small" id="filter-status">Showing 8 projects</p>
       </section>
-    </main>
+    </div>
     <div class="skills-section">
       <section class="wrap" id="expertise">
         <div class="eyebrow">02 / Technical focus</div>
-        <h2>One foundation.<br />Multiple ways to solve.</h2>
+        <h2>Technical skills</h2>
         <div class="skills-grid">
           <div>
             <span class="skill-number"> / 01 </span>
@@ -546,58 +534,53 @@
         </div>
       </section>
     </div>
-    <main class="wrap">
+    <div class="wrap">
       <section class="about" id="about">
         <div>
           <div class="eyebrow">03 / Behind the work</div>
-          <h2>A researcher’s curiosity.<br />A developer’s mindset.</h2>
+          <h2>Engineering, research<br />and technical education.</h2>
           <p>
-            I work across software development, natural language processing and teaching.
-            My research centres on Sepedi-English text generation and the challenges of
-            building language models with limited data.
+            I develop software across the interface, application and data layers, with
+            practical experience in web development, REST APIs and relational database
+            design. My NLP research examines text generation for low-resource languages.
           </p>
           <p>
-            My background combines Computer Science and Statistics, with a focus on
-            problem analysis, database design and reliable software. I work with Git,
-            GitHub and Docker, and have experience in an Agile environment.
+            My background in Computer Science and Statistics informs a structured approach
+            to application architecture, data and evaluation. I work with C#, ASP.NET Core,
+            JavaScript, PHP and PostgreSQL, alongside Git, GitHub and Docker.
           </p>
           <p>
-            As a lecturer at Rosebank College, I help students connect programming
-            concepts with practical problem solving. That same focus on clarity shapes how
-            I approach software and data.
+            At Rosebank College, I teach programming and databases through practical
+            demonstrations and project-based learning. I also build learning tools
+            that support hands-on exercises and independent study.
           </p>
         </div>
         <div>
-          <div class="eyebrow">Education &amp; experience</div>
+          <div class="eyebrow">Experience &amp; education</div>
           <div class="timeline">
             <div>
-              <strong> MSc in Computer Science | In progress </strong>
-              <span>University of Limpopo | 2026-present</span>
+              <strong>Lecturer and Module Lead | Rosebank College</strong>
+              <span>Teaching programming logic, C#, software development and SQL, with practical lessons and assessments.</span>
             </div>
             <div>
-              <strong> BSc (Hons) in Computer Science </strong>
-              <span
-                >University of Limpopo | 2025<br />Advanced OS, Computer Security,
-                Advanced Databases, Speech Technology and Research</span
-              >
+              <strong>Software Developer Intern | Simplifon</strong>
+              <span>One-year role developing and maintaining web applications and PostgreSQL databases.</span>
             </div>
             <div>
-              <strong> BSc in Mathematical Sciences </strong>
-              <span
-                >University of Limpopo . 2021-2024<br />Majors in Computer Science and
-                Statistics</span
-              >
+              <strong>Academic Tutor | University of Limpopo</strong>
+              <span>Three years supporting students with technical and academic problem-solving.</span>
             </div>
             <div>
-              <strong> Lecturer . Rosebank College </strong>
-              <span>Programming, software development and database concepts</span>
+              <strong>MSc Computer Science | In progress</strong>
+              <span>University of Limpopo · 2026–present. Sepedi-English NLP research.</span>
             </div>
             <div>
-              <strong> Software Developer Intern | Simplifon </strong>
-              <span
-                >One year | Developed and maintained web applications; developed and
-                managed PostgreSQL databases.</span
-              >
+              <strong>BSc (Hons) Computer Science</strong>
+              <span>University of Limpopo · 2025</span>
+            </div>
+            <div>
+              <strong>BSc Mathematical Sciences</strong>
+              <span>University of Limpopo · 2021–2024. Computer Science and Statistics.</span>
             </div>
           </div>
           <div class="publication">
@@ -615,7 +598,7 @@
       </section>
       <section class="photo-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="eyebrow">Research &amp; professional engagement</div>
-        <h2 id="gallery-title">Beyond the screen.</h2>
+        <h2 id="gallery-title">Research &amp; professional events</h2>
         <p class="small">
           Select a photo to view it larger. Swipe sideways to browse on smaller screens.
         </p>
@@ -678,10 +661,11 @@
         <div class="contact">
           <div>
             <div class="eyebrow green">04 / The next opportunity</div>
-            <h2>Let’s discuss your<br />next opportunity.</h2>
+            <h2>Let’s discuss<br />your project or role.</h2>
             <p>
-              Interested in my work? Contact me about opportunities in AI engineering,
-              software development, database administration or data analysis.
+              I am interested in software engineering, back-end development, AI engineering
+              and data-focused opportunities. For hiring, software projects or research
+              collaborations, contact me directly.
             </p>
           </div>
           <div class="contact-note">
@@ -728,7 +712,7 @@
                 GitHub
               </a>
             </div>
-            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=10">
+            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=12">
               Download CV
             </a>
           </div>
@@ -739,6 +723,7 @@
         <span> AI | Software . Data </span>
         <a href="#"> Back to top </a>
       </footer>
+    </div>
     </main>
     <dialog aria-labelledby="case-title" id="case-dialog">
       <button aria-label="Close project details" class="close">×</button>

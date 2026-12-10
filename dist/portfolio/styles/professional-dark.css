@@ -1,0 +1,89 @@
+/* Portfolio refresh: restrained editorial dark mode. */
+:root{--bg:#0d1117;--panel:#151c26;--line:#303c4b;--text:#edf2f7;--muted:#acbac9;--lime:#b1cbe0}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:rgba(13,17,23,.96);border-bottom-color:#2e3a4a;backdrop-filter:blur(12px)}
+.logo span,.green,.skill-number,.contact-links,.project-tools a{color:#b1cbe0}
+.links a,.nav-cta{color:#dae4ef}
+.nav-cta{border-radius:5px}
+.hero{padding-top:82px;padding-bottom:58px;gap:65px}
+.hero h1{font-size:clamp(42px,5vw,70px);line-height:1.12;letter-spacing:-2.8px;font-weight:680}
+.hero h1 em{color:#b1cbe0}
+.hero-name{color:#9baabb;font-size:11px;letter-spacing:1.6px}
+.hero .intro{font-size:17px;line-height:1.8;max-width:590px;color:#bdc9d6}
+.status{color:#d9e3ed;background:#18222e;border-color:#3a4a5c;font-size:12px}
+.status .dot{background:#9cb8cf}
+.btn{border-radius:5px;border-color:#405166;padding:13px 18px;justify-content:center;gap:15px;font-weight:550}
+.btn:hover,.nav-cta:hover{background:#293a4d;border-color:#7694b1}
+.btn.primary,.filter.active{background:#ccdeeb;color:#142233;border-color:#ccdeeb}
+.btn.primary:hover{background:#e4edf5}
+.portrait-card{border-radius:6px;box-shadow:none;border-color:#3b4b5d;background:#182230}
+.portrait-card img{height:445px;object-fit:cover}
+.portrait-card figcaption{background:#151c26}
+.credibility{border-color:#354355;gap:27px;margin-bottom:30px}
+.credibility span{font-size:12px;line-height:1.6}
+.credibility strong{font-size:15px}
+.strip{font-size:11px;letter-spacing:1.2px}
+section{padding:88px 0}
+h2{font-weight:680;letter-spacing:-1.6px}
+h3{font-weight:640}
+.eyebrow{letter-spacing:1.5px}
+.small{font-size:14px;line-height:1.75}
+.project{background:#151c26;border-color:#334154;border-radius:6px}
+.project-copy{padding:28px}
+.project-screenshot,.research-photo{background:#202d3b;border-color:#34475b}
+.project-screenshot img{background:#202d3b}
+.visual.store{background:#243447}
+.visual.software{background:#24374b}
+.store-search{background:#31475c;color:#eaf1f8;border-color:#63819a}
+.store-features span{border-color:#8099ad}
+.mock{background:#192938;border-color:#60809a}
+.mock-row{border-color:#3c5065}
+.chips span{font-size:11px;border-radius:3px;padding:4px 8px;color:#c1cfdd;background:#1c2938}
+.filter{color:#c1cfdb;border-color:#415066;border-radius:4px;padding:9px 13px}
+.filter:hover{background:#26374a}
+.text-btn{color:#dce8f3;border-color:#3c4c5e;text-align:left}
+.text-btn:hover{color:#fff}
+.skills-section{background:#121a25}
+.timeline{border-left-color:#46596c}
+.timeline div:before{background:#aac4dc}
+.publication{background:#192635;border-color:#3b4d5f;border-radius:5px}
+.contact{border-radius:6px;background:#192737;border-color:#3a5065}
+.contact-note{border-left-color:#a6c4da}
+.photo-gallery figure{background:#161f2b;border-radius:5px}
+.photo-gallery img{background:#161f2b}
+#photo-dialog{background:#151c26}
+footer{border-top-color:#354355}
+a:focus-visible,button:focus-visible{outline-color:#c0d9ee}
+@media(max-width:760px){.hero{padding-top:42px;gap:32px}.hero h1{font-size:clamp(38px,8vw,58px);letter-spacing:-1.9px}.portrait-card img{height:auto;max-height:450px}.credibility strong{display:block}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#111}.project,.publication{background:#fff;border-color:#bbb}}
+
+/* Keep the guide and case-study overlays consistent with the site. */
+.assistant-launch {
+  background: #ccdeeb;
+  border-color: #91a9bf;
+  border-radius: 5px;
+  color: #142233;
+}
+#assistant-panel,
+#case-dialog {
+  background: #151c26;
+  color: #edf2f7;
+  border-color: #415066;
+  border-radius: 6px;
+}
+.assistant-suggestions button {
+  background: #243447;
+  border-color: #435b71;
+  color: #dce8f3;
+  border-radius: 5px;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero { gap: 32px; }
+  .portrait-card img { height: 370px; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(34px, 9vw, 40px); }
+  .status { font-size: 11px; }
+  .assistant-launch { right: 12px; bottom: 12px; }
+}

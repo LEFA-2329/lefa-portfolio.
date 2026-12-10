@@ -2,7 +2,7 @@ export const topics = {
   experience: {
     title: 'Work experience',
     answer:
-      'Lefa is a lecturer at Rosebank College, teaching programming, software development and database concepts. He completed a one-year Software Developer internship at Simplifon, developing web applications and PostgreSQL databases. He also has three years of academic tutoring experience at the University of Limpopo.',
+      'Lefa develops web applications, REST APIs and database-backed systems. His projects include StudyLab, Diopong Primary School, Store Hub and HelpDeskHub. He lectures in programming and databases at Rosebank College. He previously completed a one-year Software Developer internship at Simplifon and three years of academic tutoring at the University of Limpopo.',
     links: [['Education and experience', '#about']],
   },
   skills: {
@@ -44,7 +44,7 @@ export const topics = {
   contact: {
     title: 'Contact Lefa',
     answer:
-      'Lefa is based in Johannesburg, South Africa, and is exploring opportunities in AI, software and data. Email lazylefa@gmail.com or WhatsApp +27 69 729 4309. For salary expectations, notice period or interview availability, please ask him directly.',
+      'Lefa is based in Johannesburg, South Africa, and is interested in software engineering, backend development, AI engineering and data-focused roles. Email lazylefa@gmail.com or WhatsApp +27 69 729 4309. For salary expectations, notice period or interview availability, please ask him directly.',
     links: [['Contact details', '#contact']],
   },
 };
