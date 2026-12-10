@@ -1,3 +1,4 @@
+import { extraElements } from './elements-lab-examples.mjs?v=1';
 import { escapeHTML as escape } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
 
 function setupLogin(form) {
@@ -174,7 +175,17 @@ const examples = [
 }
 @keyframes el-spin { to { transform: rotate(360deg); } }`,
   },
+  ...extraElements,
 ];
+
+const groups = {
+  basics: 'Original examples',
+  navigation: 'Navigation',
+  forms: 'Form controls',
+  feedback: 'Feedback and status',
+  layout: 'Cards and layout',
+  interactive: 'Interactive patterns',
+};
 
 export function renderElementsLab(view, selectedId, highlight) {
   const selected = examples.find((example) => example.id === selectedId) || examples[0];
@@ -183,7 +194,8 @@ export function renderElementsLab(view, selectedId, highlight) {
     '\n</div>';
   const css = selected.css + '\n\n' + sharedCss;
   const javascript = selected.setup
-    ? selected.setup.toString() + "\n\nsetupLogin(document.querySelector('#el-login-form'));"
+    ? selected.setup.toString() + '\n\n' + selected.setup.name +
+      "(document.querySelector('" + (selected.id === 'login' ? '#el-login-form' : '.el-demo') + "'));"
     : '';
   const code = (label, source, language, open = false) => `
     <details class="panel"${open ? ' open' : ''}>
@@ -195,12 +207,19 @@ export function renderElementsLab(view, selectedId, highlight) {
     <p class="breadcrumb"><a href="#wede">Web Development</a><span>/</span><strong>Elements Lab</strong></p>
     <h1>Elements Lab</h1>
     <p class="lede">Try a component, inspect its code and make the suggested change in VS Code.</p>
-    <nav class="button-row" aria-label="Elements Lab components">
-      ${examples.map((example) => `
-        <a class="button ${example === selected ? '' : 'secondary'}"
-          href="#wede-elements/${example.id}"${example === selected ? ' aria-current="page"' : ''}>
-          ${escape(example.title)}
-        </a>`).join('')}
+    <nav aria-label="Elements Lab components">
+      <p>${examples.length} components</p>
+      ${Object.entries(groups).map(([group, label]) => `
+        <details class="panel"${(selected.group || 'basics') === group ? ' open' : ''}>
+          <summary>${label}</summary>
+          <div class="button-row">
+            ${examples.filter((example) => (example.group || 'basics') === group).map((example) => `
+              <a class="button ${example === selected ? '' : 'secondary'}"
+                href="#wede-elements/${example.id}"${example === selected ? ' aria-current="page"' : ''}>
+                ${escape(example.title)}
+              </a>`).join('')}
+          </div>
+        </details>`).join('')}
     </nav>
     <section class="panel">
       <h2>${escape(selected.title)}</h2>
@@ -219,5 +238,5 @@ export function renderElementsLab(view, selectedId, highlight) {
   const style = document.createElement('style');
   style.textContent = css;
   view.prepend(style);
-  if (selected.setup) selected.setup(view.querySelector('#el-login-form'));
+  if (selected.setup) selected.setup(view.querySelector(selected.id === 'login' ? '#el-login-form' : '.el-demo'));
 }

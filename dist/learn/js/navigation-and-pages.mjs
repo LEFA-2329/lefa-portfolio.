@@ -4,8 +4,8 @@ import {
   renderLearningGuide,
 } from './shared/learning-guides.mjs?v=72';
 // Application composition root. Feature modules own their page state and events.
-import { renderWedePage } from './web-development/web-development-pages.mjs?v=elements-73';
-import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=elements-73';
+import { renderWedePage } from './web-development/web-development-pages.mjs?v=elements-74';
+import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=elements-74';
 import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=breadcrumb-58';
 import { createProgrammingTaskPages } from './programming-logic/programming-task-pages.mjs?v=breadcrumb-58';
 import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=breadcrumb-58';
