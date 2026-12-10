@@ -1,4 +1,4 @@
-import { renderElementsLab } from './elements-lab.mjs?v=2';
+import { renderElementsLab } from './elements-lab.mjs?v=3';
 import { languageSteps, tutorials } from './content/tutorials.mjs?v=wede-66';
 import { wedeUnits, wedeLessons } from './content/course.mjs?v=wede-66';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
