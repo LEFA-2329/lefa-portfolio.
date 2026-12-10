@@ -52,7 +52,7 @@
     const input = form.querySelector('textarea');
     const log = panel.querySelector('#assistant-messages');
     panel.querySelector('#assistant-status').textContent =
-      'Ask in your own words about Lefa. This free guide finds relevant portfolio information; it does not generate new facts. Questions stay in your browser.';
+      'Browse prepared answers about my experience, projects, skills and research. You can also search these portfolio details.';
     function message(who, text, links = []) {
       const article = document.createElement('article');
       article.className = 'assistant-message';

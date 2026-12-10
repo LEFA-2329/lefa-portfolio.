@@ -160,7 +160,7 @@ def make_html():
   <link rel="stylesheet" href="./cv.css?v=1">
 </head>
 <body>
-  <nav class="cv-nav"><a href="../">← Portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=13" download>Download PDF ↓</a></nav>
+  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=13" download>Download PDF</a></nav>
   <main>
     <header><div class="eyebrow">Curriculum vitae</div><h1>{h(NAME)}</h1><p class="role">{h(TITLE)}</p><p class="contact">Johannesburg, South Africa · <a href="tel:+27697294309">+27 69 729 4309</a> · <a href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</a><br>{links}</p></header>
     <section><h2>Professional profile</h2><p>{h(SUMMARY)}</p></section>

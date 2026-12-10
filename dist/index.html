@@ -12,7 +12,7 @@
     <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml">
     <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon">
     <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3">
-    <link rel="stylesheet" href="./portfolio/styles/editorial-portfolio.css?v=2">
+    <link rel="stylesheet" href="./portfolio/styles/editorial-portfolio.css?v=3">
     <link rel="canonical" href="https://lefamalatji.co.za/">
     <meta name="author" content="Lefa Malatji">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -88,7 +88,7 @@
     <!-- Edit the portfolio sections in this file. Project stories: portfolio/project-stories/*.html. -->
     <!-- Header and navigation -->
     <aside class="profile-sidebar" aria-label="Profile and navigation">
-  <a class="profile-brand" href="#top" aria-label="Lefa Malatji home">LM<span>/</span></a>
+  <a class="profile-brand" href="#top" aria-label="Lefa Malatji home">LM</a>
   <img class="profile-portrait" src="./images/lefa-blue-suit.jpg" alt="Lefa Malatji in a blue suit" width="800" height="941" fetchpriority="high">
   <div class="profile-identity">
     <p class="profile-name">Lefa Malatji</p>
@@ -96,11 +96,12 @@
     <p class="profile-location">Johannesburg, South Africa</p>
   </div>
   <nav class="profile-nav" aria-label="Portfolio navigation">
-    <a href="#work">Projects <span>01</span></a>
-    <a href="#expertise">Technical skills <span>02</span></a>
-    <a href="#about">Experience &amp; research <span>03</span></a>
-    <a href="#contact">Contact <span>04</span></a>
-    <a href="./services/">Services <span aria-hidden="true">05</span></a>
+    <a href="#work">Projects</a>
+    <a href="#expertise">Technical skills</a>
+    <a href="#about">Experience &amp; research</a>
+    <a href="#contact">Contact</a>
+    <a href="./services/">Services</a>
+    <button type="button" id="assistant-launch" class="profile-faq" aria-haspopup="dialog" aria-controls="assistant-panel">Portfolio FAQ</button>
   </nav>
   <div class="profile-actions">
     <a class="profile-primary" href="./Lefa-Malatji-CV.pdf?v=13" download="Lefa-Malatji-CV.pdf">Download CV</a>
@@ -114,29 +115,16 @@
 </aside>
     <main class="portfolio-content" id="main-content">
       <section class="profile-intro" id="top" aria-labelledby="intro-title">
-  <div class="intro-kicker">Software development / Applied AI</div>
-  <h1 id="intro-title">Web applications, APIs<br class="desktop-break"> &amp; database systems.</h1>
-  <p class="intro-description">I develop web applications, REST APIs and relational database systems with C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. I also research low-resource language generation and lead technical modules at Rosebank College.</p>
-  <div class="intro-details">
-    <div>
-<span>Current role</span><strong>Lecturer &amp; Module Lead</strong>
-</div>
-    <div>
-<span>Research</span><strong>Published NLP researcher</strong>
-</div>
-    <div>
-<span>Education</span><strong>MSc Computer Science (in progress)</strong>
-</div>
-  </div>
+  <h1 id="intro-title">Web applications, APIs and database systems</h1>
+  <p class="intro-description">I develop web applications, REST APIs and relational database systems with C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. I am a Lecturer and Module Lead at Rosebank College and an MSc Computer Science candidate researching low-resource language generation. My NLP research has been published.</p>
   <div class="intro-links">
-<a href="#work">Explore projects</a><a href="#contact">Get in touch</a>
+<a href="#work">View projects</a><a href="#contact">Contact me</a>
 </div>
 </section><section id="work">
         <div class="section-head">
           <div>
-            <div class="eyebrow">01 / Selected work</div>
             <h2>Projects</h2>
-            <div class="small">Selected applications, research and collaborative work. Each entry describes what I built and the tools used.</div>
+            <div class="small">Software projects and NLP research.</div>
           </div>
           <div aria-label="Filter projects" class="filters">
             <button aria-pressed="true" class="filter active" data-filter="all">
@@ -157,7 +145,7 @@
               <figcaption>Live application screenshot. Select to enlarge.</figcaption>
             </figure>
             <div class="project-copy">
-              <div class="eyebrow green">Live learning application . In development</div>
+              <div class="eyebrow green">Live learning platform</div>
               <h3>StudyLab</h3>
               <p class="small">A browser-based learning platform covering programming logic, software development and introductory through advanced databases.</p>
               <p class="small">
@@ -166,9 +154,7 @@
                 seven fictional datasets, automatic answer checking and browser-based
                 progress.
               </p>
-              <div class="chips">
-                <span>JavaScript modules</span><span>SQL practice</span><span>Normalisation diagrams</span><span>Hadoop lessons</span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> JavaScript modules, SQL practice, Normalisation diagrams, Hadoop lessons</p>
               <nav class="project-tools" aria-label="Explore StudyLab tools">
                 <a href="./learn/#lesson/lesson-1">Lessons &amp; quizzes</a><a href="./learn/#trace">Pseudocode tracing</a><a href="./learn/#lab">Flowchart lab</a><a href="./learn/#db-advanced">Advanced databases</a><a href="./learn/#db-unit/209">Hadoop</a><a href="./learn/#db-resources">Database downloads</a>
               </nav>
@@ -179,33 +165,23 @@
           </article>
           <article class="project project-text" data-category="software">
             <div class="project-copy">
-              <div class="eyebrow green">Software development | In progress</div>
+              <div class="eyebrow green">API in development</div>
               <h3>HelpDeskHub</h3>
               <p class="small">A help desk API in development using ASP.NET Core and PostgreSQL. Implemented the relational data model, Identity integration and REST controllers for departments, users and tickets.</p>
-              <div class="chips">
-                <span> C# </span>
-                <span> ASP.NET Core </span>
-                <span> PostgreSQL </span>
-                <span> Entity Framework </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> C#, ASP.NET Core, PostgreSQL, Entity Framework</p>
               <button class="text-btn" data-case="helpdesk">Project case study</button>
             </div>
           </article>
           <article class="project project-text" data-category="ai software">
             <div class="project-copy">
-              <div class="eyebrow green">Featured project . AI &amp; software</div>
+              <div class="eyebrow green">E-commerce application</div>
               <h3>Store Hub</h3>
               <p class="small">
                 A multi-role e-commerce platform with AI-driven personalisation,
                 intelligent product search, business intelligence reporting and a
                 session-aware support chatbot.
               </p>
-              <div class="chips">
-                <span> PHP </span>
-                <span> PostgreSQL </span>
-                <span> AI features </span>
-                <span> E-commerce </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> PHP, PostgreSQL, AI features, E-commerce</p>
               <div class="project-actions">
                 <button class="text-btn" data-case="store">Project case study</button>
                 <a class="text-btn" href="https://github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform" rel="noopener noreferrer" target="_blank">
@@ -220,7 +196,7 @@
               <figcaption>Live website screenshot. Select to enlarge.</figcaption>
             </figure>
             <div class="project-copy">
-              <div class="eyebrow green">Live website | Active development</div>
+              <div class="eyebrow green">Live website</div>
               <h3>Diopong Primary School</h3>
               <p class="small">
                 A responsive school website with school information, parent guidance and a
@@ -233,13 +209,7 @@
                 feature improvements. Sepedi learning materials are marked for teacher
                 review.
               </p>
-              <div class="chips">
-                <span>HTML</span>
-                <span>CSS</span>
-                <span>JavaScript</span>
-                <span>GitHub Pages</span>
-                <span>English &amp; Sepedi</span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> HTML, CSS, JavaScript, GitHub Pages, English &amp; Sepedi</p>
               <div class="project-actions">
                 <a class="text-btn" href="./projects/diopong/">Project case study</a>
                 <a class="text-btn" href="https://diopong.lefamalatji.co.za/" target="_blank" rel="noopener noreferrer">Visit live website</a>
@@ -253,19 +223,13 @@
               <figcaption>RESEARCH &amp; PROFESSIONAL ENGAGEMENT</figcaption>
             </figure>
             <div class="project-copy">
-              <div class="eyebrow green">AI research . MSc research</div>
+              <div class="eyebrow green">MSc research</div>
               <h3>Sepedi-English text generation</h3>
               <p class="small">
                 Investigating how data scarcity affects code-switched text generation in a
                 low-resource South African language setting.
               </p>
-              <div class="chips">
-                <span> Python </span>
-                <span> NLP </span>
-                <span> FNet </span>
-                <span> LSTM </span>
-                <span> mBERT </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> Python, NLP, FNet, LSTM, mBERT</p>
               <button class="text-btn" data-case="research">Research case study</button>
             </div>
           </article>
@@ -277,11 +241,7 @@
                 An admin dashboard with key statistics, secure login and management of
                 learners, teachers, books and borrowing records.
               </p>
-              <div class="chips">
-                <span> Admin dashboard </span>
-                <span> Database management </span>
-                <span> CRUD </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> Admin dashboard, Database management, CRUD</p>
               <button class="text-btn" data-case="preschool">Project case study</button>
               <a class="text-btn" href="https://github.com/LEFA-2329/Pre-school-management-system" rel="noopener noreferrer" target="_blank">
                 View repository
@@ -297,11 +257,7 @@
                 accessing and managing airport information. Developed and tested to
                 support operational workflows.
               </p>
-              <div class="chips">
-                <span> Application design </span>
-                <span> Information management </span>
-                <span> Testing </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> Application design, Information management, Testing</p>
               <button class="text-btn" data-case="airport">Project case study</button>
               <a class="text-btn" href="https://github.com/LEFA-2329/Airport-Sky-Base-System" rel="noopener noreferrer" target="_blank">
                 View repository
@@ -310,17 +266,13 @@
           </article>
           <article class="project project-text" data-category="software">
             <div class="project-copy">
-              <div class="eyebrow green">Team project . Four contributors</div>
+              <div class="eyebrow green">Team project (four contributors)</div>
               <h3>Burzarsnet</h3>
               <p class="small">
                 A South African bursary and internship website with admin management.
                 Collaborated in a team of four to develop the platform.
               </p>
-              <div class="chips">
-                <span> Web development </span>
-                <span> Admin management </span>
-                <span> Team collaboration </span>
-              </div>
+              <p class="project-technologies"><strong>Tools:</strong> Web development, Admin management, Team collaboration</p>
               <button class="text-btn" data-case="burzarsnet">Project case study</button>
               <a class="text-btn" href="http://burzarsnet.com" rel="noopener noreferrer" target="_blank">
                 Visit website
@@ -331,11 +283,9 @@
         <p aria-live="polite" class="small" id="filter-status">Showing 8 projects</p>
       </section>
     <section class="technical-section" id="expertise">
-        <div class="eyebrow">02 / Technical focus</div>
         <h2>Technical skills</h2>
         <div class="skills-grid">
           <div>
-            <span class="skill-number"> / 01 </span>
             <h3>AI engineering</h3>
             <p>
               Language modelling and evaluation, grounded in low-resource NLP research.
@@ -346,7 +296,6 @@
             </div>
           </div>
           <div>
-            <span class="skill-number"> / 02 </span>
             <h3>Software development</h3>
             <p>
               Structured applications with clear APIs, business logic and data access.
@@ -357,7 +306,6 @@
             </div>
           </div>
           <div>
-            <span class="skill-number"> / 03 </span>
             <h3>Database systems</h3>
             <p>
               Relational design and application integration, with a growing focus on
@@ -369,7 +317,6 @@
             </div>
           </div>
           <div>
-            <span class="skill-number"> / 04 </span>
             <h3>Data analysis</h3>
             <p>
               A statistics foundation applied to corpus exploration and model comparisons.
@@ -383,7 +330,6 @@
       </section>
     <section class="about" id="about">
         <div>
-          <div class="eyebrow">03 / Behind the work</div>
           <h2>Experience &amp; research</h2>
 <p>
             I develop software across the interface, application and data layers, with
@@ -443,10 +389,9 @@
           </div>
         </section>
       <section class="photo-gallery" id="gallery" aria-labelledby="gallery-title">
-        <div class="eyebrow">Research &amp; professional engagement</div>
         <h2 id="gallery-title">Research &amp; professional events</h2>
         <p class="small">
-          Select a photo to view it larger. Swipe sideways to browse on smaller screens.
+          Select a photo to enlarge it.
         </p>
         <div class="photo-gallery-grid" tabindex="0" role="region" aria-label="Professional photo gallery. Scroll horizontally for more photos.">
           <figure>
@@ -458,7 +403,7 @@
           </figure>
           <figure>
             <img src="./images/lefa-event-portrait.jpg" alt="Lefa Malatji wearing a navy blazer and conference lanyard" width="600" height="755" loading="lazy" decoding="async">
-            <figcaption>A moment from my professional journey.</figcaption>
+            <figcaption>At the research conference.</figcaption>
           </figure>
           <figure>
             <img src="./images/lefa-conference-session.jpg" alt="Lefa Malatji seated during a conference session wearing a navy blazer" width="700" height="466" loading="lazy" decoding="async">
@@ -466,14 +411,13 @@
           </figure>
           <figure>
             <img src="./images/lefa-conference-audience.jpg" alt="Lefa Malatji seated in a conference audience wearing a grey jacket" width="657" height="700" loading="lazy" decoding="async">
-            <figcaption>Learning and connecting with the research community.</figcaption>
+            <figcaption>Conference audience.</figcaption>
           </figure>
         </div>
       </section>
       <section id="contact">
         <div class="contact">
           <div>
-            <div class="eyebrow green">04 / The next opportunity</div>
             <h2>Contact</h2>
 <p>
               I am interested in software engineering, back-end development, AI engineering
@@ -512,7 +456,6 @@
       </section>
       <footer>
         <span> © 2026 Lefa Malatji </span>
-        <span> AI | Software . Data </span>
         <a href="#"> Back to top </a>
       </footer>
     </main>
@@ -521,12 +464,9 @@
       <div id="case-content"></div>
     </dialog>
     <script type="module" src="./portfolio/scripts/portfolio-page.mjs?v=csharp-44"></script>
-    <button id="assistant-launch" class="assistant-launch" aria-haspopup="dialog" aria-controls="assistant-panel">
-      Ask about my work
-    </button>
     <dialog id="assistant-panel" aria-labelledby="assistant-title" aria-describedby="assistant-status">
       <div class="assistant-header">
-        <h2 id="assistant-title">Lefa’s portfolio guide</h2>
+        <h2 id="assistant-title">Portfolio FAQ</h2>
         <form method="dialog" class="guide-dismiss">
           <button type="submit" data-close aria-label="Close portfolio guide">
             Close
@@ -566,6 +506,6 @@
       <img id="photo-full" alt="">
       <p id="photo-caption"></p>
     </dialog>
-    <script src="./portfolio/scripts/recruiter-guide.js?v=5" defer></script>
+    <script src="./portfolio/scripts/recruiter-guide.js?v=6" defer></script>
   </body>
 </html>
