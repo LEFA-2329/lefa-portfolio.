@@ -4,7 +4,7 @@
     <!-- Browser defence in depth. Inline JavaScript and remote scripts are blocked. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; script-src 'self' 'sha256-DUKsRuxjkqVfhHtadUbidWT5lfmcw1TEeyd9ue204T0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests"
+      content="default-src 'none'; script-src 'self' 'sha256-ThK0C3Kf/ZdU5tl66KNcedF6OUjNsmRgW2xyVz9CTkQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; media-src 'self'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta charset="utf-8" />
@@ -18,7 +18,7 @@
     <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml" />
     <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon" />
     <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3" />
-    <link rel="stylesheet" href="./portfolio/styles/professional-dark.css?v=1" />
+    <link rel="stylesheet" href="./portfolio/styles/professional-dark.css?v=2" />
     <link rel="canonical" href="https://lefamalatji.co.za/" />
     <meta name="author" content="Lefa Malatji" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -118,27 +118,28 @@
           <a href="#work"> Work </a>
           <a href="#expertise"> Technical skills </a>
           <a href="#about"> About </a>
+          <a href="./cv/"> CV </a>
           <a href="./services/"> Services </a>
         </div>
         <a class="nav-cta" href="#contact"> Contact </a>
       </nav>
     </header>
-    <main class="wrap">
+    <main>
+      <div class="wrap">
       <div class="hero">
         <div>
           <div class="status">
-            <span class="dot"></span> Open to software engineering &amp; AI opportunities
+            <span class="dot"></span> Open to software development &amp; AI opportunities
           </div>
           <div class="eyebrow hero-name">LEFA MALATJI / SOFTWARE ENGINEERING &amp; APPLIED AI</div>
           <h1>Software developer.<br /><em>AI &amp; NLP researcher.</em></h1>
           <p class="intro">
-            I build web applications, REST APIs and database-backed systems, with a focus on
-            practical outcomes. I also conduct NLP research and lecture in programming
+            I build web applications, REST APIs and database-backed systems, using C#, ASP.NET Core, JavaScript and PostgreSQL. I also conduct NLP research and lecture in programming
             and databases at Rosebank College.
           </p>
           <div class="actions">
             <a class="btn primary" href="#work">View selected work</a>
-            <a class="btn" download="Lefa-Malatji-CV.pdf" href="./Lefa-Malatji-CV.pdf?v=11">Download CV</a>
+            <a class="btn" download="Lefa-Malatji-CV.pdf" href="./Lefa-Malatji-CV.pdf?v=12">Download CV</a>
             <a class="btn" href="./cv/">Read CV</a>
           </div>
         </div>
@@ -175,7 +176,7 @@
         <div class="section-head">
           <div>
             <div class="eyebrow">01 / Selected work</div>
-            <h2>Selected engineering work.</h2>
+            <h2>Selected projects</h2>
             <div class="small">
               Live products, application development and applied language technology research.
             </div>
@@ -479,11 +480,11 @@
         </div>
         <p aria-live="polite" class="small" id="filter-status">Showing 8 projects</p>
       </section>
-    </main>
+    </div>
     <div class="skills-section">
       <section class="wrap" id="expertise">
         <div class="eyebrow">02 / Technical focus</div>
-        <h2>One foundation.<br />Multiple ways to solve.</h2>
+        <h2>Technical skills</h2>
         <div class="skills-grid">
           <div>
             <span class="skill-number"> / 01 </span>
@@ -533,7 +534,7 @@
         </div>
       </section>
     </div>
-    <main class="wrap">
+    <div class="wrap">
       <section class="about" id="about">
         <div>
           <div class="eyebrow">03 / Behind the work</div>
@@ -557,14 +558,32 @@
         <div>
           <div class="eyebrow">Experience &amp; education</div>
           <div class="timeline">
-            <div><strong>Lecturer | Rosebank College</strong><span>Teaching programming logic, C#, software development and SQL, with practical lessons and assessments.</span></div>
-            <div><strong>Software Developer Intern | Simplifon</strong><span>One-year role developing and maintaining web applications and PostgreSQL databases.</span></div>
-            <div><strong>Academic Tutor | University of Limpopo</strong><span>Three years supporting students with technical and academic problem-solving.</span></div>
-            <div><strong>MSc Computer Science | In progress</strong><span>University of Limpopo · 2026–present. Sepedi-English NLP research.</span></div>
-            <div><strong>BSc (Hons) Computer Science</strong><span>University of Limpopo · 2025</span></div>
-            <div><strong>BSc Mathematical Sciences</strong><span>University of Limpopo · 2021–2024. Computer Science and Statistics.</span></div>
+            <div>
+              <strong>Lecturer and Module Lead | Rosebank College</strong>
+              <span>Teaching programming logic, C#, software development and SQL, with practical lessons and assessments.</span>
+            </div>
+            <div>
+              <strong>Software Developer Intern | Simplifon</strong>
+              <span>One-year role developing and maintaining web applications and PostgreSQL databases.</span>
+            </div>
+            <div>
+              <strong>Academic Tutor | University of Limpopo</strong>
+              <span>Three years supporting students with technical and academic problem-solving.</span>
+            </div>
+            <div>
+              <strong>MSc Computer Science | In progress</strong>
+              <span>University of Limpopo · 2026–present. Sepedi-English NLP research.</span>
+            </div>
+            <div>
+              <strong>BSc (Hons) Computer Science</strong>
+              <span>University of Limpopo · 2025</span>
+            </div>
+            <div>
+              <strong>BSc Mathematical Sciences</strong>
+              <span>University of Limpopo · 2021–2024. Computer Science and Statistics.</span>
+            </div>
           </div>
-                    <div class="publication">
+          <div class="publication">
             <div class="eyebrow green">Published research</div>
             <h3>
               Investigating Data Scarcity and Model Adaptation for Sepedi-English
@@ -579,7 +598,7 @@
       </section>
       <section class="photo-gallery" id="gallery" aria-labelledby="gallery-title">
         <div class="eyebrow">Research &amp; professional engagement</div>
-        <h2 id="gallery-title">Beyond the screen.</h2>
+        <h2 id="gallery-title">Research &amp; professional events</h2>
         <p class="small">
           Select a photo to view it larger. Swipe sideways to browse on smaller screens.
         </p>
@@ -693,7 +712,7 @@
                 GitHub
               </a>
             </div>
-            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=11">
+            <a class="btn primary print" download="" href="./Lefa-Malatji-CV.pdf?v=12">
               Download CV
             </a>
           </div>
@@ -704,6 +723,7 @@
         <span> AI | Software . Data </span>
         <a href="#"> Back to top </a>
       </footer>
+    </div>
     </main>
     <dialog aria-labelledby="case-title" id="case-dialog">
       <button aria-label="Close project details" class="close">×</button>

@@ -100,14 +100,14 @@ The guide runs locally in the visitor’s browser using prepared facts. No API k
 
 ## Regenerate the CV (optional)
 
-The generator below is a legacy template and predates the latest uploaded two-page CV. To preserve the current CV content and section order, replace the PDF directly instead of regenerating it from this script.
+The generator produces the current two-page CV. Update its content and the matching online CV in `dist/cv/index.html` together.
 
 ```bash
 python -m pip install -r requirements.txt
 python scripts/generate_cv.py
 ```
 
-The generator expects DejaVu Sans fonts under `/usr/share/fonts/truetype/dejavu/`. On other operating systems, update the `FONT` variable in the script to your local font directory.
+The generator uses standard PDF fonts and requires ReportLab.
 
 ## Content
 

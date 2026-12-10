@@ -1,116 +1,149 @@
 %PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+<<
+/F1 2 0 R /F2 3 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+<<
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+>>
 endobj
 3 0 obj
-<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+<<
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+>>
 endobj
 4 0 obj
-<< /Length 4208 >>
-stream
-0.20 0.29 0.40 RG 0.7 w 48 795 m 547 795 l S
-0.09 0.16 0.25 rg BT /F2 25 Tf 1 0 0 1 48 778.00 Tm (LEFA L. MALATJI) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.7 Tf 1 0 0 1 48 745.00 Tm (SOFTWARE DEVELOPER  |  AI & NLP RESEARCHER) Tj ET
-0.18 0.23 0.28 rg BT /F1 8.5 Tf 1 0 0 1 48 726.00 Tm (Johannesburg, South Africa  |  +27 69 729 4309  |  lazylefa@gmail.com) Tj ET
-0.18 0.23 0.28 rg BT /F1 8.3 Tf 1 0 0 1 48 712.00 Tm (lefamalatji.co.za  |  github.com/LEFA-2329  |  LinkedIn: lefa-malatji-574984276) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 687.00 Tm (PROFESSIONAL SUMMARY) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 676 m 547 676 l S
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 666.00 Tm (Software developer building web applications, REST APIs and relational database systems, with) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 653.35 Tm (practical experience in C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. Lecturer in programming) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 640.70 Tm (and databases at Rosebank College, MSc Computer Science candidate and published researcher in) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 628.05 Tm (Sepedi-English NLP.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 602.40 Tm (TECHNICAL SKILLS) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 591.4000000000001 m 547 591.4000000000001 l S
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 581.40 Tm (Software: C#, ASP.NET Core Web API, MVC, PHP, JavaScript, HTML5, CSS3, Bootstrap and REST APIs.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 565.75 Tm (Databases: PostgreSQL, SQL Server, MySQL, SQL, relational modelling, normalisation and Entity) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 553.10 Tm (Framework.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 537.45 Tm (AI and data: Python, TensorFlow/Keras, NLP, FNet, LSTM, mBERT, BLEU, ROUGE and statistics.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 521.80 Tm (Engineering: Git, GitHub, Docker, Swagger, API development and testing.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 496.15 Tm (PROFESSIONAL EXPERIENCE) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 485.1500000000002 m 547 485.1500000000002 l S
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 475.15 Tm (Lecturer | Rosebank College) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 460.15 Tm (- Teach programming logic, C#, software development, SQL and relational databases.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 444.85 Tm (- Prepare practical demonstrations, projects, assessments and student feedback.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 429.55 Tm (- Develop and use StudyLab for hands-on programming and database practice.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 409.25 Tm (Software Developer Intern | Simplifon) Tj ET
-0.18 0.23 0.28 rg BT /F1 8.4 Tf 1 0 0 1 48 394.25 Tm (One-year professional software development role) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 381.25 Tm (- Developed and maintained web-based applications.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 365.95 Tm (- Developed and managed PostgreSQL databases supporting web applications.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 345.65 Tm (Academic Tutor | University of Limpopo) Tj ET
-0.18 0.23 0.28 rg BT /F1 8.4 Tf 1 0 0 1 48 330.65 Tm (Three years) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 317.65 Tm (- Supported students with technical and academic problem-solving.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 292.35 Tm (EDUCATION) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 281.35000000000014 m 547 281.35000000000014 l S
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 271.35 Tm (MSc Computer Science | University of Limpopo | 2026-present) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 256.35 Tm (In progress. Research on data-scarcity effects in Sepedi-English text generation.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 240.70 Tm (BSc \(Hons\) Computer Science | University of Limpopo | 2025) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 225.70 Tm (BSc Mathematical Sciences | University of Limpopo | 2021-2024) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 210.70 Tm (Majors in Computer Science and Statistics.) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (mailto:lazylefa@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 254.307 730.4898 339.4365 741.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 5 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lefamalatji.co.za)
+>> /Border [ 0 0 0 ] /Rect [ 50 716.4898 84.846 727.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 6 0 obj
-<< /Length 3239 >>
-stream
-0.20 0.29 0.40 RG 0.7 w 48 795 m 547 795 l S
-0.09 0.16 0.25 rg BT /F2 23 Tf 1 0 0 1 48 778.00 Tm (PROJECTS & RESEARCH) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.2 Tf 1 0 0 1 48 746.00 Tm (Selected software engineering, applied AI and database work) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 716.00 Tm (SELECTED PROJECTS) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 705 m 547 705 l S
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 695.00 Tm (StudyLab | Interactive learning platform) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 680.00 Tm (- Built programming lessons, pseudocode tracing, flowchart tools and practical exercises.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 664.70 Tm (- Implemented SQL practice, fictional datasets, automatic checking and browser progress.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 649.40 Tm (Technologies: JavaScript, HTML, CSS, browser-based SQL.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 626.75 Tm (Diopong Primary School | Live website) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 611.75 Tm (- Developed a responsive school website with learning hub and interactive activities.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 596.45 Tm (Technologies: HTML, CSS, JavaScript, GitHub Pages.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 573.80 Tm (Store Hub | E-commerce application) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 558.80 Tm (- Built a multi-role PHP and PostgreSQL e-commerce platform.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 543.50 Tm (- Developed intelligent search, AI personalisation, reporting and a support chatbot.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 528.20 Tm (Repository: github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 505.55 Tm (HelpDeskHub | API project \(in development\)) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.1 Tf 1 0 0 1 56 490.55 Tm (- Developing ticket APIs, ASP.NET Identity and PostgreSQL-backed application data.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 475.25 Tm (Technologies: C#, ASP.NET Core, PostgreSQL and Entity Framework.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 449.60 Tm (PUBLICATION AND RESEARCH) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 438.6000000000003 m 547 438.6000000000003 l S
-0.09 0.16 0.25 rg BT /F2 10.15 Tf 1 0 0 1 48 428.60 Tm (Published research | Sepedi-English code-switching) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 413.60 Tm (Lefa L. Malatji and Thipe I. Modipa. Investigating Data Scarcity and Model Adaptation for) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 400.95 Tm (Sepedi-English Code-Switching Text-Generation.) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 385.30 Tm (Published work investigates low-resource text generation using FNet. Current MSc research examines) Tj ET
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 372.65 Tm (data scarcity and compares FNet, LSTM and mBERT.) Tj ET
-0.09 0.16 0.25 rg BT /F2 10.5 Tf 1 0 0 1 48 347.00 Tm (CONTACT) Tj ET
-0.67 0.73 0.78 RG 0.45 w 48 336.0000000000004 m 547 336.0000000000004 l S
-0.18 0.23 0.28 rg BT /F1 9.15 Tf 1 0 0 1 48 326.00 Tm (Email: lazylefa@gmail.com | Portfolio: lefamalatji.co.za | GitHub: github.com/LEFA-2329) Tj ET
-endstream
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/LEFA-2329)
+>> /Border [ 0 0 0 ] /Rect [ 92.598 716.4898 122.162 727.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 7 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.linkedin.com/in/lefa-malatji-574984276)
+>> /Border [ 0 0 0 ] /Rect [ 129.914 716.4898 165.824 727.8898 ] /Subtype /Link /Type /Annot
+>>
 endobj
 8 0 obj
-<< /Type /Catalog /Pages 3 0 R >>
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R ] /Contents 16 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 15 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
 endobj
 9 0 obj
-<< /Title (Lefa Malatji - Curriculum Vitae) /Author (Lefa Malatji) >>
+<<
+/A <<
+/S /URI /Type /Action /URI (https://lefamalatji.co.za/learn/)
+>> /Border [ 0 0 0 ] /Rect [ 109.312 728.6898 257.24 741.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+10 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://diopong.lefamalatji.co.za/)
+>> /Border [ 0 0 0 ] /Rect [ 187.555 672.6898 252.972 685.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+11 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform)
+>> /Border [ 0 0 0 ] /Rect [ 111.754 616.6898 238.903 629.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+12 0 obj
+<<
+/Annots [ 9 0 R 10 0 R 11 0 R ] /Contents 17 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 15 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+13 0 obj
+<<
+/PageMode /UseNone /Pages 15 0 R /Type /Catalog
+>>
+endobj
+14 0 obj
+<<
+/Author (Lefa Malatji) /CreationDate (D:20261210113759+02'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261210113759+02'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Lefa Malatji | Curriculum Vitae) /Trapped /False
+>>
+endobj
+15 0 obj
+<<
+/Count 2 /Kids [ 8 0 R 12 0 R ] /Type /Pages
+>>
+endobj
+16 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1799
+>>
+stream
+GauHKD0)FP'`O\2EFq8\Yq9Ab6(spn.W3I>iX4B+G5C;-=(DD<H3$r+qr<#U^-msd8_/&?':"o*T')X,]Nc0cr);q]5mm,4LGo;M<"8aCW4K'_mt0S,r,j0,/PS+6+IcP92cT_ALbCH-GEIHZK<@KIL7uanfBA#t$$[8%F&m-POj19kH#9:XX(o*GZECPd9`lGn(Xt;f[&N!l.C<>@,;:;J.DNgj'm^VXEDRr]$B)D>oI'.CJH)r0]^r_.GL2?'fbdS1*rCJ8[a-DLmHCii=sc^(&618M[1JV'=ZQaR<kFfo>6j@+d"U.3!tDW?T\!3J\X)OiCiJc+5/YHbD?"plkP!9-DXKK5C)t]s:#TTI&6UkbX_hJ('Ec*Yi'dJOKEa$sG2RkU-P#d>O,eQKFs\%UHO)jQNB;lOj#Qh/GNDL:nS$aBG\!R=Uot><:;mBiF=NR&\n6#HA[Ih*4HdKi<B1;2L8cDRlkbUaa$Ph&k\\;U.lFP36N1+7R.&q,Pf/CuYd>"Hg--b>1#qAS,r&Uifj]7DQWM`0i1_0'pG<k%:%14+0"fZd4!?.TXm=!*Kf,IW%NNe6hVQm;G^#pF4o*ms]</b5eEqD2l6`1*,.7^6Z!$lf3/*GHBYnf4@9UWA(hXFCcmb&=:GB7hbd'PJK(Hf"%gsL_#b377%?`tI8hq[rKjn2L1bG@MKSA7ndY:K>p;ZZ_j$SlI.`(mp/AX2H&22s]?InhiX=,;g]aq7S/e,s\,8tQ3`54!tG`@AA8sli7:.]ViVNQU%BPlf6><b9:k#I7VH9k62J3nc5@K]5;>Br)#iaPXdr.5P&bjj(?"-;S$N%^_Q'"9#/kT5R,,`=,b;91a*BH^L"N<rLis$e!Rmo]KTkGIE!\Mq+NpGBQHpEro/ogo?++a*K&nsgl.Xn/(j?^6"3N!Yr<OL$,Hg2$?YMIOC@Wcb=F/lhG'+%#9h[>XX-P$fnq&TNu26LP5=i]n-^#<)O4n[i<O79H;<Frlj?32jDf:tdS%%C*%Y9o0T]c8hpLiL'fp(+5Ci9sHlT^8fYIc8cO<MFP#=f$!1GOpI%-blu>p.q\sC'ZcsZN3T'q\qoSQ'P/#:&B&:S:iU9Ca<D*CPVeb?2;9"FiKOK>iqAQi$&\u$$q6HEf_V*5S*FeaT5:D1o_Y]Uehh@8+YD)TOR(=@;^g<'j.;"D_qT@G:,/"EGogO,QtIrKm9JjnkJ@dQbVQ>L:S]G22&DmfX(O!\gPfGkZ!/<R*6s_e(8P`:ruoWhjL^8gT/](h72j(W1&AOf.PK-0G<jGm`9e%BGjI>(N?2:0T#ILB)J<!F*>!%0E<(Gf16,8FbMi]e3!tteB&KC;=jEJ3d-d96PbgV-P_'HYdHIt9Wan<*c$HE)ePg'9&eY>4M54S'Z,6a]9dk\o-E@c,_HcdFVU'Lb%Cor4*UU(Z>/X:hfN6i)lM[k;aEMr32oD6>O5CIRf5'rXRGU-l(u)s[3hiP$n^n"pXe"nBTiDX!h4;!7..5*bNIL4W=`>[snjfj6]7K.Q-$[U8.HYceZVreP<&7:@M)I,7)7?R\NcBD^"F.l&DW"BPAVSEpRnM2dp0T=:JrK5ai;-\cQb^^8;4%HM'RaBeI_2?+4XZ9b5o2Q(>IDc")\:8a$%%p4ZCD<h50XGS#75a%o:BuS"bR%t#mN=&;sAW-8:pK91[udH9E#\/S3@u*0YOW1LRGihHfsaX0#V3t@"EcZ[%a'j`d"GuGsjZ%42r.6_@ir1_jaH+KCtA1c[pM+HLHDQOnaN+7F"?4fi@Ae:A2]t+Z6e)(EWUn)?~>endstream
+endobj
+17 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1532
+>>
+stream
+GauHK9lJcG&A@7.%'[Oa?.c/*99utEa&*HcG3VQ>/JglcCpoM*P#TjDrUDtFAQShd[dCYa!/YNS1N2,s1Lpd$pd=E:X9:LWiT3'#i^%l$`-6T"QOp&Bmn]H-njj=D1\F(!+S^.i*oQnSU]TEYhh)PnJ2gjP9['C9P*7e/A>?]\[#O4T+iZ\hi<1.X*Cl\+Eaq"h()"XZE'jqa-+g(ZU'9(c3IHF(,:1[)U+,&PCW]sKqA.Mo9]44i^n5!Q1>)p&3m6Af4bn/4KONq8VpQ1r^_`OY0)0$3#!q#tcb5V\LJ4W&3'dCZJ5;!YPS#$e(p'oJ^P_2g15+sQM.bH39DB1[Z^^bA?+doJ!lNV<r%<liF*n4cKgmW8JUojQi['24cX79]2mG=+00_F\Df[mUjH9d[,@9FU,7Y$n^lN=-M/Mm^-+u[6Cs'SgdS/(_o*5I'UU&n0#&9Cn?HBD_eKc&Wl$,+!(GNQGOV@(0+i\N<B2V4;/4st#gla@EdtSYWBEc&$E"<?u\_\N:V*q/7:b1,X+qls=ND$O0+l!mn1##U*@DaQ'TXh"Un@mj'5;Iq4F%G.=pB;U9f/?RI*4S[Db9>)n`3+MW+)$g/?>HI*PgDR^<+fIc!l\87?;gS%8[]A.3!cuMHp"\r`AQt81_,#!:*\@VcVGoja^ZjT)1,bFW*'TE,ZBM+)45.D]g]OH0<R2:=508Y%(G`Prj-?\bu#lg)_ND\naZJ,o-PV1MoK.&m>H-^qLa;F>V7(u6I;7Z'pq\9GA><g<ZOni*C29/$a).P4'9r@;uI'`cok\k$H^*Eh2<241/X?2Adi?Y(Hf%4mDBT2aoBbC:c=$i,:SMRS$82&D__b/`QP^BM^XR`-u.MFS7K$hg<*S:?RY8EHnh@V'WY;0D-h_@LtK<8:1sm`QYX3Q/X5*_L/$F':Cp3LRZHX/oHc$Q1T'$r'O"Itn*F>c9(ufaK&<S"gLZ+;S5o$FL=pm(A$Ag(!m_H!f2"!QOqh"&>!Ph?Kn;KCl+m4X+j?+WEttT,7i)Xsr0j26kRm98SkE6Bdo*k'pec";U[i@tYA[1&MgmsgrSZAP_Of[\O1$n>Fm5WH?qU#"[2qLf,UOCTIF%EjO.?>a3N]]#g5`8j6lYNKg`4q)''ts$Ma@(+#:]PC7i-s@BuaphrW1Z`e^?H_Y=urXbA.:ia/%iTm?cfK]]f&kEA/1Rg?:,7-AT1C1ZdR/%XZt1JG%s=42T=<0k3meM4G:s4_e(]^LGjLk+[ZDKiO9V!Z\^Y+)&bH*;e<qWlmBIa;S]HZ=/Kl9[]4)^-%CYdp=rP7l9?=>oLcBo>ehRR*e_fa7:03!RZXl<>k[oCHfR/Ka4e\L,*`Z94$1oS&"JUf:/.KZo3R^pU:62R2M$eYLMrthHGNhW3r.)/[p@*]Hc4Gps2A4]uW?WgmMQCYGg<`&m_'eCi*%MT7p!u(AQLj)m/X3oW=5?mr'&rh3?-B_.f.5^3[JK*6mWhg""'dlltlr(WH:2hYY3gm^#9X]b$WigCa9^Fu]:&V)dG4~>endstream
 endobj
 xref
-0 10
+0 18
 0000000000 65535 f 
-0000000009 00000 n 
-0000000079 00000 n 
-0000000154 00000 n 
-0000000217 00000 n 
-0000004476 00000 n 
-0000004612 00000 n 
-0000007902 00000 n 
-0000008038 00000 n 
-0000008087 00000 n 
+0000000061 00000 n 
+0000000102 00000 n 
+0000000209 00000 n 
+0000000321 00000 n 
+0000000497 00000 n 
+0000000666 00000 n 
+0000000843 00000 n 
+0000001043 00000 n 
+0000001284 00000 n 
+0000001465 00000 n 
+0000001650 00000 n 
+0000001870 00000 n 
+0000002108 00000 n 
+0000002178 00000 n 
+0000002476 00000 n 
+0000002543 00000 n 
+0000004434 00000 n 
 trailer
-<< /Size 10 /Root 8 0 R /Info 9 0 R >>
+<<
+/ID 
+[<eab186868cb8d32f63ff5a3de3bc73d8><eab186868cb8d32f63ff5a3de3bc73d8>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 14 0 R
+/Root 13 0 R
+/Size 18
+>>
 startxref
-8172
+6058
 %%EOF

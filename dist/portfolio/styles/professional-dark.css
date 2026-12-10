@@ -57,3 +57,33 @@ a:focus-visible,button:focus-visible{outline-color:#c0d9ee}
 @media(max-width:760px){.hero{padding-top:42px;gap:32px}.hero h1{font-size:clamp(38px,8vw,58px);letter-spacing:-1.9px}.portrait-card img{height:auto;max-height:450px}.credibility strong{display:block}section{padding:60px 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{background:#fff;color:#111}.project,.publication{background:#fff;border-color:#bbb}}
+
+/* Keep the guide and case-study overlays consistent with the site. */
+.assistant-launch {
+  background: #ccdeeb;
+  border-color: #91a9bf;
+  border-radius: 5px;
+  color: #142233;
+}
+#assistant-panel,
+#case-dialog {
+  background: #151c26;
+  color: #edf2f7;
+  border-color: #415066;
+  border-radius: 6px;
+}
+.assistant-suggestions button {
+  background: #243447;
+  border-color: #435b71;
+  color: #dce8f3;
+  border-radius: 5px;
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  .hero { gap: 32px; }
+  .portrait-card img { height: 370px; }
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: clamp(34px, 9vw, 40px); }
+  .status { font-size: 11px; }
+  .assistant-launch { right: 12px; bottom: 12px; }
+}
