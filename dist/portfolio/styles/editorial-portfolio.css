@@ -35,8 +35,8 @@ body.portfolio-editorial {
 .profile-name { font-size: 26px; line-height: 1.2; font-weight: 700; margin: 20px 0 6px; letter-spacing: -.9px; }
 .profile-role { color: #d5dce2; font-size: 15px; line-height: 1.55; margin: 0; }
 .profile-location { color: var(--muted); font-size: 12px; margin: 12px 0 26px; }
-.profile-nav { display: grid; gap: 0; height: auto; padding: 0; margin: 0 0 25px; }
-.profile-nav a { color: #dde3e8; font-size: 13px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.profile-nav { display: grid; grid-template-columns: minmax(0, 1fr); justify-content: stretch; gap: 0; height: auto; padding: 0; margin: 0 0 25px; }
+.profile-nav a { color: #dde3e8; font-size: 13px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; }
 .profile-nav a:first-child { border-top: 1px solid var(--line); }
 .profile-nav a span { font-size: 10px; font-variant-numeric: tabular-nums; color: #85929d; }
 .profile-nav a:hover, .profile-social a:hover { color: var(--accent); }
