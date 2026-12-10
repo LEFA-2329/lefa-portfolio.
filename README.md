@@ -42,7 +42,7 @@ Open http://localhost:8000 in your browser.
 
 ## Update the portfolio
 
-Edit page content in `dist/index.html`, styles in `dist/portfolio/styles/portfolio-layout.css`, or interactions in `dist/portfolio/scripts/portfolio-page.mjs` using Visual Studio Code, then preview locally. Replace the portrait or CV in `dist/` as needed. Commit and push your changes to keep this repository up to date.
+Edit page content in `dist/index.html`, homepage layout in `dist/portfolio/styles/editorial-portfolio.css` and shared styles in `dist/portfolio/styles/portfolio-layout.css`, or interactions in `dist/portfolio/scripts/portfolio-page.mjs` using Visual Studio Code, then preview locally. Replace the portrait or CV in `dist/` as needed. Commit and push your changes to keep this repository up to date.
 
 ## Automatic deployment
 
@@ -100,7 +100,7 @@ The guide runs locally in the visitor’s browser using prepared facts. No API k
 
 ## Regenerate the CV (optional)
 
-The generator produces the current two-page CV. Update its content and the matching online CV in `dist/cv/index.html` together.
+The generator produces both the current two-page CV and the matching online CV in `dist/cv/index.html` from shared content. Edit `scripts/generate_cv.py` and regenerate both.
 
 ```bash
 python -m pip install -r requirements.txt
