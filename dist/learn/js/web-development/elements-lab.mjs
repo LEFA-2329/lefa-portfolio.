@@ -187,6 +187,70 @@ const groups = {
   interactive: 'Interactive patterns',
 };
 
+
+const layoutCss = `
+.elements-lab-layout {
+  --lab-gap: clamp(1rem, 2vw, 1.5rem);
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.2fr);
+  align-items: start;
+  gap: var(--lab-gap);
+  margin-block-start: var(--lab-gap);
+}
+.elements-lab-nav,
+.elements-lab-content,
+.elements-lab-source {
+  display: grid;
+  gap: var(--lab-gap);
+  min-width: 0;
+}
+.elements-lab-nav > *,
+.elements-lab-content > *,
+.elements-lab-source > * {
+  min-width: 0;
+  margin: 0;
+}
+.elements-lab-layout .panel {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.elements-lab-layout details > summary {
+  cursor: pointer;
+}
+.elements-lab-links {
+  display: grid;
+  gap: 0.625rem;
+  margin-block-start: 0.875rem;
+}
+.elements-lab-links > .button {
+  justify-content: flex-start;
+  min-height: 44px;
+  margin: 0;
+  text-align: start;
+  white-space: normal;
+}
+.elements-lab-links > .button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.elements-lab-layout .elements-preview {
+  min-width: 0;
+  margin-block-start: 1.25rem;
+}
+.elements-lab-source .wede-lesson {
+  min-width: 0;
+  margin-block-start: 0.875rem;
+  overflow-x: auto;
+}
+@media (max-width: 64rem) {
+  .elements-lab-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .elements-lab-links {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  }
+}
+`;
+
 export function renderElementsLab(view, selectedId, highlight) {
   const selected = examples.find((example) => example.id === selectedId) || examples[0];
   const html = '<div class="el-demo">\n' +
@@ -207,36 +271,40 @@ export function renderElementsLab(view, selectedId, highlight) {
     <p class="breadcrumb"><a href="#wede">Web Development</a><span>/</span><strong>Elements Lab</strong></p>
     <h1>Elements Lab</h1>
     <p class="lede">Try a component, inspect its code and make the suggested change in VS Code.</p>
-    <nav aria-label="Elements Lab components">
-      <p>${examples.length} components</p>
-      ${Object.entries(groups).map(([group, label]) => `
-        <details class="panel"${(selected.group || 'basics') === group ? ' open' : ''}>
-          <summary>${label}</summary>
-          <div class="button-row">
-            ${examples.filter((example) => (example.group || 'basics') === group).map((example) => `
-              <a class="button ${example === selected ? '' : 'secondary'}"
-                href="#wede-elements/${example.id}"${example === selected ? ' aria-current="page"' : ''}>
-                ${escape(example.title)}
-              </a>`).join('')}
-          </div>
-        </details>`).join('')}
-    </nav>
-    <section class="panel">
-      <h2>${escape(selected.title)}</h2>
-      <p>${escape(selected.explanation)}</p>
-      <div class="elements-preview">${html}</div>
-    </section>
-    <section aria-label="Component source code">
-      ${code('HTML', html, 'html', true)}
-      ${code('CSS', css, 'css')}
-      ${javascript ? code('JavaScript', javascript, 'js') : '<p>Built with HTML and CSS.</p>'}
-    </section>
-    <section class="panel">
-      <h2>Try it yourself</h2>
-      <p>${escape(selected.challenge)}</p>
-    </section>`;
+    <div class="elements-lab-layout">
+      <nav class="elements-lab-nav" aria-label="Elements Lab components">
+        <p>${examples.length} components</p>
+        ${Object.entries(groups).map(([group, label]) => `
+          <details class="panel"${(selected.group || 'basics') === group ? ' open' : ''}>
+            <summary>${label}</summary>
+            <div class="elements-lab-links">
+              ${examples.filter((example) => (example.group || 'basics') === group).map((example) => `
+                <a class="button ${example === selected ? '' : 'secondary'}"
+                  href="#wede-elements/${example.id}"${example === selected ? ' aria-current="page"' : ''}>
+                  ${escape(example.title)}
+                </a>`).join('')}
+            </div>
+          </details>`).join('')}
+      </nav>
+      <div class="elements-lab-content">
+        <section class="panel">
+          <h2>${escape(selected.title)}</h2>
+          <p>${escape(selected.explanation)}</p>
+          <div class="elements-preview">${html}</div>
+        </section>
+        <section class="elements-lab-source" aria-label="Component source code">
+          ${code('HTML', html, 'html', true)}
+          ${code('CSS', css, 'css')}
+          ${javascript ? code('JavaScript', javascript, 'js') : '<p>Built with HTML and CSS.</p>'}
+        </section>
+        <section class="panel">
+          <h2>Try it yourself</h2>
+          <p>${escape(selected.challenge)}</p>
+        </section>
+      </div>
+    </div>`;
   const style = document.createElement('style');
-  style.textContent = css;
+  style.textContent = layoutCss + css;
   view.prepend(style);
   if (selected.setup) selected.setup(view.querySelector(selected.id === 'login' ? '#el-login-form' : '.el-demo'));
 }
