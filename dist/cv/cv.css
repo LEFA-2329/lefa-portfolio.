@@ -11,15 +11,15 @@ main { max-width:900px; margin:auto; padding:42px 55px; border:1px solid var(--l
 h1 { font-size:clamp(30px,5vw,44px); margin:8px 0 4px; line-height:1.15; letter-spacing:-1.7px; }
 .role { font-size:15px; color:var(--accent); font-weight:600; margin:0 0 12px; }
 .contact,.meta { font-size:13px; color:var(--muted); overflow-wrap:anywhere; }
-section { margin:34px 0 0; padding-top:0; }
+section { margin:25px 0 0; padding-top:0; }
 h2 { color:var(--accent); font-size:13px; text-transform:uppercase; letter-spacing:1px; margin:0 0 12px; }
 p { margin:7px 0; }
 h3 { font-size:16px; margin:0; line-height:1.5; }
 h3 span { font-weight:450; color:#bfc8cf; }
-article { margin:15px 0 18px; }
+article { margin:12px 0; }
 article .meta { margin:2px 0 6px; }
 ul { margin:6px 0; padding-left:20px; }
-li { margin:5px 0; }
+li { margin:2px 0; }
 dl { display:grid; grid-template-columns:175px 1fr; gap:8px 16px; margin:0; }
 dt { font-weight:600; font-size:13px; }
 dd { margin:0; color:#cbd3da; font-size:14px; }
