@@ -4,11 +4,11 @@ from html import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, PageBreak, HRFlowable
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 NAME = "Lefa Lazy Malatji"
-TITLE = "Software Developer | Backend & Database Systems | NLP Research"
+TITLE = "Software Developer, Backend and Database Systems, NLP Research"
 SUMMARY = (
     "Software developer with professional experience developing web applications and PostgreSQL databases. "
     "Builds REST APIs and database-backed applications using C#, ASP.NET Core, PHP and JavaScript. "
@@ -24,7 +24,7 @@ SKILLS = [
     ("Application development", "C#, ASP.NET Core Web API, MVC, REST APIs, PHP, JavaScript, HTML5, CSS3, Bootstrap"),
     ("Database engineering", "PostgreSQL, SQL Server, MySQL, SQL, relational modelling, normalisation, Entity Framework Core, migrations"),
     ("Engineering tools", "Git, GitHub, GitHub Actions, Docker, Swagger, API testing, Agile"),
-    ("AI and data", "Python, TensorFlow/Keras, NLP, text preprocessing, FNet, LSTM, mBERT, BLEU, ROUGE, statistical analysis"),
+    ("AI and data", "Python, TensorFlow and Keras, NLP, text preprocessing, FNet, LSTM, mBERT, BLEU, ROUGE, statistical analysis"),
 ]
 EXPERIENCE = [
     ("Lecturer & Module Lead", "Rosebank College", "Current", [
@@ -58,7 +58,7 @@ PROJECTS = [
     ]),
     ("Diopong Primary School", "Live school website", "HTML, CSS, JavaScript, GitHub Pages",
      "https://diopong.lefamalatji.co.za/", [
-        "Developed and deployed a responsive school website with a bilingual learning hub and 160 English/Sepedi activities for Grades R–7.",
+        "Developed and deployed a responsive school website with a bilingual learning hub and 160 English and Sepedi activities for Grades R to 7.",
         "Implemented grade and subject filters, interactive practice and downloadable worksheets with separate answer guidance.",
     ]),
 ]
@@ -68,9 +68,9 @@ RESEARCH = (
     "Current MSc research compares FNet, LSTM and mBERT under data-scarcity conditions, covering corpus preparation, training and model evaluation using BLEU and ROUGE."
 )
 EDUCATION = [
-    ("MSc Computer Science", "University of Limpopo", "2026–present (in progress)"),
+    ("MSc Computer Science", "University of Limpopo", "2026 to present (in progress)"),
     ("BSc Honours Computer Science", "University of Limpopo", "2025"),
-    ("BSc Mathematical Sciences (Computer Science & Statistics)", "University of Limpopo", "2021–2024"),
+    ("BSc Mathematical Sciences (Computer Science & Statistics)", "University of Limpopo", "2021 to 2024"),
 ]
 
 INK = colors.HexColor("#20262d")
@@ -93,80 +93,77 @@ def make_pdf():
         story.append(Paragraph(text, styles[style]))
     def section(text):
         add(escape(text.upper()), "section")
-        story.append(HRFlowable(width="100%", thickness=.55, color=LINE, spaceAfter=5))
     def bullets(items):
         for item in items:
             add("• " + escape(item), "bullet")
     add(escape(NAME), "name")
     add(escape(TITLE), "title")
-    add('Johannesburg, South Africa  |  +27 69 729 4309  |  <link href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</link>', "contact")
-    add("  |  ".join(f'<link href="{url}" color="#274b67">{escape(label)}</link>' for label, url in LINKS), "contact")
+    add('Johannesburg, South Africa, +27 69 729 4309, <link href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</link>', "contact")
+    add(", ".join(f'<link href="{url}" color="#274b67">{escape(label)}</link>' for label, url in LINKS), "contact")
     section("Professional profile")
     add(escape(SUMMARY))
-    section("Technical expertise")
-    for label, value in SKILLS:
-        add(f"<b>{escape(label)}:</b> {escape(value)}")
-    section("Professional experience")
-    for title, employer, date, items in EXPERIENCE:
-        add(f"{escape(title)} | {escape(employer)}", "job")
-        add(escape(date), "meta")
-        bullets(items)
-    story.append(PageBreak())
-    add("Selected projects &amp; research", "name")
-    add("Lefa Lazy Malatji  |  Software Developer", "contact")
     section("Software development projects")
     for name, status, tech, link, items in PROJECTS:
         heading = escape(name)
         if link:
             heading = f'<link href="{link}" color="#274b67">{heading}</link>'
-        add(f"{heading} | {escape(status)}", "job")
-        add(escape(tech), "meta")
+        add(heading, "job")
+        add(f"{escape(status)}. {escape(tech)}", "meta")
+        bullets(items)
+    section("Technical expertise")
+    for label, value in SKILLS:
+        add(f"<b>{escape(label)}:</b> {escape(value)}")
+    story.append(PageBreak())
+    add("Experience and education", "name")
+    add(escape(NAME), "contact")
+    section("Professional experience")
+    for title, employer, date, items in EXPERIENCE:
+        add(escape(title), "job")
+        add(f"{escape(employer)}, {escape(date)}", "meta")
         bullets(items)
     section("Research & publication")
     add("<b>" + escape(PUBLICATION) + "</b>")
     add(escape(RESEARCH))
     section("Education")
     for degree, institution, date in EDUCATION:
-        add(f"<b>{escape(degree)}</b> | {escape(date)}<br/>{escape(institution)}")
+        add(f"<b>{escape(degree)}</b><br/>{escape(institution)}, {escape(date)}")
     add("<b>Languages:</b> Sepedi and English")
     def footer(canvas, doc):
         canvas.saveState()
-        canvas.setStrokeColor(LINE)
-        canvas.line(42, 40, A4[0] - 42, 40)
         canvas.setFont("Helvetica", 8.5)
         canvas.setFillColor(MUTED)
-        canvas.drawString(42, 26, "Lefa Malatji  |  lefamalatji.co.za")
-        canvas.drawRightString(A4[0] - 42, 26, f"{doc.page} / 2")
+        canvas.drawString(42, 26, "Lefa Malatji, lefamalatji.co.za")
+        canvas.drawRightString(A4[0] - 42, 26, f"Page {doc.page} of 2")
         canvas.restoreState()
     SimpleDocTemplate(str(DIST / "Lefa-Malatji-CV.pdf"), pagesize=A4, leftMargin=42,
-                      rightMargin=42, topMargin=35, bottomMargin=49, title=f"{NAME} | Curriculum Vitae",
+                      rightMargin=42, topMargin=35, bottomMargin=49, title=f"{NAME}, Curriculum Vitae",
                       author=NAME).build(story, onFirstPage=footer, onLaterPages=footer)
 
 def make_html():
     def h(text): return escape(text)
     def bullets(items): return "<ul>" + "".join(f"<li>{h(item)}</li>" for item in items) + "</ul>"
-    experiences = "".join(f'<article><h3>{h(title)} <span>{h(employer)}</span></h3><p class="meta">{h(date)}</p>{bullets(items)}</article>' for title, employer, date, items in EXPERIENCE)
-    projects = "".join(f'<article><h3>{f"""<a href="{link}">{h(name)}</a>""" if link else h(name)} <span>{h(status)}</span></h3><p class="meta">{h(tech)}</p>{bullets(items)}</article>' for name, status, tech, link, items in PROJECTS)
+    experiences = "".join(f'<article><h3>{h(title)}</h3><p class="meta">{h(employer)}, {h(date)}</p>{bullets(items)}</article>' for title, employer, date, items in EXPERIENCE)
+    projects = "".join(f'<article><h3>{f"""<a href="{link}">{h(name)}</a>""" if link else h(name)}</h3><p class="meta">{h(status)}. {h(tech)}</p>{bullets(items)}</article>' for name, status, tech, link, items in PROJECTS)
     skills = "".join(f"<dt>{h(label)}</dt><dd>{h(value)}</dd>" for label, value in SKILLS)
-    education = "".join(f'<article><h3>{h(degree)}</h3><p class="meta">{h(institution)} · {h(date)}</p></article>' for degree, institution, date in EDUCATION)
-    links = " · ".join(f'<a href="{url}">{h(label)}</a>' for label, url in LINKS)
+    education = "".join(f'<article><h3>{h(degree)}</h3><p class="meta">{h(institution)}, {h(date)}</p></article>' for degree, institution, date in EDUCATION)
+    links = ", ".join(f'<a href="{url}">{h(label)}</a>' for label, url in LINKS)
     content = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
-  <title>{h(NAME)} | Curriculum Vitae</title>
-  <link rel="stylesheet" href="./cv.css?v=1">
+  <title>{h(NAME)}, Curriculum Vitae</title>
+  <link rel="stylesheet" href="./cv.css?v=2">
 </head>
 <body>
-  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=13" download>Download PDF</a></nav>
+  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=14" download>Download PDF</a></nav>
   <main>
-    <header><div class="eyebrow">Curriculum vitae</div><h1>{h(NAME)}</h1><p class="role">{h(TITLE)}</p><p class="contact">Johannesburg, South Africa · <a href="tel:+27697294309">+27 69 729 4309</a> · <a href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</a><br>{links}</p></header>
+    <header><div class="eyebrow">Curriculum vitae</div><h1>{h(NAME)}</h1><p class="role">{h(TITLE)}</p><p class="contact">Johannesburg, South Africa, <a href="tel:+27697294309">+27 69 729 4309</a>, <a href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</a><br>{links}</p></header>
     <section><h2>Professional profile</h2><p>{h(SUMMARY)}</p></section>
+    <section><h2>Software development projects</h2>{projects}</section>
     <section><h2>Technical expertise</h2><dl>{skills}</dl></section>
     <section><h2>Professional experience</h2>{experiences}</section>
-    <section><h2>Software development projects</h2>{projects}</section>
     <section><h2>Research &amp; publication</h2><p><strong>{h(PUBLICATION)}</strong></p><p>{h(RESEARCH)}</p></section>
     <section><h2>Education</h2>{education}<p><strong>Languages:</strong> Sepedi and English</p></section>
   </main>
