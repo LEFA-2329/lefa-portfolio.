@@ -2,7 +2,7 @@ export const topics = {
   experience: {
     title: 'Work experience',
     answer:
-      'Lefa develops web applications, REST APIs and database-backed systems. His projects include StudyLab, Diopong Primary School, Store Hub and HelpDeskHub. He lectures in programming and databases at Rosebank College. He previously completed a one-year Software Developer internship at Simplifon and three years of academic tutoring at the University of Limpopo.',
+      'Lefa develops web applications, REST APIs and database-backed systems. His projects include StudyLab, Diopong Primary School, Store Hub and HelpDeskHub. He lectures in programming and databases at Rosebank College. His software engineering experience includes a one-year software development internship at Simplifon and three years of academic tutoring at the University of Limpopo.',
     links: [['Education and experience', '#about']],
   },
   skills: {
@@ -479,9 +479,9 @@ Object.assign(topics, {
     links: [['Teaching experience', '#about']],
   },
   internship: {
-    title: 'Simplifon internship',
+    title: 'Software engineering at Simplifon',
     answer:
-      'During his one-year Software Developer internship at Simplifon, Lefa developed and maintained web-based applications and developed and managed PostgreSQL databases supporting those applications. Exact employment dates and performance metrics are not provided.',
+      'Lefa completed a one-year internship at Simplifon, developing and maintaining web applications and managing their PostgreSQL databases. His other software engineering work includes REST APIs and database-backed applications.',
     links: [['Professional experience', '#about']],
   },
   teamwork: {

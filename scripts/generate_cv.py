@@ -8,9 +8,9 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph
 
 DIST = Path(__file__).resolve().parents[1] / "dist"
 NAME = "Lefa Lazy Malatji"
-TITLE = "Software Developer"
+TITLE = "Software Engineer"
 SUMMARY = (
-    "Software developer with experience building web applications, REST APIs and relational databases. "
+    "Software engineer with experience building web applications, REST APIs and relational databases. "
     "Lecturer and Module Lead with a BSc Honours in Computer Science and published NLP research."
 )
 LINKS = [
@@ -28,8 +28,8 @@ EXPERIENCE = [
     ("Lecturer and Module Lead", "Rosebank College", "Current", [
         "Teach programming, C#, ASP.NET and databases; lead modules and develop practical learning resources.",
     ]),
-    ("Software Developer Intern", "Simplifon", "One year", [
-        "Developed and maintained web applications and PostgreSQL databases.",
+    ("Software Engineer", "Simplifon", "One-year internship", [
+        "Developed and maintained web applications and managed PostgreSQL databases supporting them.",
     ]),
     ("Academic Tutor", "University of Limpopo", "Three years", [
         "Tutored programming, web development and advanced databases.",
@@ -134,7 +134,7 @@ def make_html():
   <link rel="stylesheet" href="./cv.css?v=5">
 </head>
 <body>
-  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=17" download>Download PDF</a></nav>
+  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=18" download>Download PDF</a></nav>
   <main>
     <header><h1>{h(NAME)}</h1><p class="role">{h(TITLE)}</p><p class="contact">Johannesburg, South Africa, <a href="tel:+27697294309">+27 69 729 4309</a>, <a href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</a><br>{links}</p></header>
     <section><h2>Professional profile</h2><p>{h(SUMMARY)}</p></section>

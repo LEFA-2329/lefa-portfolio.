@@ -7,7 +7,7 @@
   launch.addEventListener('click', async () => {
     panel.showModal();
     try {
-      ready ||= import('../content/recruiter-answers.mjs?v=5').then(initialise);
+      ready ||= import('../content/recruiter-answers.mjs?v=6').then(initialise);
       await ready;
       if (panel.open) panel.querySelector('textarea').focus();
     } catch {
