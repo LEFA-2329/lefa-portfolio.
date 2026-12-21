@@ -10,8 +10,8 @@ DIST = Path(__file__).resolve().parents[1] / "dist"
 NAME = "Lefa Lazy Malatji"
 TITLE = "Software Engineer"
 SUMMARY = (
-    "Software engineer with experience building web applications, REST APIs and relational databases. "
-    "Lecturer and Module Lead with a BSc Honours in Computer Science and published NLP research."
+    "Software engineer with experience developing web applications, REST APIs and relational databases. "
+    "Lecturer and Module Lead, MSc Computer Science candidate and published NLP researcher."
 )
 LINKS = [
     ("lefamalatji.co.za", "https://lefamalatji.co.za/"),
@@ -28,8 +28,8 @@ EXPERIENCE = [
     ("Lecturer and Module Lead", "Rosebank College", "Current", [
         "Teach programming, C#, ASP.NET and databases; lead modules and develop practical learning resources.",
     ]),
-    ("Software Engineer", "Simplifon", "One-year internship", [
-        "Developed and maintained web applications and managed PostgreSQL databases supporting them.",
+    ("Software Engineering", "Simplifon", "One year", [
+        "Developed and maintained web applications; developed and managed their PostgreSQL databases.",
     ]),
     ("Academic Tutor", "University of Limpopo", "Three years", [
         "Tutored programming, web development and advanced databases.",
@@ -134,7 +134,7 @@ def make_html():
   <link rel="stylesheet" href="./cv.css?v=5">
 </head>
 <body>
-  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=18" download>Download PDF</a></nav>
+  <nav class="cv-nav"><a href="../">Back to portfolio</a><a class="download" href="../Lefa-Malatji-CV.pdf?v=19" download>Download PDF</a></nav>
   <main>
     <header><h1>{h(NAME)}</h1><p class="role">{h(TITLE)}</p><p class="contact">Johannesburg, South Africa, <a href="tel:+27697294309">+27 69 729 4309</a>, <a href="mailto:lazylefa@gmail.com">lazylefa@gmail.com</a><br>{links}</p></header>
     <section><h2>Professional profile</h2><p>{h(SUMMARY)}</p></section>
