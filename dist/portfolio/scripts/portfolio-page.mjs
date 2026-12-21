@@ -1,4 +1,35 @@
 import { renderHtmlPage } from '../../shared/render-html-page.mjs?v=csharp-44';
+// Compact, keyboard-accessible navigation on small screens.
+const navToggle = document.querySelector('.nav-toggle');
+const mainNav = document.querySelector('#primary-navigation');
+if (navToggle && mainNav) {
+  const compact = window.matchMedia('(max-width: 860px)');
+  function setNav(open) {
+    navToggle.setAttribute('aria-expanded', String(open));
+    mainNav.toggleAttribute('data-collapsed', compact.matches && !open);
+  }
+  function syncNav() {
+    navToggle.hidden = !compact.matches;
+    setNav(!compact.matches);
+  }
+  syncNav();
+  compact.addEventListener('change', syncNav);
+  navToggle.addEventListener('click', () => {
+    setNav(navToggle.getAttribute('aria-expanded') !== 'true');
+  });
+  mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (compact.matches) setNav(false);
+    });
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && compact.matches && navToggle.getAttribute('aria-expanded') === 'true') {
+      setNav(false);
+      navToggle.focus();
+    }
+  });
+}
+
 const cards = [...document.querySelectorAll('.project')];
 document.querySelectorAll('[data-filter]').forEach((btn) =>
   btn.addEventListener('click', () => {

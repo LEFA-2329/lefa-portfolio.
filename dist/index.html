@@ -12,7 +12,7 @@
     <link href="/favicon.svg?v=2" rel="icon" type="image/svg+xml">
     <link href="/favicon.ico?v=2" rel="icon" type="image/x-icon">
     <link rel="stylesheet" href="./portfolio/styles/recruiter-guide.css?v=3">
-    <link rel="stylesheet" href="./portfolio/styles/editorial-portfolio.css?v=4">
+    <link rel="stylesheet" href="./portfolio/styles/editorial-portfolio.css?v=5">
     <link rel="canonical" href="https://lefamalatji.co.za/">
     <meta name="author" content="Lefa Malatji">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -86,45 +86,68 @@
   </head>
   <body class="portfolio-editorial">
     <!-- Edit the portfolio sections in this file. Project stories: portfolio/project-stories/*.html. -->
-    <!-- Header and navigation -->
-    <aside class="profile-sidebar" aria-label="Profile and navigation">
-  <a class="profile-brand" href="#top" aria-label="Lefa Malatji home">LM</a>
-  <img class="profile-portrait" src="./images/lefa-blue-suit.jpg" alt="Lefa Malatji in a blue suit" width="800" height="941" fetchpriority="high">
-  <div class="profile-identity">
-    <p class="profile-name">Lefa Malatji</p>
-    <p class="profile-role">Software Engineer<br>NLP Researcher</p>
-    <p class="profile-location">Johannesburg, South Africa</p>
-  </div>
-  <nav class="profile-nav" aria-label="Portfolio navigation">
-    <a href="#work">Projects</a>
-    <a href="#expertise">Technical skills</a>
-    <a href="#about">Experience &amp; research</a>
-    <a href="#contact">Contact</a>
-    <a href="./services/">Services</a>
-    <button type="button" id="assistant-launch" class="profile-faq" aria-haspopup="dialog" aria-controls="assistant-panel">Portfolio FAQ</button>
-  </nav>
-  <div class="profile-actions">
-    <a class="profile-primary" href="./Lefa-Malatji-CV.pdf?v=18" download="Lefa-Malatji-CV.pdf">Download CV</a>
-    <a href="./cv/">View full CV</a>
-  </div>
-  <div class="profile-social">
-    <a href="https://github.com/LEFA-2329" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="https://www.linkedin.com/in/lefa-malatji-574984276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="mailto:lazylefa@gmail.com">Email</a>
-  </div>
-</aside>
+    <!-- Primary navigation -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="profile-brand" href="#top" aria-label="Lefa Malatji home">
+          <span class="brand-mark">LM</span>
+          <span>Lefa Malatji</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu</button>
+        <nav class="profile-nav" id="primary-navigation" aria-label="Portfolio navigation">
+          <a href="#top">Home</a>
+          <a href="#work">Projects</a>
+          <a href="#expertise">Skills</a>
+          <a href="#about">Experience</a>
+          <a href="./services/">Services</a>
+          <a href="#contact">Contact</a>
+          <button type="button" id="assistant-launch" class="profile-faq" aria-haspopup="dialog" aria-controls="assistant-panel">FAQ</button>
+        </nav>
+      </div>
+    </header>
     <main class="portfolio-content" id="main-content">
+      <!-- Portrait-led introduction -->
       <section class="profile-intro" id="top" aria-labelledby="intro-title">
-  <h1 id="intro-title">Web applications, APIs and database systems</h1>
-  <p class="intro-description">I develop web applications, REST APIs and relational database systems with C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. I am a Lecturer and Module Lead at Rosebank College and an MSc Computer Science candidate researching low-resource language generation. My NLP research has been published.</p>
-  <div class="intro-links">
-<a href="#work">View projects</a><a href="#contact">Contact me</a>
-</div>
-</section><section id="work">
+        <div class="intro-copy">
+          <p class="intro-kicker">Lefa Malatji</p>
+          <h1 id="intro-title">Software<br>Engineer.</h1>
+          <p class="intro-speciality">Web applications, APIs and databases.</p>
+          <p class="intro-description">I build software with C#, ASP.NET Core, JavaScript, PHP and PostgreSQL. I also research natural language processing for low-resource languages.</p>
+          <div class="intro-actions">
+            <a class="profile-primary" href="./Lefa-Malatji-CV.pdf?v=18" download="Lefa-Malatji-CV.pdf">Download CV</a>
+            <a class="profile-secondary" href="./cv/">View full CV</a>
+          </div>
+        </div>
+        <figure class="hero-portrait">
+          <img src="./images/lefa-blue-suit.jpg" alt="Lefa Malatji wearing a suit and tie" width="800" height="941" fetchpriority="high">
+        </figure>
+        <aside class="intro-details" aria-label="About and work">
+          <div class="intro-detail">
+            <h2>About me</h2>
+            <p>Lecturer and Module Lead at Rosebank College, published NLP researcher and MSc Computer Science candidate.</p>
+            <a class="intro-link" href="#about">Experience and research</a>
+          </div>
+          <div class="intro-detail">
+            <h2>My work</h2>
+            <p>StudyLab, HelpDeskHub, Store Hub and Diopong Primary School. Real applications built around practical needs.</p>
+            <a class="intro-link" href="#work">Explore projects</a>
+          </div>
+          <div class="intro-detail intro-connect">
+            <h2>Connect</h2>
+            <p>Johannesburg, South Africa</p>
+            <div class="profile-social">
+              <a href="https://github.com/LEFA-2329" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/lefa-malatji-574984276" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="mailto:lazylefa@gmail.com">Email</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+      <section id="work">
         <div class="section-head">
           <div>
             <h2>Projects</h2>
-            <div class="small">Software projects and NLP research.</div>
+            
           </div>
           <div aria-label="Filter projects" class="filters">
             <button aria-pressed="true" class="filter active" data-filter="all">
@@ -466,7 +489,7 @@
       <button aria-label="Close project details" class="close">×</button>
       <div id="case-content"></div>
     </dialog>
-    <script type="module" src="./portfolio/scripts/portfolio-page.mjs?v=csharp-44"></script>
+    <script type="module" src="./portfolio/scripts/portfolio-page.mjs?v=portrait-1"></script>
     <dialog id="assistant-panel" aria-labelledby="assistant-title" aria-describedby="assistant-status">
       <div class="assistant-header">
         <h2 id="assistant-title">Portfolio FAQ</h2>
