@@ -213,10 +213,43 @@ body.portfolio-editorial {
 .portfolio-content .experience-list p + .experience-meta { margin-top: 10px; }
 .portfolio-content .publication { margin: 0; border: 1px solid #363636; border-radius: 4px; padding: 20px; background: #1b1b1b; }
 .portfolio-content .publication h3 { margin: 6px 0; font-size: 18px; }
-.portfolio-content .photo-gallery-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; overflow: visible; }
-.portfolio-content .photo-gallery-grid figure { min-width: 0; margin: 0; background: #1b1b1b; border-radius: 3px; }
-.portfolio-content .photo-gallery-grid img { height: 145px; width: 100%; object-fit: cover; }
-.portfolio-content .photo-gallery-grid figcaption { font-size: 11px; line-height: 1.5; }
+/* Preserve the full composition of each conference photograph. */
+.portfolio-content .photo-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: none;
+  padding: 0;
+  overflow: visible;
+  scroll-snap-type: none;
+}
+.portfolio-content .photo-gallery-grid figure {
+  min-width: 0;
+  margin: 0;
+  background: #1b1b1b;
+  border-radius: 3px;
+  display: flex;
+  flex-direction: column;
+}
+.portfolio-content .photo-gallery-grid .photo-open {
+  display: block;
+  width: 100%;
+}
+.portfolio-content .photo-gallery-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: center;
+  background: #101010;
+}
+.portfolio-content .photo-gallery-grid figcaption {
+  flex: 1;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.55;
+}
 .portfolio-content .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; border: 0; padding: 0; background: transparent; }
 .portfolio-content .contact-note { padding-left: 20px; border-left: 1px solid var(--line); }
 .portfolio-content .contact-email { font-size: clamp(15px,2vw,22px); }
@@ -236,6 +269,13 @@ body.portfolio-editorial {
   .portfolio-content .skills-grid > div:nth-child(even) { border-left: 0; padding-left: 0; }
   .portfolio-content .contact { grid-template-columns: 1fr; }
   .portfolio-content .contact-note { padding: 0; border: 0; }
+}
+@media (max-width: 550px) {
+  .portfolio-content .photo-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+    margin-inline: auto;
+  }
 }
 @media print {
   body.portfolio-editorial { background: white; color: #111; }
