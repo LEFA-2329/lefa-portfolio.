@@ -40,8 +40,8 @@ PROJECTS = [
      "Developing a help desk API; implemented REST endpoints for departments, users and tickets, with ASP.NET Core Identity and Entity Framework Core."),
     ("Store Hub", "PHP, PostgreSQL", "https://github.com/LEFA-2329/Advanced-E-Commerce-Marketplace-Platform",
      "Developed a multi-role e-commerce platform with intelligent product search, business intelligence reporting and a session-aware support chatbot."),
-    ("Diopong Primary School", "HTML, CSS, JavaScript", "https://diopong.lefamalatji.co.za/",
-     "Developed and deployed a responsive school website with 160 bilingual learning activities for Grades R-7."),
+    ("Diopong Primary School", "HTML, CSS, JavaScript", "https://diopongprimary.co.za/",
+     "Built a responsive school website with 160 bilingual Grade R-7 activities, worksheet downloads and Ask Diopong FAQs."),
 ]
 SKILLS = [
     ("Development", "C#, ASP.NET Core, MVC, REST APIs, PHP, JavaScript, HTML, CSS, Python"),
@@ -65,7 +65,7 @@ EDUCATION = [
 PUBLICATION = "Investigating Data Scarcity and Model Adaptation for Sepedi-English Code-Switching Text-Generation."
 RESEARCH = "Co-authored published research with Thipe I. Modipa. MSc research compares FNet, LSTM and mBERT for Sepedi-English text generation."
 LANGUAGES = "Sepedi and English"
-VERSION = "20"
+VERSION = "21"
 
 def make_docx():
     doc = Document()
