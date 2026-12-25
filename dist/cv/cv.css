@@ -1,7 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #141414;
-  --paper: #1b1b1b;
+  --paper: #fff;
   --ink: #f1f1f1;
   --muted: #c5c5c5;
   --line: #404040;
@@ -39,6 +39,11 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .download.primary { background: #dedede; color: #161616; border-color: #dedede; }
 .download:hover { background: #444; color: #fff; }
 main {
+  --ink: #000;
+  --muted: #000;
+  color-scheme: light;
+  color: var(--ink);
+  line-height: 1.65;
   max-width: 900px;
   margin: auto;
   padding: 44px 52px;
@@ -53,15 +58,15 @@ h1 {
 }
 .role { font-size: 18px; font-weight: 600; margin: 0 0 9px; }
 .contact { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; margin: 0; }
-section { margin-top: 24px; }
-h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .7px; margin: 0 0 8px; }
+section { margin-top: 26px; }
+h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .7px; margin: 0 0 10px; padding-bottom: 4px; border-bottom: 1px solid #aaa; }
 h3 { font-size: 15px; line-height: 1.45; margin: 0 0 3px; }
 h3 span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 6px; }
-p { margin: 4px 0; }
-article { margin: 10px 0; }
+p { margin: 7px 0; }
+article { margin: 13px 0; }
 article p { margin: 0; }
 dl { margin: 0; }
-dl div { margin: 3px 0; }
+dl div { margin: 6px 0; }
 dt, dd { display: inline; margin: 0; }
 dt { font-weight: 600; }
 dt::after { content: ": "; }
@@ -75,7 +80,7 @@ dt::after { content: ": "; }
   @page { size: A4; margin: 14mm 17mm; }
   :root { color-scheme: light; --paper: #fff; --ink: #202020; --muted: #404040; }
   body, main { background: white; border: 0; padding: 0; font-size: 10.5pt; }
-  main { max-width: none; }
+  main { max-width: none; line-height: 1.45; }
   .cv-nav { display: none; }
   h1 { font-size: 25pt; }
   h2 { font-size: 11pt; break-after: avoid; }
