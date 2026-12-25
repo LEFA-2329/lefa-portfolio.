@@ -22,7 +22,7 @@ NAME = "Lefa Lazy Malatji"
 TITLE = "Software Engineer and NLP Researcher"
 LOCATION = "Johannesburg, South Africa"
 PHONE = "+27 69 729 4309"
-EMAIL = "lazylefa@gmail.com"
+EMAIL = "lmalatjitech@gmail.com"
 LINKS = [
     ("lefamalatji.co.za", "https://lefamalatji.co.za/"),
     ("GitHub", "https://github.com/LEFA-2329"),
@@ -63,9 +63,9 @@ EDUCATION = [
     ("BSc Mathematical Sciences (Computer Science and Statistics)", "University of Limpopo, 2021 to 2024"),
 ]
 PUBLICATION = "Investigating Data Scarcity and Model Adaptation for Sepedi-English Code-Switching Text-Generation."
-RESEARCH = "Co-authored published research with Thipe I. Modipa. MSc research compares FNet, LSTM and mBERT for Sepedi-English text generation."
+RESEARCH = "Lead researcher and first author; Thipe I. Modipa is the co-author. MSc research compares FNet, LSTM and mBERT for Sepedi-English text generation."
 LANGUAGES = "Sepedi and English"
-VERSION = "21"
+VERSION = "22"
 
 def make_docx():
     doc = Document()

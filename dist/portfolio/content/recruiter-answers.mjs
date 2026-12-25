@@ -32,7 +32,7 @@ export const topics = {
   research: {
     title: 'NLP research',
     answer:
-      'Lefa’s MSc research investigates how data scarcity affects Sepedi-English code-switched text generation using FNet, LSTM and mBERT. He co-authored published research with Thipe I. Modipa on Sepedi-English generation using FNet.',
+      'Lefa’s MSc research investigates how data scarcity affects Sepedi-English code-switched text generation using FNet, LSTM and mBERT. He led the published study on Sepedi-English generation using FNet and is its first author, with Thipe I. Modipa as co-author.',
     links: [['Research and publication', '#about']],
   },
   education: {
@@ -44,7 +44,7 @@ export const topics = {
   contact: {
     title: 'Contact Lefa',
     answer:
-      'Lefa is based in Johannesburg, South Africa, and is interested in software engineering, backend development, AI engineering and data-focused roles. Email lazylefa@gmail.com or WhatsApp +27 69 729 4309. For salary expectations, notice period or interview availability, please ask him directly.',
+      'Lefa is based in Johannesburg, South Africa, and is interested in software engineering, backend development, AI engineering and data-focused roles. Email lmalatjitech@gmail.com or WhatsApp +27 69 729 4309. For salary expectations, notice period or interview availability, please ask him directly.',
     links: [['Contact details', '#contact']],
   },
 };

@@ -41,7 +41,7 @@
     const whatsapp = event.submitter?.value === 'whatsapp';
     const url = whatsapp
       ? 'https://wa.me/27697294309?text=' + encodeURIComponent(text)
-      : 'mailto:lazylefa@gmail.com?subject=' +
+      : 'mailto:lmalatjitech@gmail.com?subject=' +
         encodeURIComponent('Project enquiry - ' + read('service')) +
         '&body=' +
         encodeURIComponent(text);

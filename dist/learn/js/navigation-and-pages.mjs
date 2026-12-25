@@ -336,7 +336,7 @@ function route() {
   const report = $('#report-content');
   if (report) {
     report.href =
-      'mailto:lazylefa@gmail.com?' +
+      'mailto:lmalatjitech@gmail.com?' +
       new URLSearchParams({
         subject: 'StudyLab content feedback',
         body:
