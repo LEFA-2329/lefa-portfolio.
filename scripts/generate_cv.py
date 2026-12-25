@@ -30,7 +30,7 @@ LINKS = [
 ]
 SUMMARY = (
     "Software engineer with practical experience developing web applications, REST APIs and relational "
-    "databases. Lecturer and Module Lead, MSc Computer Science candidate and published NLP researcher "
+    "databases. Lecturer, MSc Computer Science candidate and published NLP researcher "
     "focused on low-resource language technology."
 )
 PROJECTS = [
@@ -50,8 +50,8 @@ SKILLS = [
     ("AI and NLP", "TensorFlow, Keras, FNet, LSTM, mBERT, model evaluation"),
 ]
 EXPERIENCE = [
-    ("Lecturer and Module Lead", "Rosebank College, current",
-     "Teach programming, C#, ASP.NET and databases; lead modules and develop practical learning resources and assessments."),
+    ("Lecturer", "Rosebank College, current",
+     "Teach programming, C#, ASP.NET and databases. Develop practical learning resources and assessments."),
     ("Software Engineering", "Simplifon, one year",
      "Developed and maintained web applications and managed the PostgreSQL databases supporting them."),
     ("Academic Tutor", "University of Limpopo, three years",
@@ -66,7 +66,7 @@ PUBLICATION = "Investigating Data Scarcity and Model Adaptation for Sepedi-Engli
 PUBLICATION_AUTHORS = "Lefa L. Malatji (lead author), Thipe I. Modipa (co-author)"
 RESEARCH = "Data scarcity in Sepedi-English text generation using FNet, LSTM and mBERT."
 LANGUAGES = "Sepedi and English"
-VERSION = "23"
+VERSION = "25"
 
 def make_docx():
     doc = Document()
