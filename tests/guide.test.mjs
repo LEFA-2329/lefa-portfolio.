@@ -86,5 +86,10 @@ test('clear topic changes and unknown answers preserve factual boundaries', () =
   assert.match(getResponse('What does he teach?', r.context).cards[0].title, /Lecturing/);
   assert.match(getResponse('Is he Azure certified?').cards[0].answer, /not documented/);
   assert.ok(getResponse('What is the weather?').suggestions.length);
-  assert.match(getResponse('How do I contact him?').cards[0].answer, /lazylefa/);
+  assert.match(getResponse('How do I contact him?').cards[0].answer, /lmalatjitech@gmail\.com/);
+});
+
+test('research answers distinguish first author and co-author', () => {
+  assert.match(topics.research.answer, /first author/);
+  assert.match(topics.research.answer, /Thipe I\. Modipa as co-author/);
 });
