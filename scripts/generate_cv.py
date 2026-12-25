@@ -63,9 +63,10 @@ EDUCATION = [
     ("BSc Mathematical Sciences (Computer Science and Statistics)", "University of Limpopo, 2021 to 2024"),
 ]
 PUBLICATION = "Investigating Data Scarcity and Model Adaptation for Sepedi-English Code-Switching Text-Generation."
-RESEARCH = "Lead researcher and first author; Thipe I. Modipa is the co-author. MSc research compares FNet, LSTM and mBERT for Sepedi-English text generation."
+PUBLICATION_AUTHORS = "Lefa L. Malatji (lead author), Thipe I. Modipa (co-author)"
+RESEARCH = "Data scarcity in Sepedi-English text generation using FNet, LSTM and mBERT."
 LANGUAGES = "Sepedi and English"
-VERSION = "22"
+VERSION = "23"
 
 def make_docx():
     doc = Document()
@@ -159,7 +160,10 @@ def make_docx():
     p = add("")
     p.add_run(PUBLICATION).bold = True
     p.paragraph_format.keep_with_next = True
-    add(RESEARCH)
+    add(PUBLICATION_AUTHORS)
+    p = add("")
+    p.add_run("MSc research: ").bold = True
+    p.add_run(RESEARCH)
     p = add("")
     p.add_run("Languages: ").bold=True
     p.add_run(LANGUAGES)
@@ -231,7 +235,8 @@ def make_html():
     <section>
       <h2>Research and publication</h2>
       <p><strong>{h(PUBLICATION)}</strong></p>
-      <p>{h(RESEARCH)}</p>
+      <p>{h(PUBLICATION_AUTHORS)}</p>
+      <p><strong>MSc research:</strong> {h(RESEARCH)}</p>
       <p><strong>Languages:</strong> {h(LANGUAGES)}</p>
     </section>
   </main>
