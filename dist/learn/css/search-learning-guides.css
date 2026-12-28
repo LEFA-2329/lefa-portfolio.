@@ -215,3 +215,18 @@ footer {
 .cs-worked-problem .code-number {
   color: #ffc8e7;
 }
+
+/* Give the next section breathing room after an action group. */
+:where(.actions, .button-row, .subject-links, .resource-links, .diagram-toolbar)
+  + :is(
+    .panel,
+    .hub-grid,
+    .slides-grid,
+    .unit-grid,
+    .tools-grid,
+    .task-grid,
+    .course-topics,
+    .resource-card-grid
+  ) {
+  margin-block-start: 24px;
+}

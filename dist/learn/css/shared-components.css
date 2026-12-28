@@ -525,3 +525,20 @@
 .cs-worked-problem pre {
   overflow-x: auto;
 }
+
+/* Give the next section breathing room after an action group. */
+#view
+  :where(:not(.module-companion, .cs-lesson-layout))
+  > :where(.actions, .button-row, .subject-links, .resource-links, .diagram-toolbar)
+  + :is(
+    .panel,
+    .hub-grid,
+    .slides-grid,
+    .unit-grid,
+    .tools-grid,
+    .task-grid,
+    .course-topics,
+    .resource-card-grid
+  ) {
+  margin-block-start: 24px;
+}
