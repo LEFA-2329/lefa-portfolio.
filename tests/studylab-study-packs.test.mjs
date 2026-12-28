@@ -98,3 +98,41 @@ test('each module provides named PDF and PowerPoint resources with working downl
     assert.ok(page.includes(module.archive));
   }
 });
+
+test('PRLD study packs list ten ordered papers with matching PDF and Word memos', () => {
+  const catalog = JSON.parse(
+    readFileSync(new URL('../scripts/module-study-packs.json', import.meta.url)),
+  );
+  const bank = catalog.find((module) => module.slug === 'prld5121').practicePapers;
+  const page = readFileSync(
+    new URL('../dist/learn/study-packs/index.html', import.meta.url),
+    'utf8',
+  );
+  const files = new URL('../dist/learn/downloads/modules/', import.meta.url);
+  assert.match(page, /id="prld-practice-papers"/);
+  assert.deepEqual(
+    bank.papers.map((paper) => paper.marks),
+    [50, 50, 50, 60, 60, 100, 100, 100, 120, 120],
+  );
+  assert.ok(page.includes(bank.archive));
+  assert.equal(
+    readFileSync(new URL(bank.archive, files)).subarray(0, 2).toString(),
+    'PK',
+  );
+  for (const [index, paper] of bank.papers.entries()) {
+    assert.equal(paper.number, index + 1);
+    for (const base of [paper.questions, paper.memo]) {
+      for (const [suffix, signature] of [
+        ['pdf', '%PDF-'],
+        ['docx', 'PK'],
+      ]) {
+        const filename = base + '.' + suffix;
+        assert.ok(page.includes(filename));
+        assert.equal(
+          readFileSync(new URL(filename, files)).subarray(0, signature.length).toString(),
+          signature,
+        );
+      }
+    }
+  }
+});

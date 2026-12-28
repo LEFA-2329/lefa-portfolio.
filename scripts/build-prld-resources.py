@@ -104,16 +104,23 @@ class Resource:
         self.story.append(PageBreak())
         self.word.add_page_break()
 
-    def table(self, rows):
+    def table(self, rows, proportions=None):
         available = A4[0] - 92
         n = len(rows[0])
-        widths = [available / n] * n
+        fractions = proportions or [1 / n] * n
+        widths = [available * share for share in fractions]
         formatted = [[Paragraph(escape(str(v)), self.styles['BodyText']) for v in row] for row in rows]
         t = Table(formatted, colWidths=widths, repeatRows=1, hAlign='LEFT')
         t.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#e5eefb')), ('GRID', (0, 0), (-1, -1), 0.4, colors.HexColor('#c7d4e5')), ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 7), ('TOPPADDING', (0, 0), (-1, -1), 6)]))
         self.story.extend([t, Spacer(1, 12)])
         table = self.word.add_table(rows=1, cols=n)
         table.style = 'Light Shading Accent 1'
+        if proportions:
+            table.autofit = False
+            section = self.word.sections[0]
+            width = section.page_width - section.left_margin - section.right_margin
+            for column, share in zip(table.columns, proportions):
+                column.width = int(width * share)
         for i, val in enumerate(rows[0]):
             table.rows[0].cells[i].text = str(val)
         for row in rows[1:]:
@@ -280,6 +287,11 @@ def build():
             info = zipfile.ZipInfo(r['file'], (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, (OUT / r['file']).read_bytes())
-    return dict(slug='prld5121', title='Programming Logic . PRLD5121', description='Full current StudyLab course: foundations, decisions, loops, arrays, methods and object-oriented design.', topics=[u['title'] for u in c['units']] + ['SWITCH, two dimensional arrays and integrated project'], resources=resources, archive=archive, archiveBytes=(OUT / archive).stat().st_size)
+    spec = importlib.util.spec_from_file_location(
+        'prld_practice_exams', ROOT / 'scripts/build-prld-practice-exams.py')
+    exam_builder = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(exam_builder)
+    practice_papers = exam_builder.build_practice_exams(Resource, OUT)
+    return dict(practicePapers=practice_papers, slug='prld5121', title='Programming Logic . PRLD5121', description='Full current StudyLab course: foundations, decisions, loops, arrays, methods and object-oriented design.', topics=[u['title'] for u in c['units']] + ['SWITCH, two dimensional arrays and integrated project'], resources=resources, archive=archive, archiveBytes=(OUT / archive).stat().st_size)
 if __name__ == '__main__':
     print(json.dumps(build(), indent=2))
