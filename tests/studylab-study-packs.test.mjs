@@ -69,7 +69,7 @@ test('each module provides named PDF and PowerPoint resources with working downl
   for (const module of catalogue) {
     assert.equal(
       module.topics.length,
-      module.slug === 'prld5121'
+      ['prld5121', 'data6211'].includes(module.slug)
         ? 6
         : module.slug === 'wede5020'
           ? 7

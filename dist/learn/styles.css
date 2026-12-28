@@ -1,8 +1,8 @@
 /* Keep this order: later feature/theme rules intentionally override earlier rules. */
-@import url('./css/page-layout.css?v=section-spacing-1');
+@import url('./css/page-layout.css?v=data6211-review-1');
 @import url('./css/programming-lessons.css?v=action-spacing-1');
 @import url('./css/shared-components.css?v=companions-1');
-@import url('./css/theme-colours.css?v=41');
+@import url('./css/theme-colours.css?v=data6211-review-1');
 @import url('./css/database-pages.css?v=40');
 @import url('./css/normalisation.css?v=40');
 @import url('./css/learning-progress.css?v=40');

@@ -7,6 +7,13 @@ import {
   intermediateLessons,
   intermediateUnits,
 } from '../dist/learn/js/database/content/intermediate-lessons.mjs';
+import { sqlExamples } from '../dist/learn/js/database/sql/demo-databases-and-examples.mjs';
+const sqlById = new Map(
+  sqlExamples.map(({ id, code }) => [
+    id,
+    typeof code === 'function' ? code('postgresql') : code,
+  ]),
+);
 const out = {
   database: {
     code: 'DATA6211',
@@ -14,7 +21,13 @@ const out = {
     units: dbUnits.map((u) => ({
       ...u,
       number: u.id,
-      lessons: dbLessons.filter((l) => l.unit === u.id),
+      lessons: dbLessons
+        .filter((l) => l.unit === u.id)
+        .map((lesson) => ({
+          ...lesson,
+          sampleCode: sqlById.get(lesson.sql),
+          environment: lesson.sql ? 'browser' : 'design',
+        })),
       questions: dbLessons.find((l) => l.unit === u.id).tasks.slice(1),
     })),
   },

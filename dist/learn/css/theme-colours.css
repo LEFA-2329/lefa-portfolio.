@@ -484,7 +484,7 @@ summary:focus-visible {
     color: var(--ink);
     border-radius: 6px;
     padding: 8px 10px;
-    min-height: 42px;
+    min-height: 44px;
     font-size: 13px;
   }
   .app-shell {

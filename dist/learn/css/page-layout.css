@@ -1173,7 +1173,7 @@ html {
     background: white;
     color: var(--purple);
     border-radius: 6px;
-    min-height: 40px;
+    min-height: 44px;
     padding: 6px 13px;
     font-size: 12px;
   }

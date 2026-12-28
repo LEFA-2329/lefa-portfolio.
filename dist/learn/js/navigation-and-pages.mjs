@@ -40,7 +40,7 @@ import {
   databasePractice,
   databaseResources,
   dbLessons,
-} from './database/database-pages.mjs?v=action-spacing-1';
+} from './database/database-pages.mjs?v=data6211-review-1';
 import { sqlPage } from './database/sql/sql-workspace-page.mjs?v=csharp-44';
 import './shared/theme-settings.mjs?v=breadcrumb-58';
 import { examPage } from './programming-logic/practice-exam-page.mjs?v=csharp-44';
@@ -192,10 +192,18 @@ function updateLearningAction(page, id, task) {
   action.classList.remove('secondary');
 }
 
+function setTopicsMenu(open, restoreFocus = false) {
+  const trigger = $('#menu-toggle');
+  document.body.classList.toggle('menu-open', open);
+  trigger.setAttribute('aria-expanded', String(open));
+  $('#main').inert = open;
+  if (open) $('#course-select').focus();
+  else if (restoreFocus) trigger.focus();
+}
+
 // Route dispatch and global controls
 function route() {
-  document.body.classList.remove('menu-open');
-  $('#menu-toggle').setAttribute('aria-expanded', 'false');
+  setTopicsMenu(false);
   document.body.classList.remove('print-diagram');
   const [page, id, task] = location.hash.slice(1).split('/');
   if (page === 'learning-guide' && id && view.dataset.learningGuide === id) {
@@ -367,14 +375,42 @@ function updateReportLink() {
       }).toString();
   }
 }
-$('#menu-toggle').onclick = () => {
-  const open = document.body.classList.toggle('menu-open');
-  $('#menu-toggle').setAttribute('aria-expanded', open);
-};
+const topicsTrigger = $('#menu-toggle');
+const mobileLayout = window.matchMedia('(max-width: 760px)');
+const topicsOpen = () => topicsTrigger.getAttribute('aria-expanded') === 'true';
+topicsTrigger.onclick = () => setTopicsMenu(!topicsOpen());
+mobileLayout.addEventListener('change', () => {
+  if (!mobileLayout.matches && topicsOpen()) setTopicsMenu(false);
+});
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    document.body.classList.remove('menu-open');
-    $('#menu-toggle').setAttribute('aria-expanded', 'false');
+  if (event.key === 'Escape' && topicsOpen()) {
+    event.preventDefault();
+    setTopicsMenu(false, true);
+  }
+});
+document.addEventListener('focusin', (event) => {
+  if (
+    topicsOpen() &&
+    !$('#sidebar').contains(event.target) &&
+    event.target !== topicsTrigger
+  ) {
+    setTopicsMenu(false);
+  }
+});
+document.addEventListener('pointerdown', (event) => {
+  if (
+    topicsOpen() &&
+    !$('#sidebar').contains(event.target) &&
+    !topicsTrigger.contains(event.target)
+  ) {
+    setTopicsMenu(false, event.target === document.body);
+  }
+});
+$('#sidebar').addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (topicsOpen() && link?.getAttribute('href') === location.hash) {
+    setTopicsMenu(false);
+    $('#main').focus({ preventScroll: true });
   }
 });
 document.querySelector('.skip[href="#main"]').addEventListener('click', (event) => {

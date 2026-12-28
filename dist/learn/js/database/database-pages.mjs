@@ -322,7 +322,7 @@ export function databaseResources({ view, sidebar }) {
   view.innerHTML = renderHtmlPage('studylab/database-downloads', {
     dynamic_1:
       [
-        ['data6211', 'DATA6211 Introduction', 18, 14],
+        ['data6211', 'DATA6211 Introduction . Short revision set', 18, 14],
         ['data6222', 'DATA6222 Intermediate . Short revision set', 27, 20],
       ]
         .map(
@@ -330,12 +330,19 @@ export function databaseResources({ view, sidebar }) {
             `<h3>${title}</h3><p>${count} written revision questions and model answers, plus a ${slides}-slide editable revision deck.</p><div class="button-row"><a class="button secondary" href="./downloads/databases/${code}-questions.pdf" download>Questions PDF</a><a class="button secondary" href="./downloads/databases/${code}-questions.docx" download>Questions Word</a><a class="button secondary" href="./downloads/databases/${code}-answers.pdf" download>Answers PDF</a><a class="button secondary" href="./downloads/databases/${code}-answers.docx" download>Answers Word</a><a class="button secondary" href="./downloads/databases/${code}-revision.pptx" download>Revision PowerPoint</a></div>`,
         )
         .join('') +
-      `<h3>DATA6222 . Complete study pack</h3>
-        <p>Nine units, 27 lessons, 81 practice tasks and the matching classroom slides.</p>
+      [
+        ['DATA6211', 'Six units, 18 lessons and 72 practice tasks.'],
+        ['DATA6222', 'Nine units, 27 lessons and 81 practice tasks.'],
+      ]
+        .map(
+          ([code, coverage]) => `<h3>${code} . Complete study pack</h3>
+        <p>${coverage}</p>
         <div class="button-row">
-          <a class="button" href="./downloads/modules/DATA6222-Complete-Free-Revision.zip" download>Download study pack (ZIP)</a>
-          <a class="button secondary" href="./downloads/modules/DATA6222-Illustrated-Revision.pptx" download>Complete revision PowerPoint</a>
+          <a class="button" href="./downloads/modules/${code}-Complete-Free-Revision.zip" download>Download study pack (ZIP)</a>
+          <a class="button secondary" href="./downloads/modules/${code}-Illustrated-Revision.pptx" download>Complete revision PowerPoint</a>
         </div>`,
+        )
+        .join(''),
     dynamic_2: intermediateUnits
       .map(
         (u) =>
