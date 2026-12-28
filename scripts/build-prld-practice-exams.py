@@ -351,6 +351,62 @@ ENDMETHOD'''
           item(4,f'Explain polymorphism using a standard and priority {type_name(number).lower()} that display different information through the same Display method. State one benefit.',
                'A shared operation can use different implementations depending on the runtime object. Each subtype overrides Display. The caller can use one call even when new subtypes are added.',
                [(1,'Definition'),(2,'Shared call and subtype behaviour'),(1,'Benefit')]))
+    if number == 6:
+        groups[2] = ('Debug and test a search', (
+            item(8, 'The equipment office must return the first position of a requested label. If it is missing, return -1. Find four defects in this fragment and show how to repair them.',
+                 'Use -1 as the missing result because index 0 is valid. Start at index 0. Replace <= size with < size for zero-based bounds. Stop after the first match so a later duplicate cannot replace it.',
+                 [(2,'Missing-result value'),(2,'Initial index'),(2,'Upper bound'),(2,'First match')],
+                 'SET found = 0\nSET i = 1\nWHILE i <= size\n    IF labels[i] = target THEN\n        SET found = i\n    ENDIF\n    SET i = i + 1\nENDWHILE\nOUTPUT found'),
+            item(8, 'Write a corrected pseudocode fragment. Assume labels, target and size already exist. The same solution must handle an empty collection.',
+                 'Use a linear search because the input order is unknown. Check the bounds before accessing an element. No element is accessed when size is zero.',
+                 [(2,'Declare and initialise i and found'),(2,'Guard the array access and stop after a match'),(2,'Record the correct index and advance'),(2,'Display the result, including -1 when missing')],
+                 'DECLARE i AS INTEGER\nDECLARE found AS INTEGER\nSET i = 0\nSET found = -1\nWHILE i < size AND found = -1\n    IF labels[i] = target THEN\n        SET found = i\n    ENDIF\n    SET i = i + 1\nENDWHILE\nOUTPUT found'),
+            item(4, 'Choose two test cases that together catch the duplicate-label and empty-list errors. Give the expected outputs and explain what each checks.',
+                 'Search for "Cone" in ["Cone", "Mat", "Cone"]. Expect 0, proving the first duplicate wins and index 0 is valid. Search for "Cone" in an empty array. Expect -1 with no array access.',
+                 [(2,'Duplicate fixture with correct result and reason'),(2,'Empty fixture with correct result and reason')]),
+        ))
+    if number == 8:
+        groups[1][1][2].update(item(10,
+            'The shuttle stops at four numbered stops in order. At each stop, enter zero or more group sizes, followed by -1 for that stop. Display the boarding total per stop and then the route total. Choose appropriate conditions for both levels of repetition and write a complete solution.',
+            'Use a counted outer loop because there are exactly four stops. Use a sentinel loop inside because each stop has an unknown number of groups. Reset the stop total for each stop. Initialise the route total once.',
+            [(2,'Declarations and one route initialisation'),(2,'Four-stop outer loop and per-stop reset'),
+             (2,'Priming input and sentinel loop'),(2,'Accumulate and read again'),(2,'Per-stop and final route output')],
+            '''BEGIN
+    DECLARE stopNumber AS INTEGER
+    DECLARE groupSize AS INTEGER
+    DECLARE stopTotal AS INTEGER
+    DECLARE routeTotal AS INTEGER
+    SET routeTotal = 0
+    FOR stopNumber = 1 TO 4
+        SET stopTotal = 0
+        INPUT groupSize
+        WHILE groupSize <> -1
+            SET stopTotal = stopTotal + groupSize
+            INPUT groupSize
+        ENDWHILE
+        OUTPUT stopNumber, stopTotal
+        SET routeTotal = routeTotal + stopTotal
+    ENDFOR
+    OUTPUT routeTotal
+END'''))
+    if number == 10:
+        groups[3][1][1].update(item(10,
+            'A recycling centre counts bags for three teams over four shifts. Its grid rows are [0, 8, 4, 2], [5, 5, 2, 2], and [1, 0, 0, 0]. Decide how to use the grid to find the team with the largest total. Write the pseudocode to display the winning zero-based row index and its total. Keep the earliest team if totals tie, then give the expected outputs for the supplied grid.',
+            'Use one loop for teams and one for shifts. Row totals are 14, 14 and 1. The result is row 0 with 14 bags. Start bestTotal below the minimum valid total and replace the best row only when the new total is strictly larger.',
+            [(2,'Correct row and column bounds'),(2,'Reset and calculate each row total'),(2,'Track the best row and sum'),
+             (2,'Strict comparison and output both results'),(2,'Expected row 0 and total 14')],
+            '''SET bestTotal = -1
+FOR row = 0 TO 2
+    SET rowTotal = 0
+    FOR col = 0 TO 3
+        SET rowTotal = rowTotal + grid[row][col]
+    ENDFOR
+    IF rowTotal > bestTotal THEN
+        SET bestTotal = rowTotal
+        SET bestRow = row
+    ENDIF
+ENDFOR
+OUTPUT bestRow, bestTotal'''))
     assert [sum(i['marks'] for i in items) for _,items in groups] == marks
     return groups
 
