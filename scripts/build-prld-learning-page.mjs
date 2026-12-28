@@ -41,7 +41,7 @@ export function prldLearningPage(page, escape) {
     `
 <p class="lede">Learn the idea, trace the example, then solve a problem yourself.</p>
 <p>This route covers all 22 lessons in the current StudyLab course. Three extensions add SWITCH, two dimensional arrays and an integrated student marks project. Match it with your lecturer's official outline and assessment notation.</p>
-<div class="actions">${link('#unit/1', 'Start Unit 1')}${link('study-packs/#pack-prld5121', 'Download PRLD5121 resources')}${link('study-packs/#prld-practice-papers', 'Open 10 practice question papers')}</div>
+<div class="actions">${link('#unit/1', 'Start Unit 1')}${link('study-packs/#pack-prld5121', 'Download PRLD5121 resources')}${link('study-packs/#prld-practice-papers', 'Open practice question papers')}</div>
 <section class="panel"><h2>Your learning resources</h2><p>The expanded pack includes a full study guide, a 78-task workbook, worked answers, editable Word copies, a quick reference, revision slides and two 100-mark practice papers with separate marking guides. The slides are for revision; the guide gives the detailed teaching.</p><ol><li>Read the lesson explanation and identify its inputs, rules and outputs.</li><li>Predict the example output, then check its execution trace.</li><li>Attempt the workbook task before looking at its answer.</li><li>Record what went wrong, change an input and try again.</li><li>Complete each unit before attempting the mixed practice papers.</li></ol></section>
 <section class="panel"><h2>Choose a unit</h2>${units
       .map(

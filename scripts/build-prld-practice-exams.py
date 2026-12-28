@@ -1,4 +1,4 @@
-"""Ten original PRLD practice papers, with matched PDF and Word memos."""
+"""Twelve original PRLD practice papers, with matched PDF and Word memos."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -16,6 +16,8 @@ SPEC = [
  ('Mock exam', 'Campus shuttle service', 100, 11, 30, 'trips', 'Vehicle'),
  ('Extended exam', 'Community theatre bookings', 120, 10, 24, 'tickets', 'Booking'),
  ('Extended exam', 'Recycling centre collections', 120, 13, 32, 'bags', 'Collection'),
+ ('Mock exam', 'School robotics showcase', 100, 6, 21, 'scores', 'Entry'),
+ ('Extended exam', 'Water monitoring stations', 120, 12, 26, 'readings', 'Station'),
 ]
 ALLOCATIONS = {50: [14,22,14], 60: [10,5,15,10,10,10],
                100: [20,30,20,20,10], 120: [10,10,15,20,25,20,20]}
@@ -407,6 +409,72 @@ FOR row = 0 TO 2
     ENDIF
 ENDFOR
 OUTPUT bestRow, bestTotal'''))
+    if number == 11:
+        groups[3] = ('Sort linked scores and display a report', (
+            item(20,
+                 'A robotics showcase records four team names and scores in parallel arrays. Read each pair and sort the teams by descending score. Teams with equal scores must stay in their original order. Then call a procedure that displays both arrays in order. Trace the final report for Blue 12, Red 19, Green 12 and Gold 15.',
+                 'Use a stable bubble sort. Swap adjacent items only when the left score is strictly lower. Swap the two team names at the same time. The report is Red 19, Gold 15, Blue 12, Green 12.',
+                 [(4,'Declare both arrays and read all pairs'),(4,'Correct bubble-sort loop bounds'),
+                  (5,'Strict comparison and both swaps'),(4,'Procedure call, parameters and displayed pairs'),
+                  (3,'Correct report and ties in original order')],
+                 '''BEGIN
+    DECLARE teams[4] AS STRING
+    DECLARE scores[4] AS INTEGER
+    DECLARE i AS INTEGER
+    DECLARE last AS INTEGER
+    DECLARE scoreSwap AS INTEGER
+    DECLARE teamSwap AS STRING
+    FOR i = 0 TO 3
+        INPUT teams[i]
+        INPUT scores[i]
+    ENDFOR
+    FOR last = 3 TO 1 STEP -1
+        FOR i = 0 TO last - 1
+            IF scores[i] < scores[i + 1] THEN
+                SET scoreSwap = scores[i]
+                SET scores[i] = scores[i + 1]
+                SET scores[i + 1] = scoreSwap
+                SET teamSwap = teams[i]
+                SET teams[i] = teams[i + 1]
+                SET teams[i + 1] = teamSwap
+            ENDIF
+        ENDFOR
+    ENDFOR
+    CALL PrintReport(teams, scores, 4)
+END
+
+METHOD PrintReport(teams AS STRING[], scores AS INTEGER[], size AS INTEGER)
+    DECLARE i AS INTEGER
+    FOR i = 0 TO size - 1
+        OUTPUT teams[i], scores[i]
+    ENDFOR
+ENDMETHOD'''),
+        ))
+    if number == 12:
+        groups[3][1][1].update(item(10,
+            'A grid stores three monitoring stations as rows and four hours as columns. The rows are [8, -1, 6, -1], [10, -1, 8, 4] and [12, -1, -1, 8]. A value of -1 means missing. Write pseudocode to display the mean of the valid readings for each hour, or No readings if it has none. Give the four expected results.',
+            'For each column, visit every row. Reset both sum and count when starting a column. Ignore -1, and divide only if the count is positive. Expected in order: 10, No readings, 7, 6.',
+            [(2,'Column-first traversal and correct bounds'),(2,'Reset both accumulators'),
+             (2,'Skip missing readings and update both accumulators'),(2,'Guard division and display'),(2,'Four correct outcomes')],
+            '''DECLARE hour AS INTEGER
+DECLARE station AS INTEGER
+DECLARE total AS NUM
+DECLARE count AS INTEGER
+FOR hour = 0 TO 3
+    SET total = 0
+    SET count = 0
+    FOR station = 0 TO 2
+        IF grid[station][hour] <> -1 THEN
+            SET total = total + grid[station][hour]
+            SET count = count + 1
+        ENDIF
+    ENDFOR
+    IF count > 0 THEN
+        OUTPUT total / count
+    ELSE
+        OUTPUT "No readings"
+    ENDIF
+ENDFOR'''))
     assert [sum(i['marks'] for i in items) for _,items in groups] == marks
     return groups
 
@@ -529,7 +597,7 @@ def build_practice_exams(Resource, output):
                 document.save(base,word=True)
                 pair['memo' if memo else 'questions']=base
             papers.append(dict(number=number,title=name,style=kind,marks=total,minutes=minutes,**pair))
-    archive = 'PRLD5121-Ten-Practice-Papers-and-Memos.zip'
+    archive = 'PRLD5121-Twelve-Practice-Papers-and-Memos.zip'
     with ZipFile(output / archive, 'w', ZIP_DEFLATED) as bundle:
         position = 0
         for paper in papers:
@@ -540,4 +608,6 @@ def build_practice_exams(Resource, output):
                     entry = ZipInfo(f'{position:02d}-{filename}', (2026, 1, 1, 0, 0, 0))
                     entry.compress_type = ZIP_DEFLATED
                     bundle.writestr(entry, (output / filename).read_bytes())
+    # Keep older direct download links usable.
+    (output / 'PRLD5121-Ten-Practice-Papers-and-Memos.zip').write_bytes((output / archive).read_bytes())
     return dict(archive=archive, papers=papers)

@@ -99,7 +99,7 @@ test('each module provides named PDF and PowerPoint resources with working downl
   }
 });
 
-test('PRLD study packs list ten ordered papers with matching PDF and Word memos', () => {
+test('PRLD study packs list twelve ordered papers with matching PDF and Word memos', () => {
   const catalog = JSON.parse(
     readFileSync(new URL('../scripts/module-study-packs.json', import.meta.url)),
   );
@@ -112,7 +112,7 @@ test('PRLD study packs list ten ordered papers with matching PDF and Word memos'
   assert.match(page, /id="prld-practice-papers"/);
   assert.deepEqual(
     bank.papers.map((paper) => paper.marks),
-    [50, 50, 50, 60, 60, 100, 100, 100, 120, 120],
+    [50, 50, 50, 60, 60, 100, 100, 100, 120, 120, 100, 120],
   );
   assert.ok(page.includes(bank.archive));
   assert.equal(
