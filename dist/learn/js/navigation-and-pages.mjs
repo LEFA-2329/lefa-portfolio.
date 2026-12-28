@@ -2,15 +2,15 @@ import {
   guideCourse,
   learningGuideLink,
   renderLearningGuide,
-} from './shared/learning-guides.mjs?v=72';
+} from './shared/learning-guides.mjs?v=diagram-fit-1';
 // Application composition root. Feature modules own their page state and events.
 import { renderWedePage } from './web-development/web-development-pages.mjs?v=study-docs-1';
 import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=study-docs-1';
-import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=breadcrumb-58';
+import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=diagram-fit-1';
 import { createProgrammingTaskPages } from './programming-logic/programming-task-pages.mjs?v=breadcrumb-58';
 import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=breadcrumb-58';
 import { savedWorkPage } from './shared/saved-work-page.mjs?v=wede-60';
-import { diagramLabPage } from './programming-logic/pseudocode-diagram-page.mjs?v=breadcrumb-58';
+import { diagramLabPage } from './programming-logic/pseudocode-diagram-page.mjs?v=diagram-fit-1';
 import { guidedTracePage } from './programming-logic/guided-trace-page.mjs?v=breadcrumb-58';
 import { progressBackupPage } from './shared/progress-backup-page.mjs?v=breadcrumb-58';
 import {
@@ -38,7 +38,7 @@ import {
   databasePractice,
   databaseResources,
   dbLessons,
-} from './database/database-pages.mjs?v=breadcrumb-58';
+} from './database/database-pages.mjs?v=diagram-fit-1';
 import { sqlPage } from './database/sql/sql-workspace-page.mjs?v=csharp-44';
 import './shared/theme-settings.mjs?v=breadcrumb-58';
 import { examPage } from './programming-logic/practice-exam-page.mjs?v=csharp-44';

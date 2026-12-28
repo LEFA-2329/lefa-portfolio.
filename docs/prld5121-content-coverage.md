@@ -38,7 +38,7 @@ Run `npm run build` after editing. Install `requirements.txt` for ReportLab and 
 - `PRLD5121-Mixed-Practice-Marking-Guide.pdf`
 - `PRLD5121-Quick-Reference.pdf`
 
-The ZIP contains all 11 files. Word versions are editable; PDF copies have fixed layouts. The study route also links the existing unit slides, activities and supported pseudocode tools.
+The ZIP contains 10 numbered Word and PDF documents. Download the editable PowerPoint separately. Word versions are editable; PDF copies have fixed layouts. The study route also links the existing unit slides, activities and supported pseudocode tools.
 
 ## Verification boundaries
 

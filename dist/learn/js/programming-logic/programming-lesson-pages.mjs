@@ -1,3 +1,4 @@
+import { bindDiagramFitWidth } from './diagram-fit-width.mjs?v=1';
 // Programming lesson lifecycle, tabs, quizzes and independent attempts.
 import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=breadcrumb-58';
 import { units, lessons } from './content/lessons-and-quizzes.mjs?v=40';
@@ -140,19 +141,23 @@ export function createProgrammingLessonPages({ view, crumb, sidebar, openDiagram
     const panel = $('#lesson-panel');
     panel.setAttribute('aria-labelledby', 'tab-' + activeTab);
     if (activeTab === 'theory') {
-      panel.innerHTML = `<div class="theory">${l.sections.map((p) => `<h2>${e(p.heading)}</h2><p>${e(p.text)}</p>`).join('')}<h2>Worked example</h2><p>${l.diagram === 'class' ? 'This example describes a class model. Class notation is taught here separately from the flowchart lab’s supported syntax.' : e(l.examplePrompt || 'Follow the statements in order.')}</p>${codeBlock(l.example)}${l.exampleTrace ? `<h3>Walk through the example</h3><ol>${l.exampleTrace.map((t) => `<li>${e(t)}</li>`).join('')}</ol>` : ''}${l.diagram === 'none' ? '' : `<h2>${l.diagram === 'hierarchy' ? 'Module hierarchy' : l.diagram === 'class' ? 'Class diagram example' : 'Flowchart'}</h2><div class="diagram" id="lesson-diagram"></div><p class="muted" style="font-size:11px">${l.diagram === 'hierarchy' ? 'Arrows represent calls, not execution decisions. Uncalled methods are also displayed.' : l.diagram === 'class' ? 'An illustrative Learner-Course association. Minus means private; plus means public.' : 'Read labelled decisions and follow arrows. Scroll the diagram to inspect the full chart.'}</p>`}<h2>Another worked example: ${e(practice[l.id].worked.title)}</h2><p>${e(practice[l.id].worked.prompt)}</p>${codeBlock(practice[l.id].worked.code)}<h3>Expected behaviour</h3><p>${e(practice[l.id].worked.expected)}</p><h3>Think through the solution</h3><ol>${practice[l.id].teaching.map((t) => `<li>${e(t)}</li>`).join('')}</ol>${practice[l.id].tasks[0].diagram ? '<button class="button secondary" id="worked-lab">Explore this example in the diagram lab</button>' : ''}<div class="note">Convention: zero-based arrays; inclusive FOR bounds; TRUE/FALSE Boolean values. This is supplementary teaching content, not an institution-issued assessment.</div></div>`;
+      panel.innerHTML = `<div class="theory">${l.sections.map((p) => `<h2>${e(p.heading)}</h2><p>${e(p.text)}</p>`).join('')}<h2>Worked example</h2><p>${l.diagram === 'class' ? 'This example describes a class model. Class notation is taught here separately from the flowchart lab’s supported syntax.' : e(l.examplePrompt || 'Follow the statements in order.')}</p>${codeBlock(l.example)}${l.exampleTrace ? `<h3>Walk through the example</h3><ol>${l.exampleTrace.map((t) => `<li>${e(t)}</li>`).join('')}</ol>` : ''}${l.diagram === 'none' ? '' : `<h2>${l.diagram === 'hierarchy' ? 'Module hierarchy' : l.diagram === 'class' ? 'Class diagram example' : 'Flowchart'}</h2><div class="diagram-toolbar"><button type="button" class="button secondary" id="fit-lesson-diagram" disabled>Fit width</button></div><div class="diagram" id="lesson-diagram"></div><p class="muted" style="font-size:11px">${l.diagram === 'hierarchy' ? 'Arrows represent calls, not execution decisions. Uncalled methods are also displayed.' : l.diagram === 'class' ? 'An illustrative Learner-Course association. Minus means private; plus means public.' : 'Read labelled decisions and follow arrows. Use Fit width to see the full width, or scroll to inspect the original size.'}</p>`}<h2>Another worked example: ${e(practice[l.id].worked.title)}</h2><p>${e(practice[l.id].worked.prompt)}</p>${codeBlock(practice[l.id].worked.code)}<h3>Expected behaviour</h3><p>${e(practice[l.id].worked.expected)}</p><h3>Think through the solution</h3><ol>${practice[l.id].teaching.map((t) => `<li>${e(t)}</li>`).join('')}</ol>${practice[l.id].tasks[0].diagram ? '<button class="button secondary" id="worked-lab">Explore this example in the diagram lab</button>' : ''}<div class="note">Convention: zero-based arrays; inclusive FOR bounds; TRUE/FALSE Boolean values. This is supplementary teaching content, not an institution-issued assessment.</div></div>`;
       if ($('#worked-lab'))
         $('#worked-lab').onclick = () => {
           openDiagram(practice[l.id].worked.code);
         };
       if (l.diagram !== 'none') {
+        const diagram = $('#lesson-diagram');
+        const fitButton = $('#fit-lesson-diagram');
+        bindDiagramFitWidth(fitButton, diagram);
         try {
-          $('#lesson-diagram').innerHTML =
+          diagram.innerHTML =
             l.diagram === 'class'
               ? classDiagram()
               : l.diagram === 'hierarchy'
                 ? hierarchy(parse(l.example)).svg
                 : flowchart(parse(l.example));
+          fitButton.disabled = false;
         } catch (err) {
           $('#lesson-diagram').textContent = err.message;
         }

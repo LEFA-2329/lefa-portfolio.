@@ -13,6 +13,8 @@ on:
       - 'scripts/module-study-packs.json'
       - 'scripts/package-study-downloads.py'
       - 'scripts/build_wede_*.py'
+      - 'scripts/build_data6222_resources.py'
+      - 'scripts/export-database-packs.mjs'
       - 'package*.json'
       - 'requirements.txt'
       - '.github/workflows/deploy-pages.yml'

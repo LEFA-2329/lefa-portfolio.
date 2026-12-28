@@ -38,6 +38,8 @@ def footer(c,d):
 def pdf(filename,story,title):
  d=SimpleDocTemplate(str(OUT/filename),pagesize=A4,leftMargin=46,rightMargin=46,topMargin=45,bottomMargin=48,title=title,author='Lefa Malatji . StudyLab',invariant=1);d.build(story,onFirstPage=footer,onLaterPages=footer)
  return d.page
+from build_data6222_resources import build_data6222
+
 catalog=[]
 for slug,title,description,route,questions in MODULES:
  if slug == "prld5121":
@@ -45,6 +47,8 @@ for slug,title,description,route,questions in MODULES:
   spec=importlib.util.spec_from_file_location("prld_resources", ROOT/"scripts/build-prld-resources.py")
   prld=importlib.util.module_from_spec(spec);spec.loader.exec_module(prld)
   catalog.append(prld.build());continue
+ if slug == 'data6222':
+  catalog.append(build_data6222(ROOT, OUT, p, code, pdf));continue
  key=next(k for k in CHAPTERS if k.lower()==slug);chapters=CHAPTERS[key]
  prefix=key
  guide=f'{prefix}-Study-Guide.pdf';qp=f'{prefix}-Practice-Questions.pdf';ap=f'{prefix}-Worked-Answers.pdf';ppt=f'{prefix}-Illustrated-Revision.pptx';slides=f'{prefix}-Revision-Slides.pdf'

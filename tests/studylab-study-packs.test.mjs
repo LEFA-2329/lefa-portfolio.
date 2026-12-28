@@ -69,7 +69,13 @@ test('each module provides named PDF and PowerPoint resources with working downl
   for (const module of catalogue) {
     assert.equal(
       module.topics.length,
-      module.slug === 'prld5121' ? 6 : module.slug === 'wede5020' ? 7 : 5,
+      module.slug === 'prld5121'
+        ? 6
+        : module.slug === 'wede5020'
+          ? 7
+          : module.slug === 'data6222'
+            ? 9
+            : 5,
     );
     assert.equal(module.resources.length, module.slug === 'prld5121' ? 11 : 5);
     assert.equal(module.resources.filter((r) => r.format === 'PPTX').length, 1);

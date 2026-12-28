@@ -87,12 +87,18 @@ def teaching_slides(units):
 
 
 def render(units, output):
-    slides = teaching_slides(units)
+    return render_slides(
+        teaching_slides(units), output, 'WEDE5020', 'Web Development Revision',
+        'WEDE5020-Revision.pptx',
+    )
+
+
+def render_slides(slides, output, module, title, deck_name):
     deck = Presentation()
     deck.slide_width, deck.slide_height = Pt(WIDTH), Pt(HEIGHT)
-    deck.core_properties.title = 'WEDE5020 . Web Development Revision'
+    deck.core_properties.title = module + ' . ' + title
     deck.core_properties.author = 'StudyLab'
-    pdf = canvas.Canvas(str(output / 'WEDE5020-Revision-Slides.pdf'),
+    pdf = canvas.Canvas(str(output / (module + '-Revision-Slides.pdf')),
                         pagesize=(WIDTH, HEIGHT), invariant=1)
     pdf.setTitle(deck.core_properties.title)
 
@@ -130,10 +136,10 @@ def render(units, output):
         for row, line in enumerate(item.lines):
             write(line, 54, 108 + row * LINE_HEIGHT, 16 if item.code else BODY_SIZE,
                   INK, code=item.code)
-        write(f'StudyLab . WEDE5020                                               {number} / {len(slides)}',
+        write(f'StudyLab . {module}                                               {number} / {len(slides)}',
               54, 505, 12, TEAL)
         pdf.showPage()
 
     pdf.save()
-    deck.save(output / 'WEDE5020-Revision.pptx')
+    deck.save(output / deck_name)
     return len(slides)

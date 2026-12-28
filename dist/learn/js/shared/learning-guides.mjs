@@ -1,3 +1,5 @@
+import { bindCompanionDiagramFitWidth } from '../programming-logic/diagram-fit-width.mjs?v=1';
+
 const guides = {
   pseudocode: ['Pseudocode guide', 'prld'],
   prld5121: ['PRLD5121 companion', 'prld'],
@@ -128,6 +130,7 @@ export function renderLearningGuide(view, id, section) {
       } else {
         view.replaceChildren(...main.childNodes);
       }
+      if (source.topic === 'prld5121') bindCompanionDiagramFitWidth(view);
       document.title = heading.textContent + ' | StudyLab';
       const target =
         section && [...view.querySelectorAll('[id]')].find((item) => item.id === section);

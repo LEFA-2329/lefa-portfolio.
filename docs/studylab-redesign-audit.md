@@ -11,7 +11,7 @@ The public catalogue lists seven revision packs. The deployment builds the docum
 | PRLD5121 | 22 core lessons and 3 offline extensions | Cross-check the 66-slide revision deck against extension topics and the practice papers. |
 | WEDE5020 | 7 units and 19 lessons | The deck now follows the 19 online lessons, with GitHub terminal, CSS layout and animation practice. Review the presentation in class for pacing and readability. |
 | DATA6211 | 6 units and 18 lessons | Map the 5 revision chapters against all 6 online units and compare normalisation and SQL examples with the unit workbooks. |
-| DATA6222 | 9 units and 27 lessons | Map the 5 revision chapters to all 9 units and check which SQL Server exercises require runnable setup scripts. |
+| DATA6222 | 9 units and 27 lessons | The guide and slides now cover all 9 units and 27 lessons. The workbook and memo contain 81 tasks. The guide includes the SQL Server practice setup. |
 | Advanced Database | 9 units and 11 lessons, plus 3 Hadoop lessons | Map the 5 revision chapters to advanced topics and review Hadoop coverage separately. |
 | PROG6212 | 5 units and 29 lessons | Compare the 24-slide deck and 5 revision chapters with the full lesson sequence, from C# language features to API and database work. |
 | Docker | 2 units and 7 lessons | Check the 24-slide deck, commands and expected results against the seven current projects. |

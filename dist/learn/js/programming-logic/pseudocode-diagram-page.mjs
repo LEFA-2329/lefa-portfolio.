@@ -1,3 +1,4 @@
+import { bindDiagramFitWidth } from './diagram-fit-width.mjs?v=1';
 // Diagram lab: rendering, saved draft, generation and downloads belong here.
 import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=breadcrumb-58';
 import { workStore } from '../shared/saved-work-storage.mjs?v=40';
@@ -68,8 +69,6 @@ export function diagramLabPage({ view, crumb, sidebar, initialCode = null, openT
             '. These are shown without a definition.';
       } else currentSVG = flowchart(lastAst, module.value);
       $('#lab-diagram').innerHTML = currentSVG;
-      $('#lab-diagram').classList.remove('fit');
-      $('#fit-chart').textContent = 'Fit width';
       status.textContent = 'Diagram generated from the supported syntax.' + notice;
       module.disabled = type.value === 'hierarchy';
       ['download-svg', 'download-png', 'diagram-pdf', 'fit-chart'].forEach(
@@ -109,10 +108,7 @@ export function diagramLabPage({ view, crumb, sidebar, initialCode = null, openT
   $('#download-svg').onclick = () => {
     if (currentSVG) downloadFile(currentSVG, 'image/svg+xml', 'StudyLab-diagram.svg');
   };
-  $('#fit-chart').onclick = () => {
-    const fit = $('#lab-diagram').classList.toggle('fit');
-    $('#fit-chart').textContent = fit ? 'Actual size' : 'Fit width';
-  };
+  bindDiagramFitWidth($('#fit-chart'), $('#lab-diagram'));
   $('#download-png').onclick = async () => {
     if (!currentSVG) return;
     const button = $('#download-png');
