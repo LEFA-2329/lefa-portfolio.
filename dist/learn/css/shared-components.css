@@ -516,3 +516,12 @@
 .module-companion .companion-lesson-content .actions {
   margin-block-start: 16px;
 }
+
+.cs-worked-problem + .cs-worked-problem {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 24px;
+  padding-block-start: 16px;
+}
+.cs-worked-problem pre {
+  overflow-x: auto;
+}

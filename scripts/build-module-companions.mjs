@@ -271,7 +271,7 @@ function lessonRenderer(escape) {
       '<div class="actions">' +
       button(
         '/learn/' + module.route + '/lessons/' + lesson.id + '/',
-        'Read the full walkthrough',
+        module.route === 'csharp' ? 'Read two worked examples and the full walkthrough' : 'Read the full walkthrough',
       ) +
       button('/learn/#cs-lesson/' + lesson.id, 'Open lesson and project files') +
       '</div>'

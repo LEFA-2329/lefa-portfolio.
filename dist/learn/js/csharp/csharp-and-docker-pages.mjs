@@ -1,3 +1,4 @@
+import { beginnerWalkthrough } from './beginner-walkthrough.mjs?v=1';
 import {
   lessonGuides,
   lessonPrerequisites,
@@ -9,7 +10,7 @@ import {
   codeParts,
   orderedTeachingFiles,
 } from './step-by-step-code.mjs?v=guided-csharp-50';
-import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=study-docs-1';
+import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=csharp-example-1';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
 import {
   courseUnits,
@@ -185,6 +186,7 @@ export function newCoursePage({ view, page, id, course }) {
       dynamic_5: e(lesson.outcomes.join(', ') + ' . ' + unit.sessions),
       dynamic_6: renderHtmlPage('studylab/' + lesson.page, {}),
       dynamic_13: guideBefore(lesson),
+      dynamic_15: beginnerWalkthrough(lesson.id),
       dynamic_14: guideAfter(lesson, record),
       dynamic_12: renderHtmlPage('studylab/csharp-project-brief', {
         dynamic_1: e(projectBriefs[lesson.project][0]),

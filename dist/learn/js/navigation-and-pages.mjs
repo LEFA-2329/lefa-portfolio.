@@ -19,7 +19,7 @@ import {
   newCoursePage,
   courseForLesson,
   courseName,
-} from './csharp/csharp-and-docker-pages.mjs?v=study-docs-1';
+} from './csharp/csharp-and-docker-pages.mjs?v=csharp-example-1';
 import {
   courseLessons as csharpLessons,
   courseUnits as csharpUnits,

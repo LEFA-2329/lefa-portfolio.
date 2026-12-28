@@ -7,6 +7,46 @@ import {
 } from '../dist/learn/js/csharp/course-outline-and-lessons.mjs';
 import { exampleFiles } from '../dist/learn/js/csharp/complete-example-files.mjs';
 import { sourceZip } from '../dist/learn/js/csharp/project-zip-download.mjs';
+import { beginnerProblems } from '../dist/learn/js/csharp/beginner-problems.mjs';
+import { beginnerWalkthrough } from '../dist/learn/js/csharp/beginner-walkthrough.mjs';
+
+test('every PROG6212 lesson has two distinct worked problems before the full project', () => {
+  const lessons = courseLessons.filter((lesson) => lesson.unit.startsWith('csharp-'));
+  assert.equal(Object.keys(beginnerProblems).length, lessons.length);
+  const template = readFileSync(
+    new URL('../dist/learn/pages/csharp-lesson-shell.html', import.meta.url),
+    'utf8',
+  );
+  assert.ok(
+    template.indexOf('{{dynamic_15}}') < template.indexOf('id="cs-complete-code"'),
+  );
+  for (const lesson of lessons) {
+    const problems = beginnerProblems[lesson.id];
+    assert.equal(problems.length, 2, lesson.id);
+    assert.notEqual(problems[0][3], problems[1][3], lesson.id);
+    for (const problem of problems) {
+      assert.equal(problem.length, 6, lesson.id);
+      assert.ok(
+        problem.every((value) => value.trim()),
+        lesson.id,
+      );
+    }
+    const page = readFileSync(
+      new URL(
+        '../dist/learn/csharp/lessons/' + lesson.id + '/index.html',
+        import.meta.url,
+      ),
+      'utf8',
+    );
+    assert.equal((page.match(/class="cs-worked-problem"/g) || []).length, 2, lesson.id);
+    assert.equal(
+      (beginnerWalkthrough(lesson.id).match(/Check the expected result/g) || []).length,
+      2,
+      lesson.id,
+    );
+  }
+  assert.equal(beginnerWalkthrough('docker-cli'), '');
+});
 test('five C# units and separate Docker topics cover every supplied outcome', () => {
   assert.equal(courseUnits.filter((u) => u.id.startsWith('csharp-')).length, 5);
   assert.equal(courseUnits.filter((u) => u.id.startsWith('docker-')).length, 2);

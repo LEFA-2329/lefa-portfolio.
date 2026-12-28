@@ -193,3 +193,25 @@ footer {
 .module-companion .companion-lesson-content .actions {
   margin-block-start: 16px;
 }
+
+.cs-worked-problem + .cs-worked-problem {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 24px;
+  padding-block-start: 16px;
+}
+.cs-worked-problem pre {
+  overflow-x: auto;
+}
+
+.cs-worked-problem .code-keyword {
+  color: #9ec6ff;
+}
+.cs-worked-problem .code-string {
+  color: #ffd098;
+}
+.cs-worked-problem .code-comment {
+  color: #abdcb4;
+}
+.cs-worked-problem .code-number {
+  color: #ffc8e7;
+}
