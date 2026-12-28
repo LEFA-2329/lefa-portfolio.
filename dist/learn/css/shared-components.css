@@ -526,10 +526,9 @@
   overflow-x: auto;
 }
 
-/* Give the next section breathing room after an action group. */
+/* Keep space below actions in pages and embedded guides. */
 #view
-  :where(:not(.module-companion, .cs-lesson-layout))
-  > :where(.actions, .button-row, .subject-links, .resource-links, .diagram-toolbar)
+  :is(.actions, .button-row, .subject-links, .resource-links, .diagram-toolbar)
   + :is(
     .panel,
     .hub-grid,
@@ -539,6 +538,6 @@
     .task-grid,
     .course-topics,
     .resource-card-grid
-  ) {
+  ):not(.module-companion > *, .cs-lesson-layout > *) {
   margin-block-start: 24px;
 }
