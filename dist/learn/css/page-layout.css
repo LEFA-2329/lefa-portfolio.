@@ -1889,19 +1889,25 @@ pre {
   white-space: nowrap;
 }
 
+.in-app-study-packs .pack-module-nav {
+  margin-block: 20px 24px;
+}
+
 .in-app-study-packs .pack-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 18px;
+  gap: 24px;
+  margin-block-start: 20px;
 }
 
 .in-app-study-packs .pack-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px;
+  padding: clamp(16px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: 12px;
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 
@@ -1915,8 +1921,39 @@ pre {
 
 .in-app-study-packs .pack-files {
   display: grid;
-  gap: 8px;
-  margin-block: 12px;
+  gap: 12px;
+  margin-block: 16px;
+}
+
+.in-app-study-packs .pack-file {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 12px;
+}
+
+.in-app-study-packs .pack-file strong,
+.in-app-study-packs .pack-file-name,
+.in-app-study-packs .pack-file small,
+.in-app-study-packs .pack-downloads > small {
+  display: block;
+}
+
+.in-app-study-packs .pack-file-name {
+  margin-block: 3px;
+}
+
+.in-app-study-packs .pack-file-format {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 0.75rem;
+}
+
+.in-app-study-packs .pack-downloads > small {
+  margin-block-start: 10px;
 }
 
 .in-app-study-packs .pack-downloads {

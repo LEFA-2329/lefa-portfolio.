@@ -311,7 +311,54 @@
 
 /* Separate learning sections without changing the selected theme. */
 #view .panel + .panel {
-  margin-top: 24px;
+  margin-block-start: 24px;
+}
+
+/* Layouts with their own gaps space their children as a group. */
+#view
+  :is(
+    .hub-grid,
+    .slides-grid,
+    .lab-grid,
+    .trace-grid,
+    .lesson-layout,
+    .sql-layout,
+    .wede-tool-layout
+  )
+  > .panel
+  + .panel {
+  margin-block-start: 0;
+}
+
+#view
+  > :is(
+    .panel,
+    .hub-grid,
+    .slides-grid,
+    .unit-grid,
+    .tools-grid,
+    .task-grid,
+    .lesson-layout,
+    .lab-grid,
+    .trace-grid,
+    .sql-layout,
+    .resource-card-grid
+  )
+  + :is(
+    .panel,
+    .hub-grid,
+    .slides-grid,
+    .unit-grid,
+    .tools-grid,
+    .task-grid,
+    .lesson-layout,
+    .lab-grid,
+    .trace-grid,
+    .sql-layout,
+    .resource-card-grid
+  ),
+#view .in-app-study-packs > :is(.pack-section, .panel) + .panel {
+  margin-block-start: 24px;
 }
 .cs-lesson-layout {
   display: grid;
