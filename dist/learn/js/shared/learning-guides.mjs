@@ -59,9 +59,16 @@ export function learningGuideLink(url, currentGuide) {
     !(pieces.length === 3 || (pieces.length === 5 && pieces[3] === 'lessons'))
   )
     return '';
+  const section = url.hash.slice(1);
+  const webRoutes = {
+    github: 'wede-github-guide',
+    'wede-portfolio': 'wede-portfolio',
+    'wede-debugging': 'wede-debugging',
+  };
+  const webRoute = pieces.length === 3 && Object.hasOwn(webRoutes, pieces[2]) && webRoutes[pieces[2]];
+  if (webRoute) return '#' + webRoute + (section ? '/' + section : '');
   const id = pieces[2] + (pieces[4] ? '~' + pieces[4] : '');
   if (!guideSource(id)) return '';
-  const section = url.hash.slice(1);
   return (
     '#learning-guide/' +
     (currentGuide === id ? currentGuide : id) +

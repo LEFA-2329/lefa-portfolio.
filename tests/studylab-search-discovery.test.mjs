@@ -118,7 +118,7 @@ test('public resource and lesson URLs open in the Learning App and keep their se
   for (const path of paths) {
     const markup = read(path + 'index.html');
     const entry = markup.match(
-      /src="\/learn\/js\/shared\/open-guide-in-app.js\?v=1"\s+data-guide="([^"]*)"/,
+      /src="\/learn\/js\/shared\/open-guide-in-app.js\?v=2"\s+data-guide="([^"]*)"/,
     );
     assert.ok(entry, path);
     const expected = path.startsWith('learn/')
