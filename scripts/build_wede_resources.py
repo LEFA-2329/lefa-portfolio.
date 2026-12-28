@@ -5,6 +5,7 @@ import subprocess
 import textwrap
 from xml.sax.saxutils import escape
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from build_wede_slides import render as build_slides
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
@@ -129,11 +130,9 @@ def build():
     ]:
         count = write_pdf(filename, 'WEDE5020 ' + label, pages)
         add(filename, label, 'PDF', f'{count} pages · {detail}')
-    # PowerPoint and its print copy are maintained together, as for the other modules.
+    slide_count = build_slides(units, OUT)
     deck = 'WEDE5020-Revision.pptx'
-    with ZipFile(OUT/deck) as files:
-        slide_count = sum(p.startswith('ppt/slides/slide') and p.endswith('.xml') for p in files.namelist())
-    add(deck, 'Editable revision slides', 'PPTX', f'{slide_count} slides · Examples across seven units')
+    add(deck, 'Editable revision slides', 'PPTX', f'{slide_count} slides . Worked examples and tasks across seven units')
     add('WEDE5020-Revision-Slides.pdf', 'Slides for printing', 'PDF', f'{slide_count} slides')
     bundle = 'WEDE5020-Complete-Free-Revision.zip'
     archive(OUT/bundle, [(r['file'], OUT/r['file']) for r in resources])

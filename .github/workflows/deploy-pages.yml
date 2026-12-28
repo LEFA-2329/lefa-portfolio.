@@ -12,6 +12,7 @@ on:
       - 'scripts/slide-audit.mjs'
       - 'scripts/module-study-packs.json'
       - 'scripts/package-study-downloads.py'
+      - 'scripts/build_wede_*.py'
       - 'package*.json'
       - 'requirements.txt'
       - '.github/workflows/deploy-pages.yml'
