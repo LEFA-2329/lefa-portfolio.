@@ -8,7 +8,7 @@ import { renderWedePage } from './web-development/web-development-pages.mjs?v=st
 import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=study-docs-1';
 import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=diagram-fit-1';
 import { createProgrammingTaskPages } from './programming-logic/programming-task-pages.mjs?v=breadcrumb-58';
-import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=breadcrumb-58';
+import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=action-spacing-1';
 import { savedWorkPage } from './shared/saved-work-page.mjs?v=wede-60';
 import { diagramLabPage } from './programming-logic/pseudocode-diagram-page.mjs?v=diagram-fit-1';
 import { guidedTracePage } from './programming-logic/guided-trace-page.mjs?v=breadcrumb-58';
@@ -27,7 +27,7 @@ import {
   helpfulResourcesPage,
 } from './shared/study-break-and-resources.mjs?v=wede-60';
 import { renderHtmlPage } from '../../shared/render-html-page.mjs?v=wede-64';
-import { builderPage } from './database/normalisation/normalisation-diagram-builder.mjs?v=40';
+import { builderPage } from './database/normalisation/normalisation-diagram-builder.mjs?v=action-spacing-1';
 import { normalisationPracticePage } from './database/normalisation/normalisation-question-page.mjs?v=40';
 import { databaseExamPage } from './database/database-exam-page.mjs?v=40';
 import { progressPage } from './shared/learning-progress.mjs?v=wede-66';
@@ -38,7 +38,7 @@ import {
   databasePractice,
   databaseResources,
   dbLessons,
-} from './database/database-pages.mjs?v=diagram-fit-1';
+} from './database/database-pages.mjs?v=action-spacing-1';
 import { sqlPage } from './database/sql/sql-workspace-page.mjs?v=csharp-44';
 import './shared/theme-settings.mjs?v=breadcrumb-58';
 import { examPage } from './programming-logic/practice-exam-page.mjs?v=csharp-44';

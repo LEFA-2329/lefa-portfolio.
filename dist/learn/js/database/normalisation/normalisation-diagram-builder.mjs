@@ -209,7 +209,7 @@ export function builderPage({ view, sidebar, id, level }) {
             )
             .join(
               '',
-            )}</select></label><button class="button secondary" data-add-fk="${i}">Add foreign-key link</button><button class="button ghost" data-remove-table="${i}">Remove table ${i + 1}</button>${diagram(t, i)}</section>`,
+            )}</select></label><div class="button-row"><button class="button secondary" data-add-fk="${i}">Add foreign-key link</button><button class="button ghost" data-remove-table="${i}">Remove table ${i + 1}</button></div>${diagram(t, i)}</section>`,
       )
       .join('')}`;
   }

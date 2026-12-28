@@ -85,7 +85,7 @@ export function createProgrammingOverviewPages({ view, crumb, sidebar }) {
         dynamic_1: units
           .map(
             (u) =>
-              `<article class="panel slide-download"><p class="eyebrow">LEARNING UNIT ${u.id}</p><h3>${e(u.title)}</h3><p>${e(u.subtitle)}</p><ul>${u.themes.map((t) => `<li>${e(t)}</li>`).join('')}</ul><a class="button secondary" href="./downloads/logiclab-unit-${u.id}.pptx?v=15" download>Download detailed Unit ${u.id} slides</a><a class="button secondary" href="./downloads/logiclab-unit-${u.id}-revision.pptx?v=15" download>Download Unit ${u.id} revision slides</a><small>Revision: 10 slides. Editable PowerPoint.</small></article>`,
+              `<article class="panel slide-download"><p class="eyebrow">LEARNING UNIT ${u.id}</p><h3>${e(u.title)}</h3><p>${e(u.subtitle)}</p><ul>${u.themes.map((t) => `<li>${e(t)}</li>`).join('')}</ul><div class="button-row"><a class="button secondary" href="./downloads/logiclab-unit-${u.id}.pptx?v=15" download>Download detailed Unit ${u.id} slides</a><a class="button secondary" href="./downloads/logiclab-unit-${u.id}-revision.pptx?v=15" download>Download Unit ${u.id} revision slides</a></div><small>Revision: 10 slides. Editable PowerPoint.</small></article>`,
           )
           .join(''),
       });

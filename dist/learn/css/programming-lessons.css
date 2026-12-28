@@ -37,9 +37,8 @@
   color: var(--muted);
   margin-bottom: 25px;
 }
-.slide-download .button {
+.slide-download .button-row {
   margin-top: auto;
-  align-self: flex-start;
 }
 .resource-links {
   display: flex;
@@ -521,9 +520,6 @@
   }
 }
 
-.slide-download .button {
-  margin-bottom: 10px;
-}
 .slide-download > small {
   display: block;
   color: #526978;
