@@ -2,6 +2,12 @@ import { bindCompanionDiagramFitWidth } from '../programming-logic/diagram-fit-w
 
 const guides = {
   pseudocode: ['Pseudocode guide', 'prld'],
+  'data6211-companion': ['DATA6211 Companion', 'database'],
+  'data6222-companion': ['DATA6222 Companion', 'intermediate'],
+  'advanced-database-companion': ['Advanced Database Companion', 'advanced'],
+  'prog6212-companion': ['PROG6212 Companion', 'csharp'],
+  'wede5020-companion': ['WEDE5020 Companion', 'wede'],
+  'docker-companion': ['Docker Companion', 'docker'],
   prld5121: ['PRLD5121 companion', 'prld'],
   databases: ['Databases and SQL guide', 'database'],
   normalisation: ['Normalisation guide', 'database'],
@@ -15,12 +21,12 @@ const guides = {
 
 export const courseGuides = {
   prld: ['pseudocode', 'prld5121'],
-  database: ['databases', 'normalisation'],
-  intermediate: ['databases', 'normalisation'],
-  advanced: ['databases', 'normalisation', 'hadoop'],
-  csharp: ['csharp', 'asp-net'],
-  docker: ['docker'],
-  wede: ['wede5020'],
+  database: ['data6211-companion', 'databases', 'normalisation'],
+  intermediate: ['data6222-companion', 'databases', 'normalisation'],
+  advanced: ['advanced-database-companion', 'databases', 'normalisation', 'hadoop'],
+  csharp: ['prog6212-companion', 'csharp', 'asp-net'],
+  docker: ['docker-companion', 'docker'],
+  wede: ['wede5020-companion', 'wede5020'],
 };
 
 function guideSource(id = '') {
@@ -135,6 +141,7 @@ export function renderLearningGuide(view, id, section) {
       const target =
         section && [...view.querySelectorAll('[id]')].find((item) => item.id === section);
       if (target) {
+        if (target.matches('details')) target.open = true;
         target.tabIndex = -1;
         target.focus();
         target.scrollIntoView();

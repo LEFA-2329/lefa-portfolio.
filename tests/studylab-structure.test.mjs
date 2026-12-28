@@ -58,7 +58,7 @@ for (const file of styles) assert(existsSync(path.join(root, file)));
 assert(existsSync(path.join(root, 'vendor/sqljs/sql-wasm.wasm')));
 assert(
   readFileSync(path.join(root, 'index.html'), 'utf8').includes(
-    './studylab-start.mjs?v=action-spacing-1',
+    './studylab-start.mjs?v=companions-1',
   ),
 );
 console.log(

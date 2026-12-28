@@ -164,3 +164,32 @@ footer {
     flex-wrap: wrap;
   }
 }
+
+.module-companion {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+}
+.module-companion > * {
+  min-width: 0;
+  margin-block: 0;
+}
+.module-companion .companion-lesson {
+  border-block-start: 1px solid var(--line);
+  padding-block: 10px;
+}
+.module-companion .companion-lesson > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding-block: 8px;
+}
+.module-companion .companion-lesson-content {
+  padding-block: 6px 16px;
+  overflow-wrap: anywhere;
+}
+.module-companion .companion-lesson-content pre {
+  overflow-x: auto;
+}
+.module-companion .companion-lesson-content .actions {
+  margin-block-start: 16px;
+}

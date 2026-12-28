@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { courseLessons } from '../dist/learn/js/csharp/course-outline-and-lessons.mjs';
+import { companions } from '../scripts/build-module-companions.mjs';
+import { courseGuides, guideCourse } from '../dist/learn/js/shared/learning-guides.mjs';
 import { searchTopics } from '../scripts/studylab-search-topics.mjs';
 const root = new URL('../dist/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -10,6 +12,7 @@ const paths = [
   'studylab/',
   'learn/study-packs/',
   'learn/wede5020/',
+  ...companions.map(({ slug }) => 'learn/' + slug + '-companion/'),
   ...searchTopics.map((t) => 'learn/' + t.slug + '/'),
   ...courseLessons.map(
     (l) => `learn/${l.unit.startsWith('docker-') ? 'docker' : 'csharp'}/lessons/${l.id}/`,
@@ -61,4 +64,25 @@ test('sitemap lists all public pages using canonical paths rather than fragment 
     );
   assert.ok(sitemap.includes('<loc>https://lefamalatji.co.za/</loc>'));
   assert.ok(sitemap.includes('<loc>https://lefamalatji.co.za/services/</loc>'));
+});
+
+test('all six module companions cover every lesson and are linked from guides and study packs', () => {
+  const courseKeys = ['database', 'intermediate', 'advanced', 'csharp', 'wede', 'docker'];
+  const expectedCounts = [18, 27, 11, 29, 19, 7];
+  for (const [index, module] of companions.entries()) {
+    const id = module.slug + '-companion';
+    const href = '/learn/' + id + '/';
+    const html = read(href.slice(1) + 'index.html');
+    assert.equal(courseGuides[courseKeys[index]][0], id);
+    assert.equal(guideCourse(id), courseKeys[index]);
+    assert.equal(module.lessons.length, expectedCounts[index]);
+    assert.ok(read('learn/study-packs/index.html').includes(href));
+    assert.ok(read('studylab/index.html').includes(href));
+    for (const lesson of module.lessons) {
+      assert.equal(html.split('id="' + lesson.id + '"').length, 2, lesson.id);
+    }
+    assert.equal((html.match(/<h2>Unit \d+\./g) || []).length, module.units.length);
+    assert.ok(html.includes('Show worked answer'), id);
+    assert.ok(!html.includes('<p>undefined</p>'), id);
+  }
 });
