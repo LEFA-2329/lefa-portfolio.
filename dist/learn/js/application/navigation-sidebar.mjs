@@ -3,7 +3,7 @@ import { appendCourseGuides } from '../shared/learning-guides.mjs?v=72';
 import {
   newCourseSidebar,
   courseForLesson,
-} from '../csharp/csharp-and-docker-pages.mjs?v=breadcrumb-58';
+} from '../csharp/csharp-and-docker-pages.mjs?v=study-docs-1';
 import { courseLessons as csharpLessons } from '../csharp/course-outline-and-lessons.mjs?v=csharp-44';
 import { dbUnits, dbLessons } from '../database/database-pages.mjs?v=breadcrumb-58';
 import {
@@ -11,7 +11,7 @@ import {
   lessons,
 } from '../programming-logic/content/lessons-and-quizzes.mjs?v=40';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
-import { wedeSidebar } from '../web-development/web-development-pages.mjs?v=elements-75';
+import { wedeSidebar } from '../web-development/web-development-pages.mjs?v=study-docs-1';
 export function createNavigationSidebar({
   getActiveModule,
   setActiveModule,

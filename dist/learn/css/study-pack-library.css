@@ -3,8 +3,7 @@
   padding: 32px 0 44px;
   max-width: 760px;
 }
-.pack-eyebrow,
-.pack-number {
+.pack-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -23,7 +22,7 @@
 .pack-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 24px;
   margin: 28px 0 48px;
 }
 .pack-card {
@@ -51,12 +50,14 @@
 }
 .pack-downloads {
   margin-top: auto;
+  padding-top: 4px;
 }
 .pack-downloads .button {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
   font-size: 0.9rem;
 }
 .pack-format {
@@ -85,7 +86,7 @@
 @media (max-width: 620px) {
   .pack-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 20px;
   }
   .pack-card {
     padding: 22px;

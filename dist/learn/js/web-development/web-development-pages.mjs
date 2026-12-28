@@ -2,7 +2,7 @@ import { renderElementsLab } from './elements-lab.mjs?v=3';
 import { languageSteps, tutorials } from './content/tutorials.mjs?v=wede-66';
 import { wedeUnits, wedeLessons } from './content/course.mjs?v=wede-66';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
-import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=wede-64';
+import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=study-docs-1';
 import { codeBlock } from '../shared/render-code-block.mjs';
 import { cleanQuizLesson } from '../shared/quiz-lesson-state.mjs';
 import { workStore } from '../shared/saved-work-storage.mjs?v=40';

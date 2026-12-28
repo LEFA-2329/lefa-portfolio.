@@ -10,6 +10,10 @@ on:
       - 'scripts/slide-*.json'
       - 'scripts/revision-content.json'
       - 'scripts/slide-audit.mjs'
+      - 'scripts/module-study-packs.json'
+      - 'scripts/package-study-downloads.py'
+      - 'package*.json'
+      - 'requirements.txt'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -32,8 +36,20 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build StudyLab downloads and pages
+        run: |
+          npm ci
+          python3 -m venv .build-venv
+          .build-venv/bin/pip install -r requirements.txt
+          PATH="$PWD/.build-venv/bin:$PATH" npm run build
       - name: Verify LogicLab before publishing
         run: node --test tests/*.test.mjs
+      - name: Verify document-only StudyLab ZIPs
+        run: python3 scripts/package-study-downloads.py --check
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Prepare portable static files

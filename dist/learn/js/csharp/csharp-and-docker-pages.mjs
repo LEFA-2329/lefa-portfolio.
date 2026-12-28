@@ -9,7 +9,7 @@ import {
   codeParts,
   orderedTeachingFiles,
 } from './step-by-step-code.mjs?v=guided-csharp-50';
-import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=guided-csharp-50';
+import { renderHtmlPage } from '../../../shared/render-html-page.mjs?v=study-docs-1';
 import { escapeHTML as e } from '../programming-logic/pseudocode-parser-and-diagrams.mjs?v=40';
 import {
   courseUnits,
@@ -18,7 +18,7 @@ import {
   lessonFocus,
 } from './course-outline-and-lessons.mjs?v=guided-csharp-50';
 import { exampleFiles } from './complete-example-files.mjs?v=guided-csharp-50';
-import { sourceZip } from './project-zip-download.mjs?v=csharp-44';
+import { projectDocumentZip } from './project-zip-download.mjs?v=study-docs-1';
 const beginnerGoals = {
   'csharp-1':
     'Think of a program as small steps that work with values and objects. In this unit you will learn how objects are cleaned up, how to reuse code and how to handle work that takes time. Try one feature before combining several.',
@@ -308,16 +308,16 @@ export function newCoursePage({ view, page, id, course }) {
         for (const file of view.querySelectorAll('#cs-complete-code .cs-source-file'))
           file.open = open;
       });
-    view.querySelector('#cs-download-project').addEventListener('click', () => {
+    view.querySelector('#cs-download-project').addEventListener('click', async () => {
       try {
-        const url = URL.createObjectURL(sourceZip(files));
+        const url = URL.createObjectURL(await projectDocumentZip(files));
         const a = document.createElement('a');
         a.href = url;
         a.download = lesson.project + '.zip';
         a.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
         view.querySelector('#cs-download-status').textContent =
-          'Project ZIP prepared. Open its .csproj in Visual Studio.';
+          'Project documents prepared. Start with 01-Project-Setup.docx.';
       } catch {
         view.querySelector('#cs-download-status').textContent =
           'Could not create ZIP. Download individual files below.';
@@ -346,7 +346,7 @@ export function newCoursePage({ view, page, id, course }) {
   } else if (page === 'cs-downloads') {
     title += ' complete examples';
     description =
-      'Each lesson includes a ZIP download with every required project file. Choose an example below, then use Download complete project ZIP. C# runs in Visual Studio/.NET; Docker runs in Docker Desktop.';
+      'Download the Word source listings as a ZIP, or save the original files one by one from the lesson. C# runs in Visual Studio with .NET. Docker runs in Docker Desktop.';
     const unique = [...new Set(lessons.map((l) => l.project))];
     content = unique
       .map((project) => {
