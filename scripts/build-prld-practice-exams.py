@@ -116,22 +116,25 @@ def parallel_program(n, noun, top=False):
     OUTPUT total
 END
 
-METHOD FindExtreme(amounts AS ARRAY OF INTEGER, size AS INTEGER,
-                   findHigh AS BOOLEAN) RETURNS INTEGER
+METHOD FindExtreme(amounts AS INTEGER[], size AS INTEGER, findHigh AS BOOLEAN) RETURNS INTEGER
     DECLARE best AS INTEGER
     DECLARE i AS INTEGER
     SET best = 0
     FOR i = 1 TO size - 1
-        IF (findHigh AND amounts[i] > amounts[best]) OR
-           (NOT findHigh AND amounts[i] < amounts[best]) THEN
-            SET best = i
+        IF findHigh THEN
+            IF amounts[i] > amounts[best] THEN
+                SET best = i
+            ENDIF
+        ELSE
+            IF amounts[i] < amounts[best] THEN
+                SET best = i
+            ENDIF
         ENDIF
     ENDFOR
     RETURN best
 ENDMETHOD
 
-METHOD DisplayItem(labels AS ARRAY OF STRING,
-                   amounts AS ARRAY OF INTEGER, i AS INTEGER)
+METHOD DisplayItem(labels AS STRING[], amounts AS INTEGER[], i AS INTEGER)
     OUTPUT labels[i], amounts[i]
 ENDMETHOD'''
     else:
@@ -269,7 +272,7 @@ def decode_case(name, rate, cap, noun, kind, number):
                    [(4,'One per correctly identified control')]),
               item(16,f'A {name.lower()} request starts as Draft. Submit changes it to Submitted. Approve changes it to Approved. Collect changes it to Completed. Cancel is possible only while Submitted and leads to Cancelled. Draw the state diagram.',
                    'Draft is the initial state. Completion and cancellation terminate their respective paths. Only Submitted has a Cancel transition.',
-                   [(2,'Initial marker'),(5,'Five states'),(5,'Five labelled transitions'),(2,'Correct cancellation origin'),(2,'Terminal outcomes')],
+                   [(2,'Initial marker and entry to Draft'),(5,'One per state'),(4,'One per correctly labelled transition'),(3,'Correct direction and cancellation only from Submitted'),(2,'Both terminal outcomes')],
                    exhibit=('states','request')))
     else:
         q('Problem solving and structured design',
@@ -327,8 +330,7 @@ def decode_case(name, rate, cap, noun, kind, number):
     OUTPUT total
 END
 
-METHOD DisplayReport(labels AS ARRAY OF STRING,
-                     amounts AS ARRAY OF INTEGER, size AS INTEGER)
+METHOD DisplayReport(labels AS STRING[], amounts AS INTEGER[], size AS INTEGER)
     DECLARE i AS INTEGER
     FOR i = 0 TO size - 1
         OUTPUT labels[i], amounts[i]
