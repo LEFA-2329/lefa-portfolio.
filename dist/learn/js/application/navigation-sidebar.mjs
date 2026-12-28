@@ -1,4 +1,4 @@
-import { appendCourseGuides } from '../shared/learning-guides.mjs?v=guide-navigation-1';
+import { appendCourseGuides } from '../shared/learning-guides.mjs?v=app-guides-1';
 // Module navigation, sidebar rendering and topic filtering.
 import {
   newCourseSidebar,

@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -110,4 +111,31 @@ test('guide deep links open the target lesson and keep other open lessons in pla
   assert.ok(other.open && lesson.open);
   assert.equal(lesson.tabIndex, -1);
   assert.ok(focused && scrolled);
+});
+
+test('public resource and lesson URLs open in the Learning App and keep their section', () => {
+  const script = read('learn/js/shared/open-guide-in-app.js');
+  for (const path of paths) {
+    const markup = read(path + 'index.html');
+    const entry = markup.match(
+      /src="\/learn\/js\/shared\/open-guide-in-app.js\?v=1"\s+data-guide="([^"]*)"/,
+    );
+    assert.ok(entry, path);
+    const expected = path.startsWith('learn/')
+      ? '/learn/#learning-guide/' +
+        path.slice(6, -1).replace('/lessons/', '~') +
+        '/example-section'
+      : '/learn/';
+    let result;
+    runInNewContext(script, {
+      document: { currentScript: { dataset: { guide: entry[1] } } },
+      location: {
+        hash: '#example-section',
+        replace: (url) => {
+          result = url;
+        },
+      },
+    });
+    assert.equal(result, expected, path);
+  }
 });

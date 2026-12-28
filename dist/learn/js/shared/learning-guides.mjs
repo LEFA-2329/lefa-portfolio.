@@ -155,7 +155,8 @@ export function renderLearningGuide(view, id, section) {
     })
     .catch(() => {
       if (controller.signal.aborted) return;
-      view.innerHTML = `<h1>${title}</h1><p>The guide could not load here. <a href="${source.path}?standalone">Open the public guide</a>.</p>`;
+      view.innerHTML = `<h1>${title}</h1><p>The guide could not load. <button class="button secondary" type="button">Retry</button></p>`;
+      view.querySelector('button').onclick = () => location.reload();
     });
   return () => controller.abort();
 }
