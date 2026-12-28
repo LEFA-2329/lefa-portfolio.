@@ -128,7 +128,7 @@ const practicePapers = practice
     .map(
       (paper) => `
     <article class="pack-card"><h3>Paper ${String(paper.number).padStart(2, '0')}. ${escape(paper.title)}</h3>
-      <p>${escape(paper.style)} . ${paper.marks} marks . ${paper.minutes} minutes</p>
+      <p>${escape(paper.style)} . ${paper.minutes} minutes</p>
       <h4>Question paper</h4><div class="actions">${practiceLink(paper.questions + '.pdf', 'Questions PDF')}${practiceLink(paper.questions + '.docx', 'Questions Word')}</div>
       <h4>Marking memo</h4><div class="actions">${practiceLink(paper.memo + '.pdf', 'Memo PDF')}${practiceLink(paper.memo + '.docx', 'Memo Word')}</div>
     </article>`,

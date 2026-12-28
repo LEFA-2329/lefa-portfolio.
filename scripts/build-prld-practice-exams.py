@@ -489,16 +489,24 @@ def build_practice_exams(Resource, output):
             for memo in (False,True):
                 label='Marking memo' if memo else 'Question paper'
                 document=Resource(f'PRLD5121 Practice Paper {number:02d} . {label}')
-                document.p(f'{kind} . {name} . {total} marks . Suggested time {minutes} minutes')
+                mark_summary = f' . {total} marks' if memo else ''
+                document.p(f'{kind} . {name}{mark_summary} . Suggested time {minutes} minutes')
                 document.p('Original StudyLab practice material. Use zero-based arrays. Use consistent pseudocode notation. Answer every question. Show calculations, tests and diagrams where requested.')
-                document.table([['Question','Topic','Marks']]+[
-                    [str(i),title,str(sum(x['marks'] for x in items))]
-                    for i,(title,items) in enumerate(parts,1)], proportions=(0.16, 0.68, 0.16))
+                if memo:
+                    document.table([['Question','Topic','Marks']]+[
+                        [str(i),title,str(sum(x['marks'] for x in items))]
+                        for i,(title,items) in enumerate(parts,1)], proportions=(0.16, 0.68, 0.16))
+                else:
+                    document.table([['Question','Topic']]+[
+                        [str(i),title] for i,(title,_) in enumerate(parts,1)
+                    ], proportions=(0.18, 0.82))
                 for i,(title,items) in enumerate(parts,1):
-                    document.h(f'Question {i} . {title} . {sum(x["marks"] for x in items)} marks')
+                    question_marks = f' . {sum(x["marks"] for x in items)} marks' if memo else ''
+                    document.h(f'Question {i} . {title}{question_marks}')
                     for j,entry in enumerate(items,1):
                         unit = 'mark' if entry['marks'] == 1 else 'marks'
-                        document.h(f'Q{i}.{j} . {entry["marks"]} {unit}',2)
+                        item_marks = f' . {entry["marks"]} {unit}' if memo else ''
+                        document.h(f'Q{i}.{j}{item_marks}',2)
                         document.p(entry['prompt'])
                         if not memo and entry['listing'] and (total==50 and (i,j) in [(1,1),(2,1)] or
                                 total==100 and (i,j)==(3,1) or total==120 and (i,j) in [(5,1),(5,3)]):
@@ -515,7 +523,8 @@ def build_practice_exams(Resource, output):
                             document.table([['Award marks for','Marks']]+[
                                 [criterion,str(points)] for points,criterion in entry['rubric']], proportions=(0.84, 0.16))
                 document.h('End of memo' if memo else 'End of paper')
-                document.p(f'Total . {total} marks')
+                if memo:
+                    document.p(f'Total . {total} marks')
                 base=f'PRLD5121-Paper-{number:02d}-'+('Memo' if memo else 'Questions')
                 document.save(base,word=True)
                 pair['memo' if memo else 'questions']=base
