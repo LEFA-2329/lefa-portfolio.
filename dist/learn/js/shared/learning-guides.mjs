@@ -20,7 +20,7 @@ const guides = {
 };
 
 export const courseGuides = {
-  prld: ['pseudocode', 'prld5121'],
+  prld: ['prld5121', 'pseudocode'],
   database: ['data6211-companion', 'databases', 'normalisation'],
   intermediate: ['data6222-companion', 'databases', 'normalisation'],
   advanced: ['advanced-database-companion', 'databases', 'normalisation', 'hadoop'],
@@ -90,6 +90,18 @@ export function appendCourseGuides(container, course, selectedId) {
   container.append(group);
 }
 
+export function showGuideSection(view, section) {
+  const target = section
+    ? [...view.querySelectorAll('[id]')].find((item) => item.id === section)
+    : view.querySelector('h1');
+  if (!target) return;
+  if (target.matches('details')) target.open = true;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  if (section) target.scrollIntoView();
+  else window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
 export function renderLearningGuide(view, id, section) {
   const source = guideSource(id);
   if (!source) {
@@ -137,15 +149,9 @@ export function renderLearningGuide(view, id, section) {
         view.replaceChildren(...main.childNodes);
       }
       if (source.topic === 'prld5121') bindCompanionDiagramFitWidth(view);
+      view.dataset.learningGuide = id;
       document.title = heading.textContent + ' | StudyLab';
-      const target =
-        section && [...view.querySelectorAll('[id]')].find((item) => item.id === section);
-      if (target) {
-        if (target.matches('details')) target.open = true;
-        target.tabIndex = -1;
-        target.focus();
-        target.scrollIntoView();
-      }
+      showGuideSection(view, section);
     })
     .catch(() => {
       if (controller.signal.aborted) return;

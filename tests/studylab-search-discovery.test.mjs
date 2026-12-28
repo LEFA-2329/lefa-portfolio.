@@ -4,7 +4,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { courseLessons } from '../dist/learn/js/csharp/course-outline-and-lessons.mjs';
 import { companions } from '../scripts/build-module-companions.mjs';
-import { courseGuides, guideCourse } from '../dist/learn/js/shared/learning-guides.mjs';
+import {
+  courseGuides,
+  guideCourse,
+  showGuideSection,
+} from '../dist/learn/js/shared/learning-guides.mjs';
 import { searchTopics } from '../scripts/studylab-search-topics.mjs';
 const root = new URL('../dist/', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -85,4 +89,25 @@ test('all six module companions cover every lesson and are linked from guides an
     assert.ok(html.includes('Show worked answer'), id);
     assert.ok(!html.includes('<p>undefined</p>'), id);
   }
+});
+
+test('guide deep links open the target lesson and keep other open lessons in place', () => {
+  let focused = false;
+  let scrolled = false;
+  const other = { id: 'other-lesson', open: true };
+  const lesson = {
+    id: 'target-lesson',
+    open: false,
+    matches: (selector) => selector === 'details',
+    focus: ({ preventScroll }) => {
+      focused = preventScroll;
+    },
+    scrollIntoView: () => {
+      scrolled = true;
+    },
+  };
+  showGuideSection({ querySelectorAll: () => [other, lesson] }, lesson.id);
+  assert.ok(other.open && lesson.open);
+  assert.equal(lesson.tabIndex, -1);
+  assert.ok(focused && scrolled);
 });

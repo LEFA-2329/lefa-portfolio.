@@ -21,3 +21,14 @@ Review each outcome against an explanation, a worked example, an independent tas
 ## Stage 3. Review the shared interface and interactive work
 
 Check module navigation, lesson progression, spacing, keyboard focus and zoom at desktop and phone widths. Exercise the pseudocode tracer, diagrams, SQL practice, code previews, quiz feedback, progress backup and downloads from their normal entry points. The automated tests cover existing behaviour. Visual and manual teaching checks are also needed.
+
+## Follow-up after the module companions
+
+| Priority | Review area | Acceptance check |
+| --- | --- | --- |
+| 1 | Student navigation | A student can open the companion from each module home, jump between its sections without losing open examples, then reach the lesson or its study pack. |
+| 2 | Responsive and keyboard review | Check the module home, a lesson, practice, downloads and companion on phone and desktop widths. Confirm menu access, focus order, card gaps and code scrolling. |
+| 3 | Teaching coverage | Compare each module's current outcomes with explanations, worked examples, tasks and answers in its companion, deck and study pack. Continue through DATA6211, Advanced Database, PROG6212 and Docker. |
+| 4 | Practical flows and release checks | Verify a full pseudocode trace, flowchart export, SQL answer check, WEDE preview and progress restore. Keep link, ZIP and automated checks in the deployment workflow. Run native SQL Server, .NET and Docker samples in the documented environments. |
+
+The first navigation improvements are the companion shortcut on each module home and in-place section jumps. A local scan of the published-page templates found no missing root-relative link destinations. Generated pages, document archives and the existing test suite provide release checks alongside the remaining browser and native-environment review.

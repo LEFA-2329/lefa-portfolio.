@@ -1,11 +1,13 @@
 import {
+  courseGuides,
   guideCourse,
+  showGuideSection,
   learningGuideLink,
   renderLearningGuide,
-} from './shared/learning-guides.mjs?v=companions-1';
+} from './shared/learning-guides.mjs?v=guide-navigation-1';
 // Application composition root. Feature modules own their page state and events.
 import { renderWedePage } from './web-development/web-development-pages.mjs?v=study-docs-1';
-import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=companions-1';
+import { createNavigationSidebar } from './application/navigation-sidebar.mjs?v=guide-navigation-1';
 import { createProgrammingLessonPages } from './programming-logic/programming-lesson-pages.mjs?v=diagram-fit-1';
 import { createProgrammingTaskPages } from './programming-logic/programming-task-pages.mjs?v=breadcrumb-58';
 import { createProgrammingOverviewPages } from './programming-logic/programming-overview-pages.mjs?v=action-spacing-1';
@@ -170,6 +172,14 @@ function updateLearningAction(page, id, task) {
   }
   const action = view.querySelector('.button-row a.button');
   if (!action) return;
+  const companion = courseGuides[activeModule]?.[0];
+  if (companion) {
+    const link = document.createElement('a');
+    link.className = 'button secondary';
+    link.href = '#learning-guide/' + companion;
+    link.textContent = 'Open module companion';
+    action.parentElement.append(link);
+  }
   const lessons = [...view.querySelectorAll('.course-lesson-links a[href]')];
   if (!lessons.length) return;
   let lastLesson;
@@ -184,12 +194,18 @@ function updateLearningAction(page, id, task) {
 
 // Route dispatch and global controls
 function route() {
-  pageCleanup();
-  pageCleanup = () => {};
   document.body.classList.remove('menu-open');
   $('#menu-toggle').setAttribute('aria-expanded', 'false');
   document.body.classList.remove('print-diagram');
   const [page, id, task] = location.hash.slice(1).split('/');
+  if (page === 'learning-guide' && id && view.dataset.learningGuide === id) {
+    showGuideSection(view, task);
+    updateReportLink();
+    return;
+  }
+  pageCleanup();
+  pageCleanup = () => {};
+  delete view.dataset.learningGuide;
   if (
     page === 'progress' &&
     ['prld', 'database', 'intermediate', 'advanced', 'wede'].includes(id)
@@ -333,6 +349,11 @@ function route() {
                                                               'Web Development'
                                                             : 'Programming Logic and Design') +
     ' | StudyLab';
+  updateReportLink();
+  $('#main').focus({ preventScroll: true });
+}
+
+function updateReportLink() {
   const report = $('#report-content');
   if (report) {
     report.href =
@@ -345,7 +366,6 @@ function route() {
           '\n\nWhat is unclear or incorrect?\n\nWhat did you expect?\n',
       }).toString();
   }
-  $('#main').focus({ preventScroll: true });
 }
 $('#menu-toggle').onclick = () => {
   const open = document.body.classList.toggle('menu-open');
